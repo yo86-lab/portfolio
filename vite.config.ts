@@ -13,7 +13,6 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    // outdir and strategy live in project.inlang/paraglide.config.ts
     paraglideVitePlugin({ project: './project.inlang' }),
     tailwindcss(),
     tanstackStart(),
