@@ -104,8 +104,9 @@ pnpm build
 pnpm start
 ```
 
-A detailed guide (server setup, reverse proxy, environment, releases) will live
-in `docs/deployment.md` _(upcoming)_.
+The deployment and release workflow (from a merged pull request to a tagged
+release in production) will be documented in `docs/deployment.md`
+_(upcoming)_.
 
 ## Contributing
 
