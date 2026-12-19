@@ -4,6 +4,7 @@ import { tanstackConfig } from '@tanstack/eslint-config'
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
+import local from './eslint-rules/no-comments.js'
 
 export default [
   ...tanstackConfig,
@@ -41,6 +42,15 @@ export default [
       'better-tailwindcss/no-deprecated-classes': 'error',
       'better-tailwindcss/enforce-canonical-classes': 'error',
     },
+  },
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    plugins: { local },
+    rules: { 'local/no-comments': 'error' },
+  },
+  {
+    files: ['src/routes/**'],
+    rules: { 'local/no-comments': 'off' },
   },
   {
     ignores: [
