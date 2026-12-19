@@ -12,6 +12,7 @@
     ]
   },
   "permissions": {
+    "allow": ["Bash(pnpm exec playwright install chromium)", "Bash(pnpm e2e)"],
     "deny": [
       "Bash(git commit --no-verify)",
       "Bash(git commit --no-verify *)",

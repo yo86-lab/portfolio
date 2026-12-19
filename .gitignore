@@ -1,7 +1,5 @@
 # generated
 src/paraglide/
-/.claude/*
-!/.claude/settings.json
 
 node_modules
 .DS_Store
@@ -13,8 +11,5 @@ dist-ssr
 .tanstack
 .wrangler
 .output
-coverage
-playwright-report
-test-results
 .vinxi
 __unconfig*
