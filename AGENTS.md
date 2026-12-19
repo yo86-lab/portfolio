@@ -25,6 +25,8 @@ pnpm install       # install dependencies
 pnpm dev           # dev server on http://localhost:3000 (loads .env.local)
 pnpm build         # production build into .output/
 pnpm start         # run the production build
+pnpm test          # Vitest unit tests, single run
+pnpm coverage      # Vitest with a V8 coverage report in coverage/
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check

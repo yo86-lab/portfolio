@@ -55,6 +55,7 @@ export default [
   {
     ignores: [
       '.output/**',
+      'coverage/**',
       'eslint.config.js',
       'prettier.config.js',
       'src/paraglide/**',
