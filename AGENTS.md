@@ -26,7 +26,7 @@ pnpm dev           # dev server on http://localhost:3000 (loads .env.local)
 pnpm build         # production build into .output/
 pnpm start         # run the production build
 pnpm test          # Vitest unit tests, single run
-pnpm coverage      # Vitest with a V8 coverage report in coverage/
+pnpm coverage      # Vitest with coverage, fails below 100%
 pnpm e2e           # Playwright e2e tests in e2e/ (builds and starts the app on port 3100)
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
@@ -76,12 +76,7 @@ Allowed:
 
 ### Unit tests
 
-Every function exported from a `.ts` file under `src/` needs a unit test: add one test per function in the sibling `<file>.test.ts`, which must import it. Enforced by the local ESLint rule `local/require-unit-test` (`eslint-rules/require-unit-test.js`).
-
-Not required:
-
-- Components and any other `.tsx` file: do not write unit tests for them.
-- Wiring files that are not pure functions (routes, server entry, env schema). Exceptions are listed in `eslint.config.js`.
+Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `eslint.config.js` and `vitest.config.ts`.
 
 ### i18n
 
