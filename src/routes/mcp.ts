@@ -6,7 +6,7 @@ import { handleMcpRequest } from '#/utils/mcp-handler'
 const server = new McpServer(
   {
     name: 'portfolio',
-    version: '1.0.0',
+    version: '0.0.0',
   },
   // Declared up front so tools/list answers before any tool is registered.
   { capabilities: { tools: {} } },
