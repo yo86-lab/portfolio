@@ -60,7 +60,7 @@ The app is served at <http://localhost:3000>.
 | `pnpm dev`             | Start the dev server on port 3000, loading `.env.local` and Sentry instrumentation.                                    |
 | `pnpm build`           | Build the production Node server into `.output/`.                                                                      |
 | `pnpm start`           | Run the production build (with Sentry server instrumentation).                                                         |
-| `pnpm test`            | Run the unit tests once with Vitest and Testing Library.                                                               |
+| `pnpm test`            | Run the unit tests once with Vitest.                                                                                   |
 | `pnpm coverage`        | Run the unit tests with a V8 coverage report in `coverage/`.                                                           |
 | `pnpm e2e`             | Run the Playwright end-to-end tests against the production build (first run: `pnpm exec playwright install chromium`). |
 | `pnpm preview`         | Preview the production build with Vite.                                                                                |

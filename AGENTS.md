@@ -36,7 +36,7 @@ pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 
 Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
-`pnpm e2e` needs the Playwright browser, installed once per machine with `pnpm exec playwright install chromium`. E2E specs live in `e2e/` (`*.spec.ts`), unit tests in `src/` (`*.test.ts(x)`): Vitest and Playwright each pick up only their own.
+`pnpm e2e` needs the Playwright browser, installed once per machine with `pnpm exec playwright install chromium`. E2E specs live in `e2e/` (`*.spec.ts`), unit tests in `src/` (`*.test.ts`): Vitest and Playwright each pick up only their own.
 
 ## Project layout
 
@@ -73,6 +73,15 @@ No comments in code, JSDoc included: make the code self-explanatory (naming, sma
 Allowed:
 
 - Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
+
+### Unit tests
+
+Every function exported from a `.ts` file under `src/` needs a unit test: add one test per function in the sibling `<file>.test.ts`, which must import it. Enforced by the local ESLint rule `local/require-unit-test` (`eslint-rules/require-unit-test.js`).
+
+Not required:
+
+- Components and any other `.tsx` file: do not write unit tests for them.
+- Wiring files that are not pure functions (routes, server entry, env schema). Exceptions are listed in `eslint.config.js`.
 
 ### i18n
 
