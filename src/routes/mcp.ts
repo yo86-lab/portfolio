@@ -1,48 +1,16 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { createFileRoute } from '@tanstack/react-router'
-import z from 'zod'
 
 import { handleMcpRequest } from '#/utils/mcp-handler'
 
-import { addTodo } from '#/mcp-todos'
-
-const server = new McpServer({
-  name: 'start-server',
-  version: '1.0.0',
-})
-
-server.registerTool(
-  'addTodo',
+const server = new McpServer(
   {
-    title: 'Tool to add a todo to a list of todos',
-    description: 'Add a todo to a list of todos',
-    inputSchema: {
-      title: z.string().describe('The title of the todo'),
-    },
+    name: 'portfolio',
+    version: '0.0.0',
   },
-  ({ title }) => ({
-    content: [{ type: 'text', text: String(addTodo(title)) }],
-  }),
+  // Declared up front so tools/list answers before any tool is registered.
+  { capabilities: { tools: {} } },
 )
-
-// server.registerResource(
-//   "counter-value",
-//   "count://",
-//   {
-//     title: "Counter Resource",
-//     description: "Returns the current value of the counter",
-//   },
-//   async (uri) => {
-//     return {
-//       contents: [
-//         {
-//           uri: uri.href,
-//           text: `The counter is at 20!`,
-//         },
-//       ],
-//     };
-//   }
-// );
 
 export const Route = createFileRoute('/mcp')({
   server: {
