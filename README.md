@@ -1,221 +1,122 @@
-Welcome to your new TanStack Start app!
+# Portfolio
 
-# Getting Started
+<!-- TODO (owner): draft pitch, to rework -->
 
-To run this application:
+> Product-minded full-stack developer who moved into software in early 2024.
+> Now completing a master's degree as an apprentice at Matera, a French proptech
+> startup, where I ship Ruby on Rails and React features with users always in
+> mind.
+>
+> **Live:** yoannauroy.fr _(upcoming)_
+
+Personal portfolio website, built as a full-stack React application with
+server-side rendering and a built-in [MCP](https://modelcontextprotocol.io)
+server.
+
+## Tech stack
+
+| Tool                                                                                     | Why it is here                                                                                   |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [TanStack Start](https://tanstack.com/start)                                             | Full-stack React framework: SSR, server functions and server routes, built on Vite.              |
+| [TanStack Router](https://tanstack.com/router)                                           | Type-safe, file-based routing (`src/routes/`).                                                   |
+| [TanStack Query](https://tanstack.com/query)                                             | Server-state fetching and caching, integrated with SSR.                                          |
+| [TanStack Form](https://tanstack.com/form)                                               | Type-safe, headless forms with first-class validation.                                           |
+| [React 19](https://react.dev) + [React Compiler](https://react.dev/learn/react-compiler) | Automatic memoization, no manual `useMemo` / `useCallback`.                                      |
+| [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)                 | Compile-time, type-safe i18n with tree-shaken messages. French, English and Spanish are planned. |
+| [T3 Env](https://env.t3.gg)                                                              | Environment variables validated with Zod, split between server and client.                       |
+| [Sentry](https://sentry.io)                                                              | Error monitoring and tracing on both server and client.                                          |
+| [MCP server](https://modelcontextprotocol.io)                                            | Exposes the portfolio to AI assistants at `/mcp` (server named `portfolio`, tools to come).      |
+| [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                   |
+| [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                             |
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) Active LTS — the exact version is pinned in
+  `.nvmrc` (`nvm use` picks it up).
+- [pnpm](https://pnpm.io), enabled through Corepack:
+
+  ```bash
+  corepack enable
+  ```
+
+### Install and run
 
 ```bash
-npm install
-npm run dev
+pnpm install
+cp .env.example .env.local   # then fill in the values
+pnpm dev
 ```
 
-# Building For Production
+The app is served at <http://localhost:3000>.
 
-To build this application for production:
+## Scripts
+
+| Command                | Description                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm dev`             | Start the dev server on port 3000, loading `.env.local` and Sentry instrumentation. |
+| `pnpm build`           | Build the production Node server into `.output/`.                                   |
+| `pnpm start`           | Run the production build (with Sentry server instrumentation).                      |
+| `pnpm preview`         | Preview the production build with Vite.                                             |
+| `pnpm generate-routes` | Regenerate `src/routeTree.gen.ts` (runs a Vite build).                              |
+| `pnpm lint`            | Lint the code with ESLint.                                                          |
+| `pnpm format`          | Format with Prettier and auto-fix ESLint issues.                                    |
+| `pnpm check`           | Check formatting with Prettier.                                                     |
+
+## Project structure
+
+```text
+.
+├── messages/              # Translation messages, one JSON file per locale
+├── project.inlang/        # Paraglide / inlang project settings (locales, plugins)
+├── src/
+│   ├── components/        # Shared UI components (e.g. LocaleSwitcher)
+│   ├── integrations/      # Third-party providers (TanStack Query client, devtools)
+│   ├── pages/             # Page components, rendered by the routes
+│   ├── routes/            # File-based routes (thin: wiring, loaders, /mcp)
+│   ├── utils/             # Helpers (e.g. MCP request handler)
+│   ├── paraglide/         # Generated by Paraglide at build time (gitignored)
+│   ├── env.ts             # Typed, validated environment variables
+│   ├── router.tsx         # Router setup
+│   ├── routeTree.gen.ts   # Generated route tree (committed, do not edit)
+│   └── styles.css         # Global styles and Tailwind entry point
+├── instrument.server.mjs  # Sentry server-side instrumentation
+└── vite.config.ts         # Vite, TanStack Start, Paraglide and Tailwind config
+```
+
+## Environment variables
+
+All variables are declared and validated in [`src/env.ts`](src/env.ts) with
+T3 Env, so a missing or malformed value fails fast at build/run time. Client-side
+variables must be prefixed with `VITE_`.
+
+[`.env.example`](.env.example) lists every variable with a short description:
+copy it to `.env.local` (gitignored) and fill in the values.
+
+## Deployment
+
+The site is self-hosted on a VPS. It is built as a standalone Node server and
+runs behind a reverse proxy:
 
 ```bash
-npm run build
+pnpm build
+pnpm start
 ```
 
-## Styling
+The deployment and release workflow (from a merged pull request to a tagged
+release in production) will be documented in `docs/deployment.md`
+_(upcoming)_.
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+## Contributing
 
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
-
-## Linting & Formatting
-
-
-This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
-
-```bash
-npm run lint
-npm run format
-npm run check
-```
-
-
-# Paraglide i18n
-
-This add-on wires up ParaglideJS for localized routing and message formatting.
-
-- Messages live in `project.inlang/messages`.
-- URLs are localized through the Paraglide Vite plugin and router `rewrite` hooks.
-- Run the dev server or build to regenerate the `src/paraglide` outputs.
-
-
-## T3Env
-
-- You can use T3Env to add type safety to your environment variables.
-- Add Environment variables to the `src/env.mjs` file.
-- Use the environment variables in your code.
-
-### Usage
-
-```ts
-import { env } from "#/env";
-
-console.log(env.VITE_APP_TITLE);
-```
-
-
-
-
-
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org):
+  `type(scope): subject` — in English, imperative mood, lowercase, no final
+  period.
+- One pull request per topic, kept small and focused.
+- Pull requests are **squash-merged**: the PR title becomes the commit on
+  `main`, so it must itself be a valid Conventional Commit.
+- The changelog will be generated from those commits by
+  [release-please](https://github.com/googleapis/release-please) _(upcoming)_.
+- Run `pnpm lint` and `pnpm check` before opening a PR.
+- Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).
