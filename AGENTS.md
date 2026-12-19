@@ -35,9 +35,23 @@ pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 
 Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
+### Git hooks
+
+Run `pnpm install` first, before any other command: it also installs the git hooks ([lefthook](https://lefthook.dev), configured in `lefthook.yml`).
+
+- `pre-commit`: Prettier (`--write`) then ESLint (`--fix`) on the staged files only; fixed files are staged again. `local/no-comments` and the other ESLint rules fail the commit here.
+- `commit-msg`: commitlint on the commit message.
+- `pre-push`: `pnpm typecheck` then `pnpm test`. The Playwright e2e tests are not run by a hook (they need an installed browser): run `pnpm e2e` yourself.
+
+Never bypass the hooks: no `git commit --no-verify` (or `-n`), no `git push --no-verify`. Fix what the hook reports instead. `.claude/settings.json` denies `git commit --no-verify` for Claude Code and runs `pnpm install` at session start.
+
+`LEFTHOOK=0` disables the hooks; set it in CI and in Docker builds, never locally.
+
 ## Project layout
 
 ```
+.claude/settings.json  Claude Code project settings (SessionStart hook, denied commands)
+lefthook.yml         git hooks (pre-commit, commit-msg, pre-push)
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
 project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
 instrument.server.mjs  Sentry server instrumentation (loaded via --import)

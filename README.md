@@ -53,6 +53,11 @@ pnpm dev
 
 The app is served at <http://localhost:3000>.
 
+`pnpm install` also installs the git hooks, managed by
+[lefthook](https://lefthook.dev) (`lefthook.yml`): Prettier and ESLint on the
+staged files before each commit, commitlint on the commit message, and
+`pnpm typecheck` + `pnpm test` before each push.
+
 ## Scripts
 
 | Command                | Description                                                                                                            |
@@ -125,4 +130,6 @@ _(upcoming)_.
 - The changelog will be generated from those commits by
   [release-please](https://github.com/googleapis/release-please) _(upcoming)_.
 - Run `pnpm lint` and `pnpm check` before opening a PR.
+- Git hooks enforce most of this locally; do not bypass them with
+  `--no-verify`.
 - Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).

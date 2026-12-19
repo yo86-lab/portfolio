@@ -1,6 +1,7 @@
 # generated
 src/paraglide/
-/.claude/skills/.gitignore
+/.claude/*
+!/.claude/settings.json
 
 node_modules
 .DS_Store
