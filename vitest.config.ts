@@ -9,7 +9,15 @@ export default defineConfig({
       provider: 'v8',
       reportsDirectory: './coverage',
       include: ['src/**/*.ts'],
-      exclude: ['src/**/*.test.ts', 'src/paraglide/**', 'src/routeTree.gen.ts'],
+      exclude: [
+        'src/**/*.test.ts',
+        'src/paraglide/**',
+        'src/routeTree.gen.ts',
+        'src/routes/**',
+        'src/env.ts',
+        'src/server.ts',
+      ],
+      thresholds: { 100: true },
     },
   },
 })

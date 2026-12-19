@@ -21,6 +21,5 @@ export default defineConfig({
     url: baseURL,
     env: { PORT: String(port) },
     reuseExistingServer: !isCI,
-    timeout: 120_000,
   },
 })

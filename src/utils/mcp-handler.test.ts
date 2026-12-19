@@ -48,4 +48,23 @@ describe('handleMcpRequest', () => {
 
     consoleError.mockRestore()
   })
+
+  it('reports a thrown value that is not an Error as the error data', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const failingServer = {
+      connect: () => Promise.reject('transport unavailable'),
+    } as unknown as McpServer
+
+    const response = await handleMcpRequest(
+      postRequest(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })),
+      failingServer,
+    )
+
+    expect(response.status).toBe(500)
+    expect(await response.json()).toMatchObject({
+      error: { data: 'transport unavailable' },
+    })
+
+    consoleError.mockRestore()
+  })
 })
