@@ -1,5 +1,6 @@
 # generated
 src/paraglide/
+/.claude/skills/.gitignore
 
 node_modules
 .DS_Store
@@ -11,5 +12,8 @@ dist-ssr
 .tanstack
 .wrangler
 .output
+coverage
+playwright-report
+test-results
 .vinxi
 __unconfig*
