@@ -66,7 +66,6 @@ No comments in code, JSDoc included: make the code self-explanatory (naming, sma
 
 Allowed:
 
-- Tooling directives: `eslint-disable*`, `@ts-expect-error`, `prettier-ignore`, `/// <reference>`.
 - Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
 
 ### i18n
