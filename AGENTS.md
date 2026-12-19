@@ -37,7 +37,7 @@ Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
 ```
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
-project.inlang/      inlang project settings (locales, plugins)
+project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
 instrument.server.mjs  Sentry server instrumentation (loaded via --import)
 src/
   routes/            file-based routes (TanStack Router)

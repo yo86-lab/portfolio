@@ -72,7 +72,7 @@ The app is served at <http://localhost:3000>.
 ```text
 .
 ├── locales/               # Translation messages: <concern>.<locale>.json (en, fr, es)
-├── project.inlang/        # Paraglide / inlang project settings (locales, plugins)
+├── project.inlang/        # inlang project settings and Paraglide compiler options
 ├── src/
 │   ├── components/        # Shared UI components (e.g. LocaleSwitcher)
 │   ├── integrations/      # Third-party providers (TanStack Query client, devtools)
