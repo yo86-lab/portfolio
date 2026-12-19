@@ -2,11 +2,11 @@ allowBuilds:
   '@sentry/cli': true
 permissions:
   '@tanstack/devtools-vite':
-    skills: false
+    skills: true
   '@tanstack/react-router':
-    skills: false
+    skills: true
   '@tanstack/react-start':
-    skills: false
+    skills: true
 minimumReleaseAgeExclude:
   - '@tanstack/query-core@5.108.9'
   - '@tanstack/query-devtools@5.108.9'

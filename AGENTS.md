@@ -18,6 +18,8 @@ Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR 
 
 Package manager: **pnpm** 12, pinned by `packageManager` in `package.json`. Node version: see `.nvmrc`.
 
+TanStack agent skills are allowed in `pnpm-workspace.yaml`. The directory `pnpm install` links them into is set per machine (`skills.dirs` in the global pnpm `config.yaml`, or `PNPM_CONFIG_SKILLS_DIRS='[".claude/skills"]'`), not by the repo.
+
 ```sh
 pnpm install       # install dependencies
 pnpm dev           # dev server on http://localhost:3000 (loads .env.local)
