@@ -1,3 +1,7 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# generated
+src/paraglide/
+src/routeTree.gen.ts
