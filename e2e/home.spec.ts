@@ -10,7 +10,9 @@ for (const { locale, path, currentLocaleText } of homes) {
   test(`home page shows its text in ${locale}`, async ({ page }) => {
     await page.goto(path)
 
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Portfolio' }),
+    ).toBeVisible()
     await expect(page.getByText(currentLocaleText)).toBeVisible()
   })
 }
