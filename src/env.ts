@@ -3,37 +3,32 @@ import { z } from 'zod'
 
 export const env = createEnv({
   server: {
+    // Public base URL of the deployed app, e.g. https://example.com
     SERVER_URL: z.url().optional(),
+
+    // Sentry sourcemap upload, read at build time by the Sentry Vite plugin.
+    // Declared here so they are documented; uploads are skipped when unset.
+    SENTRY_ORG: z.string().min(1).optional(),
+    SENTRY_PROJECT: z.string().min(1).optional(),
+    SENTRY_AUTH_TOKEN: z.string().min(1).optional(),
   },
 
-  /**
-   * The prefix that client-side variables must have. This is enforced both at
-   * a type-level and at runtime.
-   */
+  // Client vars must use this prefix (enforced at type level and runtime).
   clientPrefix: 'VITE_',
 
   client: {
     VITE_APP_TITLE: z.string().min(1).optional(),
+    // Also read by instrument.server.mjs; Sentry is disabled when unset.
+    VITE_SENTRY_DSN: z.url().optional(),
   },
 
-  /**
-   * What object holds the environment variables at runtime. This is usually
-   * `process.env` or `import.meta.env`.
-   */
-  runtimeEnv: import.meta.env,
+  // Vite only exposes VITE_* vars on import.meta.env, so merge process.env on
+  // the server to make server vars available too.
+  runtimeEnv: {
+    ...(typeof process === 'undefined' ? {} : process.env),
+    ...import.meta.env,
+  },
 
-  /**
-   * By default, this library will feed the environment variables directly to
-   * the Zod validator.
-   *
-   * This means that if you have an empty string for a value that is supposed
-   * to be a number (e.g. `PORT=` in a ".env" file), Zod will incorrectly flag
-   * it as a type mismatch violation. Additionally, if you have an empty string
-   * for a value that is supposed to be a string with a default value (e.g.
-   * `DOMAIN=` in an ".env" file), the default value will never be applied.
-   *
-   * In order to solve these issues, we recommend that all new projects
-   * explicitly specify this option as true.
-   */
+  // Treat `FOO=` as unset so optional vars and defaults behave as expected.
   emptyStringAsUndefined: true,
 })
