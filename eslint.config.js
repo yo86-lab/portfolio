@@ -60,7 +60,6 @@ export default [
       'src/routes/**',
       'src/env.ts',
       'src/server.ts',
-      'src/utils/mcp-handler.ts',
     ],
     plugins: { local },
     rules: { 'local/require-unit-test': 'error' },

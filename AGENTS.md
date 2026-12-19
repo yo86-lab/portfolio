@@ -78,7 +78,7 @@ Every function exported from a `.ts` file under `src/` needs a unit test: add on
 Not required:
 
 - Components and any other `.tsx` file: do not write unit tests for them.
-- Wiring files that are not pure functions (routes, server entry, env schema, MCP handler). Exceptions are listed in `eslint.config.js`.
+- Wiring files that are not pure functions (routes, server entry, env schema). Exceptions are listed in `eslint.config.js`.
 
 ### i18n
 
