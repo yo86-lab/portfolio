@@ -1,8 +1,12 @@
 # Portfolio
 
-> **TODO (owner):** one-line personal pitch goes here.
+<!-- TODO (owner): draft pitch, to rework -->
+
+> Full-stack TypeScript developer building fast, accessible and well-tested web
+> apps — this site is both my portfolio and a showcase of how I work, down to
+> an MCP server that lets AI assistants browse it.
 >
-> **Live:** _TODO — add the production URL once deployed._
+> **Live:** [yoannauroy.fr](https://yoannauroy.fr)
 
 Personal portfolio website, built as a full-stack React application with
 server-side rendering and a built-in [MCP](https://modelcontextprotocol.io)
