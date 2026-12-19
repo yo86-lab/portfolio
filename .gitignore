@@ -1,3 +1,6 @@
+# generated
+src/paraglide/
+
 node_modules
 .DS_Store
 dist
