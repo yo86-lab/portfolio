@@ -43,6 +43,8 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@inlang/paraglide-js": "^2.13.1",
     "@inlang/plugin-message-format": "^4.6.4",
     "@playwright/test": "^1.66.1",
