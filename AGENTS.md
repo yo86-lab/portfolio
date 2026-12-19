@@ -27,6 +27,7 @@ pnpm build         # production build into .output/
 pnpm start         # run the production build
 pnpm test          # Vitest unit tests, single run
 pnpm coverage      # Vitest with a V8 coverage report in coverage/
+pnpm e2e           # Playwright e2e tests in e2e/ (builds and starts the app on port 3100)
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check
