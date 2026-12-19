@@ -7,7 +7,7 @@
 > startup, where I ship Ruby on Rails and React features with users always in
 > mind.
 >
-> **Live:** [yoannauroy.fr](https://yoannauroy.fr)
+> **Live:** yoannauroy.fr _(upcoming)_
 
 Personal portfolio website, built as a full-stack React application with
 server-side rendering and a built-in [MCP](https://modelcontextprotocol.io)
