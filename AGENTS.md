@@ -122,6 +122,7 @@ export const getProjects = createServerFn({ method: 'GET' }).handler(() =>
 ## Git conventions
 
 - Conventional Commits in English, imperative, lowercase, no final period: `type(scope): subject` (e.g. `feat(blog): add article list`).
+- The convention is checked by commitlint (`commitlint.config.js`, `@commitlint/config-conventional`). Subjects start in lowercase; proper nouns and file names keep their case (`README`, `AGENTS.md`). Check a message with `echo 'feat(blog): add article list' | pnpm exec commitlint`.
 - One PR per topic; keep PRs small.
 - PRs are squash-merged: the PR title becomes the commit on `main`, so it must follow the commit convention.
 - Never push to `main` directly; work on a branch and open a PR.
