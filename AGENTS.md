@@ -16,7 +16,11 @@ Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR 
 
 ## Commands
 
-Package manager: **pnpm** (via corepack). Node version: see `.nvmrc`.
+Package manager: **pnpm** 12, pinned by `packageManager` in `package.json`. Node version: see `.nvmrc`.
+
+If `pnpm` is missing, run `npm install -g pnpm@latest`: any recent pnpm switches to the pinned version on first use. Node 25+ no longer ships Corepack; if you use it, install `corepack@latest` (0.34.7+ is required for pnpm 11+, older versions fail with `Cannot find module …/bin/pnpm.cjs`).
+
+Dependency permissions (build scripts, agent skills) live in `pnpm-workspace.yaml` (`allowBuilds`, `permissions`). If `pnpm install` reports packages awaiting approval, decide on them there; do not leave them pending.
 
 ```sh
 pnpm install       # install dependencies

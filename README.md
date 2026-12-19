@@ -35,9 +35,20 @@ server.
 
 - [Node.js](https://nodejs.org) Active LTS — the exact version is pinned in
   `.nvmrc` (`nvm use` picks it up).
-- [pnpm](https://pnpm.io), enabled through Corepack:
+- [pnpm](https://pnpm.io) 12. Install any recent pnpm; on first use in the
+  project it switches to the exact version pinned in the `packageManager` field
+  of `package.json`:
 
   ```bash
+  npm install -g pnpm@latest
+  ```
+
+  Corepack also works, but Node.js 25+ no longer ships it, and pnpm 11+ needs
+  Corepack 0.34.7 or newer (older versions fail with
+  `Cannot find module …/bin/pnpm.cjs`):
+
+  ```bash
+  npm install -g corepack@latest
   corepack enable
   ```
 
