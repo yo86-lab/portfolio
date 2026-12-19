@@ -15,19 +15,19 @@ server.
 
 ## Tech stack
 
-| Tool                                                                                     | Why it is here                                                                                   |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [TanStack Start](https://tanstack.com/start)                                             | Full-stack React framework: SSR, server functions and server routes, built on Vite.              |
-| [TanStack Router](https://tanstack.com/router)                                           | Type-safe, file-based routing (`src/routes/`).                                                   |
-| [TanStack Query](https://tanstack.com/query)                                             | Server-state fetching and caching, integrated with SSR.                                          |
-| [TanStack Form](https://tanstack.com/form)                                               | Type-safe, headless forms with first-class validation.                                           |
-| [React 19](https://react.dev) + [React Compiler](https://react.dev/learn/react-compiler) | Automatic memoization, no manual `useMemo` / `useCallback`.                                      |
-| [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)                 | Compile-time, type-safe i18n with tree-shaken messages. French, English and Spanish are planned. |
-| [T3 Env](https://env.t3.gg)                                                              | Environment variables validated with Zod, split between server and client.                       |
-| [Sentry](https://sentry.io)                                                              | Error monitoring and tracing on both server and client.                                          |
-| [MCP server](https://modelcontextprotocol.io)                                            | Exposes the portfolio to AI assistants at `/mcp` (server named `portfolio`, tools to come).      |
-| [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                   |
-| [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                             |
+| Tool                                                                                     | Why it is here                                                                                 |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [TanStack Start](https://tanstack.com/start)                                             | Full-stack React framework: SSR, server functions and server routes, built on Vite.            |
+| [TanStack Router](https://tanstack.com/router)                                           | Type-safe, file-based routing (`src/routes/`).                                                 |
+| [TanStack Query](https://tanstack.com/query)                                             | Server-state fetching and caching, integrated with SSR.                                        |
+| [TanStack Form](https://tanstack.com/form)                                               | Type-safe, headless forms with first-class validation.                                         |
+| [React 19](https://react.dev) + [React Compiler](https://react.dev/learn/react-compiler) | Automatic memoization, no manual `useMemo` / `useCallback`.                                    |
+| [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)                 | Compile-time, type-safe i18n with tree-shaken messages. English (default), French and Spanish. |
+| [T3 Env](https://env.t3.gg)                                                              | Environment variables validated with Zod, split between server and client.                     |
+| [Sentry](https://sentry.io)                                                              | Error monitoring and tracing on both server and client.                                        |
+| [MCP server](https://modelcontextprotocol.io)                                            | Exposes the portfolio to AI assistants at `/mcp` (server named `portfolio`, tools to come).    |
+| [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                 |
+| [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                           |
 
 ## Getting started
 
@@ -68,7 +68,7 @@ The app is served at <http://localhost:3000>.
 
 ```text
 .
-├── messages/              # Translation messages, one JSON file per locale
+├── locales/               # Translation messages: <concern>.<locale>.json (en, fr, es)
 ├── project.inlang/        # Paraglide / inlang project settings (locales, plugins)
 ├── src/
 │   ├── components/        # Shared UI components (e.g. LocaleSwitcher)
