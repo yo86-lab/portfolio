@@ -25,6 +25,8 @@ pnpm install       # install dependencies
 pnpm dev           # dev server on http://localhost:3000 (loads .env.local)
 pnpm build         # production build into .output/
 pnpm start         # run the production build
+pnpm test          # Vitest unit tests, single run
+pnpm coverage      # Vitest with coverage, fails below 100%
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check
@@ -68,6 +70,10 @@ No comments in code, JSDoc included: make the code self-explanatory (naming, sma
 Allowed:
 
 - Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
+
+### Unit tests
+
+Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `eslint.config.js` and `vitest.config.ts`.
 
 ### i18n
 

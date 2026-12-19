@@ -12,5 +12,6 @@ dist-ssr
 .tanstack
 .wrangler
 .output
+coverage
 .vinxi
 __unconfig*
