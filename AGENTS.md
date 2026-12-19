@@ -41,10 +41,15 @@ Run `pnpm install` first: it installs the git hooks (pre-commit, commit-msg, pre
 
 Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` disables them; set it in CI and in Docker builds only.
 
+### CI
+
+`.github/workflows/quality.yml` runs `pnpm lint`, `pnpm check`, `pnpm typecheck`, `pnpm coverage` and `pnpm build` on every pull request and on pushes to `main`. It needs no secrets.
+
 ## Project layout
 
 ```
 .claude/settings.json  Claude Code project settings (SessionStart hook, denied commands)
+.github/workflows/   GitHub Actions workflows (quality.yml: lint, format, types, coverage, build)
 lefthook.yml         git hooks (pre-commit, commit-msg, pre-push)
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
 project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
