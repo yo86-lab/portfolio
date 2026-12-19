@@ -43,15 +43,6 @@ server.
   npm install -g pnpm@latest
   ```
 
-  Corepack also works, but Node.js 25+ no longer ships it, and pnpm 11+ needs
-  Corepack 0.34.7 or newer (older versions fail with
-  `Cannot find module …/bin/pnpm.cjs`):
-
-  ```bash
-  npm install -g corepack@latest
-  corepack enable
-  ```
-
 ### Install and run
 
 ```bash
