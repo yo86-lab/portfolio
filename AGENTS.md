@@ -60,7 +60,7 @@ Never edit by hand:
 
 ### i18n
 
-No hard-coded user-facing strings in components. Add a key to the matching `locales/<concern>.{locale}.json` file of every locale (`en` default, `fr`, `es`) A new concern file must also be listed in `pathPattern` in `project.inlang/settings.json`. All concerns share one key namespace (a duplicate key silently overrides another), so prefix keys with their concern. Use the generated message functions:
+No hard-coded user-facing strings in components. Add a key to the matching `locales/<concern>.{locale}.json` file of every locale (`en` default, `fr`, `es`). A new concern file must also be listed in `pathPattern` in `project.inlang/settings.json`. All concerns share one key namespace (a duplicate key silently overrides another), so prefix keys with their concern. Use the generated message functions:
 
 ```tsx
 import { m } from '#/paraglide/messages'
