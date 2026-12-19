@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^2.13.1",
+    "@inlang/plugin-message-format": "^4.6.4",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/eslint-config": "0.5.0",
