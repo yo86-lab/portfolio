@@ -68,6 +68,8 @@ export default [
     ignores: [
       '.output/**',
       'coverage/**',
+      'playwright-report/**',
+      'test-results/**',
       'eslint.config.js',
       'prettier.config.js',
       'src/paraglide/**',

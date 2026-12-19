@@ -13,5 +13,7 @@ dist-ssr
 .wrangler
 .output
 coverage
+playwright-report
+test-results
 .vinxi
 __unconfig*
