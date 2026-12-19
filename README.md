@@ -53,10 +53,8 @@ pnpm dev
 
 The app is served at <http://localhost:3000>.
 
-`pnpm install` also installs the git hooks, managed by
-[lefthook](https://lefthook.dev) (`lefthook.yml`): Prettier and ESLint on the
-staged files before each commit, commitlint on the commit message, and
-`pnpm typecheck` + `pnpm test` before each push.
+`pnpm install` also installs the git hooks ([lefthook](https://lefthook.dev),
+see `lefthook.yml`).
 
 ## Scripts
 
