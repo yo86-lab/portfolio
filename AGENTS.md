@@ -71,6 +71,15 @@ Allowed:
 
 - Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
 
+### Unit tests
+
+Every function exported from a `.ts` file under `src/` needs a unit test: add one test per function in the sibling `<file>.test.ts`, which must import it. Enforced by the local ESLint rule `local/require-unit-test` (`eslint-rules/require-unit-test.js`).
+
+Not required:
+
+- Components and any other `.tsx` file: do not write unit tests for them.
+- Wiring files that are not pure functions (routes, server entry, env schema, MCP handler). Exceptions are listed in `eslint.config.js`.
+
 ### i18n
 
 No hard-coded user-facing strings in components. Add a key to the matching `locales/<concern>.{locale}.json` file of every locale (`en` default, `fr`, `es`). A new concern file must also be listed in `pathPattern` in `project.inlang/settings.json`. All concerns share one key namespace (a duplicate key silently overrides another), so prefix keys with their concern. Use the generated message functions:

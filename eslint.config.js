@@ -4,7 +4,7 @@ import { tanstackConfig } from '@tanstack/eslint-config'
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
-import local from './eslint-rules/no-comments.js'
+import local from './eslint-rules/index.js'
 
 export default [
   ...tanstackConfig,
@@ -51,6 +51,19 @@ export default [
   {
     files: ['src/routes/**'],
     rules: { 'local/no-comments': 'off' },
+  },
+  {
+    files: ['src/**/*.ts'],
+    ignores: [
+      'src/**/*.test.ts',
+      'src/**/*.d.ts',
+      'src/routes/**',
+      'src/env.ts',
+      'src/server.ts',
+      'src/utils/mcp-handler.ts',
+    ],
+    plugins: { local },
+    rules: { 'local/require-unit-test': 'error' },
   },
   {
     ignores: [
