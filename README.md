@@ -35,10 +35,12 @@ server.
 
 - [Node.js](https://nodejs.org) Active LTS — the exact version is pinned in
   `.nvmrc` (`nvm use` picks it up).
-- [pnpm](https://pnpm.io), enabled through Corepack:
+- [pnpm](https://pnpm.io) 12. Install any recent pnpm; on first use in the
+  project it switches to the exact version pinned in the `packageManager` field
+  of `package.json`:
 
   ```bash
-  corepack enable
+  npm install -g pnpm@latest
   ```
 
 ### Install and run
