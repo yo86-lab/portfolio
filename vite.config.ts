@@ -13,11 +13,7 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    paraglideVitePlugin({
-      project: './project.inlang',
-      outdir: './src/paraglide',
-      strategy: ['url', 'baseLocale'],
-    }),
+    paraglideVitePlugin({ project: './project.inlang' }),
     tailwindcss(),
     tanstackStart(),
     nitro({ preset: 'node-server' }),

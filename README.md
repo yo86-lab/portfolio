@@ -65,13 +65,14 @@ The app is served at <http://localhost:3000>.
 | `pnpm lint`            | Lint the code with ESLint.                                                          |
 | `pnpm format`          | Format with Prettier and auto-fix ESLint issues.                                    |
 | `pnpm check`           | Check formatting with Prettier.                                                     |
+| `pnpm typecheck`       | Type-check with `tsc --noEmit` (generates `src/paraglide/` first).                  |
 
 ## Project structure
 
 ```text
 .
 ├── locales/               # Translation messages: <concern>.<locale>.json (en, fr, es)
-├── project.inlang/        # Paraglide / inlang project settings (locales, plugins)
+├── project.inlang/        # inlang project settings and Paraglide compiler options
 ├── src/
 │   ├── components/        # Shared UI components (e.g. LocaleSwitcher)
 │   ├── integrations/      # Third-party providers (TanStack Query client, devtools)
