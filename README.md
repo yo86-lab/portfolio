@@ -61,7 +61,7 @@ The app is served at <http://localhost:3000>.
 | `pnpm build`           | Build the production Node server into `.output/`.                                   |
 | `pnpm start`           | Run the production build (with Sentry server instrumentation).                      |
 | `pnpm test`            | Run the unit tests once with Vitest.                                                |
-| `pnpm coverage`        | Run the unit tests with a V8 coverage report in `coverage/`.                        |
+| `pnpm coverage`        | Run the unit tests with a V8 coverage report in `coverage/`; fails below 100%.      |
 | `pnpm preview`         | Preview the production build with Vite.                                             |
 | `pnpm generate-routes` | Regenerate `src/routeTree.gen.ts` (runs a Vite build).                              |
 | `pnpm lint`            | Lint the code with ESLint.                                                          |
