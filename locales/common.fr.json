@@ -1,5 +1,4 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format",
   "language_label": "Langue",
   "current_locale": "Langue actuelle : {locale}"
 }
