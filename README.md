@@ -2,9 +2,10 @@
 
 <!-- TODO (owner): draft pitch, to rework -->
 
-> Product-minded full-stack developer who switched careers into software in 2024. Now completing a master's degree as an apprentice at Matera, a French
-> proptech startup, where I ship Ruby on Rails and React features with users
-> always in mind.
+> Product-minded full-stack developer who moved into software in early 2024.
+> Now completing a master's degree as an apprentice at Matera, a French proptech
+> startup, where I ship Ruby on Rails and React features with users always in
+> mind.
 >
 > **Live:** [yoannauroy.fr](https://yoannauroy.fr)
 
