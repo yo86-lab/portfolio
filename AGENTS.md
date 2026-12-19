@@ -28,9 +28,10 @@ pnpm start         # run the production build
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check
+pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 ```
 
-Before committing, run `pnpm lint` and `pnpm check`.
+Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
 ## Project layout
 

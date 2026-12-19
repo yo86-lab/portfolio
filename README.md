@@ -65,6 +65,7 @@ The app is served at <http://localhost:3000>.
 | `pnpm lint`            | Lint the code with ESLint.                                                          |
 | `pnpm format`          | Format with Prettier and auto-fix ESLint issues.                                    |
 | `pnpm check`           | Check formatting with Prettier.                                                     |
+| `pnpm typecheck`       | Type-check with `tsc --noEmit` (generates `src/paraglide/` first).                  |
 
 ## Project structure
 
