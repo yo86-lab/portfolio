@@ -31,15 +31,16 @@ pnpm e2e           # Playwright e2e tests in e2e/ (builds and starts the app on 
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check
+pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 ```
 
-Before committing, run `pnpm lint` and `pnpm check`.
+Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
 ## Project layout
 
 ```
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
-project.inlang/      inlang project settings (locales, plugins)
+project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
 instrument.server.mjs  Sentry server instrumentation (loaded via --import)
 src/
   routes/            file-based routes (TanStack Router)
@@ -69,7 +70,6 @@ No comments in code, JSDoc included: make the code self-explanatory (naming, sma
 
 Allowed:
 
-- Tooling directives: `eslint-disable*`, `@ts-expect-error`, `prettier-ignore`, `/// <reference>`.
 - Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
 
 ### i18n

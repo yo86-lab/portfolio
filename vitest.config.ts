@@ -2,11 +2,9 @@ import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
-import { paraglideOptions } from './paraglide.config.ts'
-
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [paraglideVitePlugin(paraglideOptions), viteReact()],
+  plugins: [paraglideVitePlugin({ project: './project.inlang' }), viteReact()],
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],

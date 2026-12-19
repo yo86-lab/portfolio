@@ -9,13 +9,11 @@ import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 
-import { paraglideOptions } from './paraglide.config.ts'
-
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    paraglideVitePlugin(paraglideOptions),
+    paraglideVitePlugin({ project: './project.inlang' }),
     tailwindcss(),
     tanstackStart(),
     nitro({ preset: 'node-server' }),
