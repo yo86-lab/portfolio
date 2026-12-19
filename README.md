@@ -53,6 +53,9 @@ pnpm dev
 
 The app is served at <http://localhost:3000>.
 
+`pnpm install` also installs the git hooks ([lefthook](https://lefthook.dev),
+see `lefthook.yml`).
+
 ## Scripts
 
 | Command                | Description                                                                                                            |
@@ -125,4 +128,6 @@ _(upcoming)_.
 - The changelog will be generated from those commits by
   [release-please](https://github.com/googleapis/release-please) _(upcoming)_.
 - Run `pnpm lint` and `pnpm check` before opening a PR.
+- Git hooks enforce most of this locally; do not bypass them with
+  `--no-verify`.
 - Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).

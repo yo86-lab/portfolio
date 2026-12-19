@@ -1,5 +1,6 @@
 allowBuilds:
   '@sentry/cli': true
+  lefthook: true
 permissions:
   '@tanstack/devtools-vite':
     skills: true
