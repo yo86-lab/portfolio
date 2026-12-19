@@ -27,6 +27,7 @@ pnpm build         # production build into .output/
 pnpm start         # run the production build
 pnpm test          # Vitest unit tests, single run
 pnpm coverage      # Vitest with a V8 coverage report in coverage/
+pnpm e2e           # Playwright e2e tests in e2e/ (builds and starts the app on port 3100)
 pnpm lint          # ESLint
 pnpm format        # Prettier --write + ESLint --fix
 pnpm check         # Prettier --check
@@ -34,6 +35,8 @@ pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 ```
 
 Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
+
+`pnpm e2e` needs the Playwright browser, installed once per machine with `pnpm exec playwright install chromium`. E2E specs live in `e2e/` (`*.spec.ts`), unit tests in `src/` (`*.test.ts(x)`): Vitest and Playwright each pick up only their own.
 
 ## Project layout
 
