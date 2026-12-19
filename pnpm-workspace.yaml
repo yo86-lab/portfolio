@@ -1,0 +1,7 @@
+allowBuilds:
+  '@sentry/cli': true
+minimumReleaseAgeExclude:
+  - '@tanstack/query-core@5.108.9'
+  - '@tanstack/query-devtools@5.108.9'
+  - '@tanstack/react-query-devtools@5.108.9'
+  - '@tanstack/react-query@5.108.9'
