@@ -2,9 +2,9 @@
 
 <!-- TODO (owner): draft pitch, to rework -->
 
-> Full-stack TypeScript developer building fast, accessible and well-tested web
-> apps — this site is both my portfolio and a showcase of how I work, down to
-> an MCP server that lets AI assistants browse it.
+> Product-minded full-stack developer who switched careers into software in 2024. Now completing a master's degree as an apprentice at Matera, a French
+> proptech startup, where I ship Ruby on Rails and React features with users
+> always in mind.
 >
 > **Live:** [yoannauroy.fr](https://yoannauroy.fr)
 
