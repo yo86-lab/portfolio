@@ -119,15 +119,9 @@ _(upcoming)_.
 
 ## Contributing
 
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org):
-  `type(scope): subject` — in English, imperative mood, lowercase, no final
-  period.
-- One pull request per topic, kept small and focused.
-- Pull requests are **squash-merged**: the PR title becomes the commit on
-  `main`, so it must itself be a valid Conventional Commit.
-- The changelog will be generated from those commits by
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the setup, the branch → pull
+request → squash-merge flow, the commit convention and the checks to run.
+
+- The changelog will be generated from the commits on `main` by
   [release-please](https://github.com/googleapis/release-please) _(upcoming)_.
-- Run `pnpm lint` and `pnpm check` before opening a PR.
-- Git hooks enforce most of this locally; do not bypass them with
-  `--no-verify`.
 - Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).
