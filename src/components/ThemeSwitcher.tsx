@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useRouteContext } from '@tanstack/react-router'
 
+import { Button } from '#/components/ui/Button'
 import { m } from '#/paraglide/messages'
 import { saveTheme, themes } from '#/utils/theme'
 import type { Theme } from '#/utils/theme'
@@ -23,15 +24,15 @@ export function ThemeSwitcher() {
   return (
     <div role="group" aria-label={m.theme_label()} className="flex gap-1">
       {themes.map((option) => (
-        <button
+        <Button
           key={option}
-          type="button"
-          onClick={() => chooseTheme(option)}
+          size="sm"
+          variant={option === theme ? 'primary' : 'secondary'}
+          onPress={() => chooseTheme(option)}
           aria-pressed={option === theme}
-          className="cursor-pointer rounded-control border border-border px-3 py-1.5 text-sm aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
         >
           {themeLabels[option]()}
-        </button>
+        </Button>
       ))}
     </div>
   )
