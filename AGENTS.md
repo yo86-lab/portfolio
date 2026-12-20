@@ -44,25 +44,23 @@ Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` di
 ## Project layout
 
 ```
-.claude/settings.json  Claude Code project settings (SessionStart hook, denied commands)
+.claude/             Claude Code project settings
 .github/             GitHub Actions workflows and shared actions (CI)
-lefthook.yml         git hooks (pre-commit, commit-msg, pre-push)
-locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
-project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
-instrument.server.mjs  Sentry server instrumentation (loaded via --import)
+e2e/                 Playwright end-to-end tests
+eslint-rules/        local ESLint rules
+locales/             Paraglide messages, one file per concern and locale
+project.inlang/      inlang project settings and Paraglide compiler options
 src/
-  routes/            file-based routes (TanStack Router)
+  routes/            file-based routes (TanStack Router): thin, only wiring
+  pages/             page components rendered by the routes
   components/        React components
-    ui/              base UI components (Button, Link, Heading, Text, Card, …)
-    layout/          app shell rendered by __root.tsx (SiteHeader, SiteFooter, SkipLink)
-    <feature>/       a feature's components (e.g. settings/SettingsMenu.tsx)
+    ui/              base UI components
+    layout/          app shell rendered by the root route
+    <feature>/       a feature's components
       private/       parts used only inside that feature folder
-  content/           site content as TS, validated by zod (site.ts: owner, links)
-  integrations/      providers/devtools for third-party libs (TanStack Query, …)
+  content/           site content as TS, validated by zod
+  integrations/      providers and devtools for third-party libs
   utils/             shared helpers
-  env.ts             T3 Env schema — the only place env vars are declared
-  router.tsx         router setup (Sentry error collection is configured here)
-  routeTree.gen.ts   GENERATED route tree
   paraglide/         GENERATED Paraglide runtime and messages
 ```
 
