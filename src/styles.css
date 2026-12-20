@@ -33,6 +33,7 @@
   --color-code-foreground: #e6e6ea;
   --color-code-muted-foreground: #9a9aa6;
   --color-code-prompt: #a99bff;
+  --color-code-border: #2c2c34;
 
   --font-sans:
     'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',

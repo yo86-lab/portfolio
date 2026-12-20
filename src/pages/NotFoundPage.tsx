@@ -9,10 +9,24 @@ import { Link } from '#/components/ui/Link'
 import { Text } from '#/components/ui/Text'
 import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
+import { mailtoHref } from '#/utils/mailto'
 import { pagePaths } from '#/utils/routes'
 
+function brokenLinkReportHref(path: string) {
+  return mailtoHref(site.email, {
+    subject: m.error_not_found_contact_subject({ path }),
+    body: [
+      m.error_not_found_contact_body_intro(),
+      '',
+      m.error_contact_body_page({ path }),
+      '',
+      '',
+    ].join('\n'),
+  })
+}
+
 export function NotFoundPage() {
-  const { pathname } = useLocation()
+  const { pathname, publicHref } = useLocation()
   const { routesByPath } = useRouter()
   const routes = pagePaths(Object.values(routesByPath))
 
@@ -37,7 +51,7 @@ export function NotFoundPage() {
         </Button>
         <Text tone="muted" size="sm">
           {m.error_not_found_report()}{' '}
-          <Link href={`mailto:${site.email}`}>
+          <Link href={brokenLinkReportHref(publicHref)}>
             {m.error_not_found_contact()}
           </Link>
         </Text>
