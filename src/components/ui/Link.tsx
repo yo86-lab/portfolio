@@ -4,11 +4,13 @@ import type {
   LinkComponentProps,
   RegisteredRouter,
 } from '@tanstack/react-router'
+import { ArrowUpRight } from 'lucide-react'
 import type { ComponentProps, ReactElement } from 'react'
 import { Link as AriaLink, composeRenderProps } from 'react-aria-components'
 import type { LinkProps as AriaLinkProps } from 'react-aria-components'
 import type { VariantProps } from 'tailwind-variants'
 
+import { m } from '#/paraglide/messages'
 import { tv } from '#/utils/tv'
 
 export const linkStyles = tv({
@@ -53,6 +55,29 @@ const isExternalLink = (
   props: ExternalLinkProps | InternalLinkProps,
 ): props is ExternalLinkProps => props.to === undefined && 'href' in props
 
+const webUrl = /^https?:\/\//
+
+function ExternalLink({ children, ...props }: ExternalLinkProps) {
+  if (!webUrl.test(props.href)) {
+    return <StyledLink {...props}>{children}</StyledLink>
+  }
+
+  return (
+    <StyledLink target="_blank" rel="noopener noreferrer" {...props}>
+      {composeRenderProps(children, (resolvedChildren) => (
+        <>
+          {resolvedChildren}
+          <ArrowUpRight
+            aria-hidden
+            className="ml-0.5 inline size-3.5 shrink-0"
+          />
+          <span className="sr-only">{m.common_opens_in_new_tab()}</span>
+        </>
+      ))}
+    </StyledLink>
+  )
+}
+
 export function Link(props: ExternalLinkProps): ReactElement
 export function Link<
   TRouter extends AnyRouter = RegisteredRouter,
@@ -72,7 +97,7 @@ export function Link<
 ): ReactElement
 export function Link(props: ExternalLinkProps | InternalLinkProps) {
   if (isExternalLink(props)) {
-    return <StyledLink {...props} />
+    return <ExternalLink {...props} />
   }
 
   return <RouterLink {...props} />
