@@ -37,7 +37,7 @@ Before committing, run `pnpm lint`, `pnpm check` and `pnpm typecheck`.
 
 ### Git hooks
 
-Run `pnpm install` first: it installs the git hooks (pre-commit, commit-msg, pre-push), configured in `lefthook.yml`. The e2e tests are not part of them: run `pnpm e2e` yourself.
+Run `pnpm install` first: it installs the git hooks (pre-commit, commit-msg, pre-push), configured in `lefthook.yml`. The e2e tests are not part of them: run `pnpm e2e` yourself; CI (`.github/workflows/ci.yml`) runs them on every pull request.
 
 Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` disables them; set it in CI and in Docker builds only.
 
