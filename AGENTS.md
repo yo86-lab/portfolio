@@ -51,7 +51,8 @@ locales/             Paraglide messages: <concern>.<locale>.json (common.en.json
 project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
 instrument.server.mjs  Sentry server instrumentation (loaded via --import)
 src/
-  routes/            file-based routes (TanStack Router)
+  routes/            file-based routes (TanStack Router): thin, only wiring (loaders, head, /mcp)
+  pages/             page components rendered by the routes (e.g. HomePage.tsx)
   components/        React components
     ui/              base UI components (Button, Link, Heading, Text, Card, …)
     layout/          app shell rendered by __root.tsx (SiteHeader, SiteFooter, SkipLink)
