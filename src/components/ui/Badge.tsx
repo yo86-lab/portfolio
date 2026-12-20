@@ -17,8 +17,16 @@ export const badgeStyles = tv({
 })
 
 export interface BadgeProps
-  extends ComponentProps<'span'>, VariantProps<typeof badgeStyles> {}
+  extends
+    Omit<ComponentProps<'span'>, 'children'>,
+    VariantProps<typeof badgeStyles> {
+  value: string
+}
 
-export function Badge({ tone, className, ...props }: BadgeProps) {
-  return <span {...props} className={badgeStyles({ tone, className })} />
+export function Badge({ value, tone, className, ...props }: BadgeProps) {
+  return (
+    <span {...props} className={badgeStyles({ tone, className })}>
+      {value}
+    </span>
+  )
 }
