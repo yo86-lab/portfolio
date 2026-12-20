@@ -1,5 +1,19 @@
-import { Button as AriaButton, composeRenderProps } from 'react-aria-components'
-import type { ButtonProps as AriaButtonProps } from 'react-aria-components'
+import { createLink } from '@tanstack/react-router'
+import type {
+  AnyRouter,
+  LinkComponentProps,
+  RegisteredRouter,
+} from '@tanstack/react-router'
+import type { ComponentProps, ReactElement } from 'react'
+import {
+  Button as AriaButton,
+  Link as AriaLink,
+  composeRenderProps,
+} from 'react-aria-components'
+import type {
+  ButtonProps as AriaButtonProps,
+  LinkProps as AriaLinkProps,
+} from 'react-aria-components'
 import type { VariantProps } from 'tailwind-variants'
 
 import { tv } from '#/utils/tv'
@@ -28,12 +42,63 @@ export const buttonStyles = tv({
 
 export type ButtonStyleProps = VariantProps<typeof buttonStyles>
 
-export interface ButtonProps extends AriaButtonProps, ButtonStyleProps {}
+interface ButtonStyledLinkProps extends AriaLinkProps, ButtonStyleProps {}
 
-export function Button({ variant, size, className, ...props }: ButtonProps) {
+function ButtonStyledLink({
+  variant,
+  size,
+  className,
+  ...props
+}: ButtonStyledLinkProps) {
+  return (
+    <AriaLink
+      {...props}
+      className={composeRenderProps(className, (resolvedClassName) =>
+        buttonStyles({ variant, size, className: resolvedClassName }),
+      )}
+    />
+  )
+}
+
+const ButtonRouterLink = createLink(ButtonStyledLink)
+
+export interface ActionButtonProps extends AriaButtonProps, ButtonStyleProps {
+  to?: never
+}
+
+type ButtonLinkProps = ComponentProps<typeof ButtonRouterLink>
+
+const isButtonLink = (
+  props: ActionButtonProps | ButtonLinkProps,
+): props is ButtonLinkProps => props.to !== undefined
+
+export function Button(props: ActionButtonProps): ReactElement
+export function Button<
+  TRouter extends AnyRouter = RegisteredRouter,
+  const TFrom extends string = string,
+  const TTo extends string | undefined = undefined,
+  const TMaskFrom extends string = TFrom,
+  const TMaskTo extends string = '',
+>(
+  props: LinkComponentProps<
+    typeof ButtonStyledLink,
+    TRouter,
+    TFrom,
+    TTo,
+    TMaskFrom,
+    TMaskTo
+  >,
+): ReactElement
+export function Button(props: ActionButtonProps | ButtonLinkProps) {
+  if (isButtonLink(props)) {
+    return <ButtonRouterLink {...props} />
+  }
+
+  const { variant, size, className, ...buttonProps } = props
+
   return (
     <AriaButton
-      {...props}
+      {...buttonProps}
       className={composeRenderProps(className, (resolvedClassName) =>
         buttonStyles({ variant, size, className: resolvedClassName }),
       )}
