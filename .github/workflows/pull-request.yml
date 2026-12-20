@@ -105,3 +105,14 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  conclusion:
+    name: 🏁 Conclusion
+    if: ${{ always() }}
+    needs: [format, lint, typecheck, test, build, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 🏁 Check job results
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
