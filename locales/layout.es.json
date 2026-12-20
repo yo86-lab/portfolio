@@ -1,0 +1,14 @@
+{
+  "layout_skip_to_content": "Saltar al contenido",
+  "layout_main_nav_label": "Navegación principal",
+  "layout_menu_label": "Menú",
+  "layout_menu_open": "Abrir el menú",
+  "layout_menu_close": "Cerrar el menú",
+  "layout_footer_copyright": "© {year} {owner}",
+  "layout_footer_powered_by": "Desarrollado con TanStack Start",
+  "layout_footer_mcp": "Servidor MCP en",
+  "layout_footer_links_label": "Encuéntrame en otros sitios",
+  "layout_footer_github": "GitHub",
+  "layout_footer_linkedin": "LinkedIn",
+  "layout_footer_email": "Correo"
+}
