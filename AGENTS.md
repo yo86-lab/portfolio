@@ -41,10 +41,6 @@ Run `pnpm install` first: it installs the git hooks (pre-commit, commit-msg, pre
 
 Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` disables them; set it in CI and in Docker builds only.
 
-### CI
-
-`.github/workflows/quality.yml` runs `pnpm lint`, `pnpm check`, `pnpm typecheck`, `pnpm coverage` and `pnpm build`, one job each, on every pull request and on pushes to `main`. It needs no secrets.
-
 ## Project layout
 
 ```
