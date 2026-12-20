@@ -54,6 +54,25 @@ for (const { locale, path, poweredBy, linksLabel, email } of shells) {
   })
 }
 
+test('web links open in a new tab, the email link does not', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const footer = page.getByRole('contentinfo')
+
+  for (const name of ['GitHub', 'LinkedIn']) {
+    const link = footer.getByRole('link', {
+      name: `${name} (opens in a new tab)`,
+    })
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  }
+
+  await expect(
+    footer.getByRole('link', { name: 'Email', exact: true }),
+  ).not.toHaveAttribute('target')
+})
+
 test('the brand link leads back to the localized home', async ({ page }) => {
   await page.goto('/fr/')
 
