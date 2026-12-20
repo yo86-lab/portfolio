@@ -60,6 +60,7 @@ export default [
       'src/routes/**',
       'src/env.ts',
       'src/server.ts',
+      'src/start.ts',
     ],
     plugins: { local },
     rules: { 'local/require-unit-test': 'error' },
