@@ -6,6 +6,7 @@ import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query
 
 import { getContext } from './integrations/tanstack-query/root-provider'
 import { initSentryClient } from './integrations/sentry/init-client'
+import { RouteError } from '#/components/RouteError'
 
 export function getRouter() {
   const context = getContext()
@@ -16,6 +17,7 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    defaultErrorComponent: RouteError,
     rewrite: {
       input: ({ url }) => deLocalizeUrl(url),
       output: ({ url }) => localizeUrl(url),

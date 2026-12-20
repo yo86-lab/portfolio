@@ -27,7 +27,7 @@ export default [
     files: ['**/*.{jsx,tsx}'],
   },
   {
-    files: ['**/*.{jsx,tsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: { 'better-tailwindcss': betterTailwindcss },
     settings: {
       'better-tailwindcss': {

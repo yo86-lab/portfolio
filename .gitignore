@@ -1,5 +1,6 @@
 # generated
 src/paraglide/
+project.inlang/cache/
 /.claude/skills/.gitignore
 
 node_modules
