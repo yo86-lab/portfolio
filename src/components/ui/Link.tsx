@@ -68,7 +68,7 @@ export function Link<
     TTo,
     TMaskFrom,
     TMaskTo
-  >,
+  > & { href?: never },
 ): ReactElement
 export function Link(props: ExternalLinkProps | InternalLinkProps) {
   if (isExternalLink(props)) {

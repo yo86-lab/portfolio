@@ -64,15 +64,29 @@ const ButtonRouterLink = createLink(ButtonStyledLink)
 
 export interface ActionButtonProps extends AriaButtonProps, ButtonStyleProps {
   to?: never
+  href?: never
 }
 
-type ButtonLinkProps = ComponentProps<typeof ButtonRouterLink>
+export interface ExternalButtonProps extends ButtonStyledLinkProps {
+  href: string
+  to?: never
+}
 
-const isButtonLink = (
-  props: ActionButtonProps | ButtonLinkProps,
-): props is ButtonLinkProps => props.to !== undefined
+type InternalButtonProps = ComponentProps<typeof ButtonRouterLink>
+
+type AnyButtonProps =
+  ActionButtonProps | ExternalButtonProps | InternalButtonProps
+
+const isInternalButton = (
+  props: AnyButtonProps,
+): props is InternalButtonProps => props.to !== undefined
+
+const isExternalButton = (
+  props: AnyButtonProps,
+): props is ExternalButtonProps => 'href' in props && props.href !== undefined
 
 export function Button(props: ActionButtonProps): ReactElement
+export function Button(props: ExternalButtonProps): ReactElement
 export function Button<
   TRouter extends AnyRouter = RegisteredRouter,
   const TFrom extends string = string,
@@ -87,11 +101,15 @@ export function Button<
     TTo,
     TMaskFrom,
     TMaskTo
-  >,
+  > & { href?: never },
 ): ReactElement
-export function Button(props: ActionButtonProps | ButtonLinkProps) {
-  if (isButtonLink(props)) {
+export function Button(props: AnyButtonProps) {
+  if (isInternalButton(props)) {
     return <ButtonRouterLink {...props} />
+  }
+
+  if (isExternalButton(props)) {
+    return <ButtonStyledLink {...props} />
   }
 
   const { variant, size, className, ...buttonProps } = props
