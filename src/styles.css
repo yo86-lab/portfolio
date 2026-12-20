@@ -1,4 +1,73 @@
 @import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+@theme {
+  --color-background: #fafafb;
+  --color-surface: #ffffff;
+  --color-foreground: #18181b;
+  --color-muted-foreground: #5d5d68;
+  --color-border: #e4e4ea;
+  --color-accent: #5335d9;
+  --color-accent-foreground: #ffffff;
+  --color-code: #17171c;
+  --color-code-foreground: #e6e6ea;
+  --color-code-muted-foreground: #9a9aa6;
+  --color-code-prompt: #a99bff;
+
+  --font-sans:
+    'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --tracking-heading: -0.02em;
+
+  --radius-control: 0.375rem;
+  --radius-card: 0.625rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-heading);
+  }
+}
+
+@utility bg-grid-fade {
+  background-image:
+    linear-gradient(
+      to right,
+      --alpha(var(--color-foreground) / 10%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      --alpha(var(--color-foreground) / 10%) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 60% 62% at 74% 32%,
+    #000 20%,
+    transparent 78%
+  );
+}
 
 * {
   box-sizing: border-box;
