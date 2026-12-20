@@ -113,12 +113,6 @@ pnpm build
 pnpm start
 ```
 
-With `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` set, `pnpm build`
-creates a Sentry release named after the git commit, uploads the client and
-server sourcemaps, then deletes them from `.output/`. Without the token it does
-neither. `pnpm build` does not load `.env.local`: pass the variables in the
-environment.
-
 The deployment and release workflow (from a merged pull request to a tagged
 release in production) will be documented in `docs/deployment.md`
 _(upcoming)_.
