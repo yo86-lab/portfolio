@@ -10,6 +10,10 @@ import { getCookie } from '@tanstack/react-start/server'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
+import { SiteFooter } from '#/components/layout/SiteFooter'
+import { SiteHeader } from '#/components/layout/SiteHeader'
+import { SkipLink } from '#/components/layout/SkipLink'
+
 import { getLocale } from '#/paraglide/runtime'
 import {
   parseTheme,
@@ -73,7 +77,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div className="relative isolate flex min-h-dvh flex-col">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 bg-grid-fade"
+          />
+          <SkipLink />
+          <SiteHeader />
+          <main id="content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

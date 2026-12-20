@@ -1,15 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { SettingsMenu } from '#/components/settings/SettingsMenu'
+import { Container } from '#/components/ui/Container'
+import { Heading } from '#/components/ui/Heading'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
   return (
-    <main className="p-8">
-      <div className="flex items-start justify-between">
-        <h1 className="text-4xl font-bold">Portfolio</h1>
-        <SettingsMenu />
-      </div>
-    </main>
+    <Container className="py-14">
+      <Heading.H1>Portfolio</Heading.H1>
+    </Container>
   )
 }
