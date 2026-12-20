@@ -31,21 +31,34 @@ const sizeByLevel: Record<HeadingLevel, HeadingSize> = {
 }
 
 export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
-  level: HeadingLevel
   size?: HeadingSize
 }
 
-export function Heading({
-  level,
-  size = sizeByLevel[level],
-  className,
-  ...props
-}: HeadingProps) {
-  return (
-    <AriaHeading
-      {...props}
-      level={level}
-      className={headingStyles({ size, className })}
-    />
-  )
+function createHeading(level: HeadingLevel) {
+  function LevelHeading({
+    size = sizeByLevel[level],
+    className,
+    ...props
+  }: HeadingProps) {
+    return (
+      <AriaHeading
+        {...props}
+        level={level}
+        className={headingStyles({ size, className })}
+      />
+    )
+  }
+
+  LevelHeading.displayName = `Heading.H${level}`
+
+  return LevelHeading
+}
+
+export const Heading = {
+  H1: createHeading(1),
+  H2: createHeading(2),
+  H3: createHeading(3),
+  H4: createHeading(4),
+  H5: createHeading(5),
+  H6: createHeading(6),
 }
