@@ -14,10 +14,23 @@ import { Text } from '#/components/ui/Text'
 import { site } from '#/content/site'
 import { captureErrorOnce } from '#/integrations/sentry/capture-error'
 import { m } from '#/paraglide/messages'
+import { mailtoHref } from '#/utils/mailto'
 
 const subscribeToNothing = () => () => {}
 
 const actionClassName = 'h-11 px-5 max-sm:h-12 max-sm:w-full'
+
+function errorReportHref(path: string, reference?: string) {
+  const details = [
+    m.error_contact_body_page({ path }),
+    reference && m.error_contact_body_reference({ reference }),
+  ].filter(Boolean)
+
+  return mailtoHref(site.email, {
+    subject: m.error_contact_subject({ path }),
+    body: [m.error_contact_body_intro(), '', ...details, '', ''].join('\n'),
+  })
+}
 
 export function RouteError({ error, reset }: ErrorComponentProps) {
   const router = useRouter()
@@ -86,7 +99,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
         <Text tone="muted" size="sm">
           {m.error_persists()}{' '}
           <Link
-            href={`mailto:${site.email}`}
+            href={errorReportHref(href, eventId)}
             className="text-foreground decoration-border decoration-2"
           >
             {m.error_contact()}
