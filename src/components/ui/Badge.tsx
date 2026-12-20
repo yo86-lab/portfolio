@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import type { VariantProps } from 'tailwind-variants'
 
 import { tv } from '#/utils/tv'
@@ -21,11 +21,13 @@ export interface BadgeProps
     Omit<ComponentProps<'span'>, 'children'>,
     VariantProps<typeof badgeStyles> {
   value: string
+  icon?: ReactNode
 }
 
-export function Badge({ value, tone, className, ...props }: BadgeProps) {
+export function Badge({ value, icon, tone, className, ...props }: BadgeProps) {
   return (
     <span {...props} className={badgeStyles({ tone, className })}>
+      {icon}
       {value}
     </span>
   )

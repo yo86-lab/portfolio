@@ -1,5 +1,21 @@
 {
+  "error_label": "Error de carga",
   "error_title": "Se ha producido un error",
-  "error_description": "No se ha podido cargar esta página.",
-  "error_retry": "Reintentar"
+  "error_description": "No se ha podido cargar esta página. Seguramente sea algo pasajero: vuelve a intentarlo en un momento o vuelve al inicio.",
+  "error_retry": "Reintentar",
+  "error_retrying": "Reintentando…",
+  "error_back_home": "Volver al inicio",
+  "error_persists": "¿El problema persiste?",
+  "error_contact": "Escríbeme",
+  "error_contact_with_reference": "indicando la referencia.",
+  "error_details_title": "detalles del error",
+  "error_details_failed_tag": "fallo",
+  "error_details_retrying_tag": "reintentando",
+  "error_details_failed": "la carga ha fallado",
+  "error_details_retrying": "reintentando…",
+  "error_details_reference": "referencia",
+  "error_copy": "Copiar",
+  "error_copied": "Copiada",
+  "error_copy_reference": "Copiar la referencia",
+  "error_reference_copied": "Referencia copiada"
 }

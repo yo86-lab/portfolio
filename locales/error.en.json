@@ -1,5 +1,21 @@
 {
+  "error_label": "Loading error",
   "error_title": "Something went wrong",
-  "error_description": "This page could not be loaded.",
-  "error_retry": "Try again"
+  "error_description": "This page could not be loaded. It is probably temporary: try again in a moment, or go back home.",
+  "error_retry": "Try again",
+  "error_retrying": "Retrying…",
+  "error_back_home": "Back to home",
+  "error_persists": "Still not working?",
+  "error_contact": "Email me",
+  "error_contact_with_reference": "and quote the reference.",
+  "error_details_title": "error details",
+  "error_details_failed_tag": "failed",
+  "error_details_retrying_tag": "retrying",
+  "error_details_failed": "loading failed",
+  "error_details_retrying": "retrying…",
+  "error_details_reference": "reference",
+  "error_copy": "Copy",
+  "error_copied": "Copied",
+  "error_copy_reference": "Copy the reference",
+  "error_reference_copied": "Reference copied"
 }

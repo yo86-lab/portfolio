@@ -1,5 +1,21 @@
 {
+  "error_label": "Erreur de chargement",
   "error_title": "Une erreur est survenue",
-  "error_description": "Cette page n’a pas pu être chargée.",
-  "error_retry": "Réessayer"
+  "error_description": "Cette page n’a pas pu être chargée. Le problème est sans doute passager : réessaie dans un instant, ou reviens à l’accueil.",
+  "error_retry": "Réessayer",
+  "error_retrying": "Nouvelle tentative…",
+  "error_back_home": "Retour à l’accueil",
+  "error_persists": "Le problème persiste ?",
+  "error_contact": "Écris-moi",
+  "error_contact_with_reference": "en citant la référence.",
+  "error_details_title": "détails de l’erreur",
+  "error_details_failed_tag": "échec",
+  "error_details_retrying_tag": "nouvel essai",
+  "error_details_failed": "le chargement a échoué",
+  "error_details_retrying": "nouvelle tentative en cours…",
+  "error_details_reference": "référence",
+  "error_copy": "Copier",
+  "error_copied": "Copiée",
+  "error_copy_reference": "Copier la référence",
+  "error_reference_copied": "Référence copiée"
 }
