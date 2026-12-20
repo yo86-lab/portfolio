@@ -17,35 +17,62 @@ env:
   LEFTHOOK: 0
 
 jobs:
-  check:
-    name: ${{ matrix.name }}
+  lint:
+    name: 🧹 Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: 🧹 Lint
-            script: lint
-          - name: 💅 Format
-            script: check
-          - name: 🔎 Typecheck
-            script: typecheck
-          - name: 🧪 Tests & coverage
-            script: coverage
-          - name: 🏗️ Build
-            script: build
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
-      - name: 📦 Set up pnpm
-        uses: pnpm/action-setup@v6
-      - name: 🟢 Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - name: 🧩 Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: ${{ matrix.name }}
-        run: pnpm ${{ matrix.script }}
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 🧹 Lint
+        run: pnpm lint
+
+  format:
+    name: 💅 Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 💅 Format
+        run: pnpm check
+
+  typecheck:
+    name: 🔎 Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 🔎 Typecheck
+        run: pnpm typecheck
+
+  test:
+    name: 🧪 Tests & coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 🧪 Tests & coverage
+        run: pnpm coverage
+
+  build:
+    name: 🏗️ Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 🏗️ Build
+        run: pnpm build

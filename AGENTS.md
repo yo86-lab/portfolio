@@ -45,7 +45,7 @@ Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` di
 
 ```
 .claude/settings.json  Claude Code project settings (SessionStart hook, denied commands)
-.github/workflows/   GitHub Actions workflows (quality.yml: lint, format, types, coverage, build)
+.github/             GitHub Actions: workflows/quality.yml (lint, format, types, coverage, build), actions/setup (pnpm, Node, install)
 lefthook.yml         git hooks (pre-commit, commit-msg, pre-push)
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
 project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
