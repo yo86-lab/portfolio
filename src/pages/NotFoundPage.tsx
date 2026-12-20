@@ -11,7 +11,7 @@ import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
 import { pagePaths } from '#/utils/routes'
 
-export function NotFound() {
+export function NotFoundPage() {
   const { pathname } = useLocation()
   const { routesByPath } = useRouter()
   const routes = pagePaths(Object.values(routesByPath))
