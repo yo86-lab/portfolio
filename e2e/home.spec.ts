@@ -1,31 +1,46 @@
 import { expect, test } from '@playwright/test'
 
 const homes = [
-  { locale: 'en', path: '/', currentLocaleText: 'Current locale: en' },
-  { locale: 'fr', path: '/fr/', currentLocaleText: 'Langue actuelle : fr' },
-  { locale: 'es', path: '/es/', currentLocaleText: 'Idioma actual: es' },
+  { locale: 'en', path: '/', languageLabel: 'Language', localeName: 'English' },
+  {
+    locale: 'fr',
+    path: '/fr/',
+    languageLabel: 'Langue',
+    localeName: 'Français',
+  },
+  {
+    locale: 'es',
+    path: '/es/',
+    languageLabel: 'Idioma',
+    localeName: 'Español',
+  },
 ]
 
-for (const { locale, path, currentLocaleText } of homes) {
+for (const { locale, path, languageLabel, localeName } of homes) {
   test(`home page shows its text in ${locale}`, async ({ page }) => {
     await page.goto(path)
 
     await expect(
       page.getByRole('heading', { level: 1, name: 'Portfolio' }),
     ).toBeVisible()
-    await expect(page.getByText(currentLocaleText)).toBeVisible()
+    await expect(
+      page
+        .getByRole('radiogroup', { name: languageLabel })
+        .getByRole('radio', { name: localeName }),
+    ).toBeChecked()
   })
 }
 
 test('switching language translates the home page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('Current locale: en')).toBeVisible()
+  await expect(page.getByRole('radiogroup', { name: 'Language' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'FR' }).click()
-  await expect(page.getByText('Langue actuelle : fr')).toBeVisible()
+  await page.getByRole('radio', { name: 'Français' }).click()
+  await expect(page.getByRole('radiogroup', { name: 'Langue' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Français' })).toBeChecked()
   await expect(page).toHaveURL(/\/fr\/?$/)
 
-  await page.getByRole('button', { name: 'ES' }).click()
-  await expect(page.getByText('Idioma actual: es')).toBeVisible()
+  await page.getByRole('radio', { name: 'Español' }).click()
+  await expect(page.getByRole('radiogroup', { name: 'Idioma' })).toBeVisible()
   await expect(page).toHaveURL(/\/es\/?$/)
 })

@@ -1,43 +1,48 @@
-import { getLocale, locales, setLocale } from '#/paraglide/runtime'
+import { ES, FR, GB } from 'country-flag-icons/react/3x2'
+import type { Key } from 'react-aria-components'
+
+import {
+  ToggleButton,
+  ToggleButtonGroup,
+} from '#/components/ui/ToggleButtonGroup'
 import { m } from '#/paraglide/messages'
+import { getLocale, isLocale, locales, setLocale } from '#/paraglide/runtime'
+import type { Locale } from '#/paraglide/runtime'
+import { localeName } from '#/utils/locale'
 
-export default function ParaglideLocaleSwitcher() {
-  const currentLocale = getLocale()
+const flags: Record<Locale, typeof GB> = { en: GB, fr: FR, es: ES }
 
+function chooseLocale(keys: Set<Key>) {
+  const [selectedKey] = keys
+
+  if (isLocale(selectedKey)) {
+    void setLocale(selectedKey)
+  }
+}
+
+export function LocaleSwitcher() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        gap: '0.5rem',
-        alignItems: 'center',
-        color: 'inherit',
-      }}
+    <ToggleButtonGroup
       aria-label={m.language_label()}
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={[getLocale()]}
+      onSelectionChange={chooseLocale}
     >
-      <span style={{ opacity: 0.85 }}>
-        {m.current_locale({ locale: currentLocale })}
-      </span>
-      <div style={{ display: 'flex', gap: '0.25rem' }}>
-        {locales.map((locale) => (
-          <button
+      {locales.map((locale) => {
+        const Flag = flags[locale]
+
+        return (
+          <ToggleButton
             key={locale}
-            onClick={() => setLocale(locale)}
-            aria-pressed={locale === currentLocale}
-            style={{
-              cursor: 'pointer',
-              padding: '0.35rem 0.75rem',
-              borderRadius: '999px',
-              border: '1px solid #d1d5db',
-              background: locale === currentLocale ? '#0f172a' : 'transparent',
-              color: locale === currentLocale ? '#f8fafc' : 'inherit',
-              fontWeight: locale === currentLocale ? 700 : 500,
-              letterSpacing: '0.01em',
-            }}
+            id={locale}
+            lang={locale}
+            aria-label={localeName(locale)}
           >
-            {locale.toUpperCase()}
-          </button>
-        ))}
-      </div>
-    </div>
+            <Flag aria-hidden className="h-3.5 w-auto rounded-xs" />
+          </ToggleButton>
+        )
+      })}
+    </ToggleButtonGroup>
   )
 }

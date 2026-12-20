@@ -18,7 +18,7 @@ test.describe('with a dark system preference', () => {
 
   test('keeps a forced light theme across reloads', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('button', { name: 'Light' }).click()
+    await page.getByRole('radio', { name: 'Light' }).click()
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
     await expect(page.locator('body')).toHaveCSS(
@@ -29,10 +29,7 @@ test.describe('with a dark system preference', () => {
     await page.reload()
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-    await expect(page.getByRole('button', { name: 'Light' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
+    await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked()
   })
 })
 
@@ -43,13 +40,13 @@ test('switches to dark and back to the system theme', async ({ page }) => {
     lightBackground,
   )
 
-  await page.getByRole('button', { name: 'Dark' }).click()
+  await page.getByRole('radio', { name: 'Dark' }).click()
   await expect(page.locator('body')).toHaveCSS(
     'background-color',
     darkBackground,
   )
 
-  await page.getByRole('button', { name: 'System' }).click()
+  await page.getByRole('radio', { name: 'System' }).click()
   await expect(page.locator('html')).not.toHaveAttribute('data-theme')
   await expect(page.locator('body')).toHaveCSS(
     'background-color',
