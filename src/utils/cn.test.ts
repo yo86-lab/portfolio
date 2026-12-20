@@ -12,6 +12,12 @@ describe('cn', () => {
     expect(cn('px-2 text-sm', 'px-4')).toBe('text-sm px-4')
   })
 
+  it('keeps the last of two conflicting design token classes', () => {
+    expect(
+      cn('rounded-control tracking-heading', 'rounded-card tracking-tight'),
+    ).toBe('rounded-card tracking-tight')
+  })
+
   it('returns an empty string without classes', () => {
     expect(cn(undefined, false)).toBe('')
   })

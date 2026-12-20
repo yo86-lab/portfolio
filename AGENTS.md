@@ -8,7 +8,7 @@ Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR 
 
 - React 19 (with the React Compiler), Vite 8, TypeScript (strict)
 - TanStack Router (file-based routes), TanStack Query, TanStack Form
-- Tailwind CSS 4
+- Tailwind CSS 4, tailwind-variants, React Aria Components
 - Paraglide JS (inlang) for i18n
 - T3 Env + zod for environment variables
 - Sentry (`@sentry/tanstackstart-react`) for errors and tracing
@@ -53,6 +53,7 @@ instrument.server.mjs  Sentry server instrumentation (loaded via --import)
 src/
   routes/            file-based routes (TanStack Router)
   components/        React components
+    ui/              base UI components (Button, Link, Heading, Text, Card, …)
   integrations/      providers/devtools for third-party libs (TanStack Query, …)
   utils/             shared helpers
   env.ts             T3 Env schema — the only place env vars are declared
@@ -101,6 +102,10 @@ export function Hero() {
 - Read env vars only through `env` from `#/env` — never `process.env` or `import.meta.env` directly.
 - When adding a variable, declare it in `src/env.ts` (server vars in `server`, client vars prefixed `VITE_` in `client`) and document it in `.env.example`.
 - Never commit secrets; local values go in `.env.local` (gitignored).
+
+### UI components
+
+Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`).
 
 ### Data fetching
 
