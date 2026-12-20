@@ -1,5 +1,10 @@
 {
   "error_title": "Une erreur est survenue",
   "error_description": "Cette page n’a pas pu être chargée.",
-  "error_retry": "Réessayer"
+  "error_retry": "Réessayer",
+  "error_not_found_title": "Cette page n’existe pas",
+  "error_not_found_description": "Cette adresse ne correspond à aucune page. Elle a peut-être été déplacée, ou le lien contient une faute de frappe.",
+  "error_not_found_home": "Retour à l’accueil",
+  "error_not_found_routes": "Routes du site",
+  "error_not_found_no_match": "aucune route"
 }

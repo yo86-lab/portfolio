@@ -1,5 +1,10 @@
 {
   "error_title": "Se ha producido un error",
   "error_description": "No se ha podido cargar esta página.",
-  "error_retry": "Reintentar"
+  "error_retry": "Reintentar",
+  "error_not_found_title": "Esta página no existe",
+  "error_not_found_description": "Esta dirección no corresponde a ninguna página. Puede que se haya movido o que el enlace tenga una errata.",
+  "error_not_found_home": "Volver al inicio",
+  "error_not_found_routes": "Rutas del sitio",
+  "error_not_found_no_match": "ninguna ruta"
 }

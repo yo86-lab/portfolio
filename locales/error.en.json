@@ -1,5 +1,10 @@
 {
   "error_title": "Something went wrong",
   "error_description": "This page could not be loaded.",
-  "error_retry": "Try again"
+  "error_retry": "Try again",
+  "error_not_found_title": "This page doesn’t exist",
+  "error_not_found_description": "This address doesn’t match any page. It may have moved, or the link has a typo.",
+  "error_not_found_home": "Back to home",
+  "error_not_found_routes": "Site routes",
+  "error_not_found_no_match": "no route"
 }
