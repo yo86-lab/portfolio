@@ -82,7 +82,8 @@ see `lefthook.yml`).
 ├── locales/               # Translation messages: <concern>.<locale>.json (en, fr, es)
 ├── project.inlang/        # inlang project settings and Paraglide compiler options
 ├── src/
-│   ├── components/        # Shared UI components (e.g. SettingsMenu)
+│   ├── components/        # UI components
+│   ├── content/           # Site content, validated by zod
 │   ├── integrations/      # Third-party providers (TanStack Query client, devtools)
 │   ├── pages/             # Page components, rendered by the routes
 │   ├── routes/            # File-based routes (thin: wiring, loaders, /mcp)
