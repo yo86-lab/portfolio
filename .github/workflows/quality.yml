@@ -1,4 +1,4 @@
-name: Quality
+name: ✨ Quality
 
 on:
   pull_request:
@@ -17,19 +17,35 @@ env:
   LEFTHOOK: 0
 
 jobs:
-  quality:
-    name: Quality
+  check:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 🧹 Lint
+            script: lint
+          - name: 💅 Format
+            script: check
+          - name: 🔎 Typecheck
+            script: typecheck
+          - name: 🧪 Tests & coverage
+            script: coverage
+          - name: 🏗️ Build
+            script: build
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+      - name: 📦 Set up pnpm
+        uses: pnpm/action-setup@v6
+      - name: 🟢 Set up Node
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm check
-      - run: pnpm typecheck
-      - run: pnpm coverage
-      - run: pnpm build
+      - name: 🧩 Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: ${{ matrix.name }}
+        run: pnpm ${{ matrix.script }}

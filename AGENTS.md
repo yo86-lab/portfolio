@@ -43,7 +43,7 @@ Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` di
 
 ### CI
 
-`.github/workflows/quality.yml` runs `pnpm lint`, `pnpm check`, `pnpm typecheck`, `pnpm coverage` and `pnpm build` on every pull request and on pushes to `main`. It needs no secrets.
+`.github/workflows/quality.yml` runs `pnpm lint`, `pnpm check`, `pnpm typecheck`, `pnpm coverage` and `pnpm build`, one job each, on every pull request and on pushes to `main`. It needs no secrets.
 
 ## Project layout
 
