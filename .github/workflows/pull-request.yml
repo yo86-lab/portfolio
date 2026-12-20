@@ -67,6 +67,15 @@ jobs:
         uses: ./.github/actions/setup
       - name: 🧪 Tests & coverage
         run: pnpm coverage
+      - name: 📊 Coverage summary
+        if: ${{ !cancelled() && hashFiles('coverage/coverage.txt') != '' }}
+        run: |
+          {
+            echo '## 📊 Coverage'
+            echo '```'
+            cat coverage/coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: 🏗️ Build
