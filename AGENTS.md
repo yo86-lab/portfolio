@@ -54,6 +54,8 @@ src/
   routes/            file-based routes (TanStack Router)
   components/        React components
     ui/              base UI components (Button, Link, Heading, Text, Card, …)
+    <feature>/       a feature's components (e.g. settings/SettingsMenu.tsx)
+      private/       parts used only inside that feature folder
   integrations/      providers/devtools for third-party libs (TanStack Query, …)
   utils/             shared helpers
   env.ts             T3 Env schema — the only place env vars are declared
@@ -105,7 +107,7 @@ export function Hero() {
 
 ### UI components
 
-Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`).
+Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
 
 ### Data fetching
 

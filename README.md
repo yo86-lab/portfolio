@@ -27,7 +27,8 @@ server.
 | [Sentry](https://sentry.io)                                                              | Error monitoring and tracing on both server and client.                                        |
 | [MCP server](https://modelcontextprotocol.io)                                            | Exposes the portfolio to AI assistants at `/mcp` (server named `portfolio`, tools to come).    |
 | [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                 |
-| [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                    | Accessible primitives (button, link, heading, text) behind the base UI components.             |
+| [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                    | Accessible primitives (button, menu, tooltip…) behind the base UI components.                  |
+| [Lucide](https://lucide.dev) + country-flag-icons                                        | Tree-shaken SVG icons and flags.                                                               |
 | [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                           |
 
 ## Getting started
@@ -81,7 +82,7 @@ see `lefthook.yml`).
 ├── locales/               # Translation messages: <concern>.<locale>.json (en, fr, es)
 ├── project.inlang/        # inlang project settings and Paraglide compiler options
 ├── src/
-│   ├── components/        # Shared UI components (e.g. LocaleSwitcher)
+│   ├── components/        # Shared UI components (e.g. SettingsMenu)
 │   ├── integrations/      # Third-party providers (TanStack Query client, devtools)
 │   ├── pages/             # Page components, rendered by the routes
 │   ├── routes/            # File-based routes (thin: wiring, loaders, /mcp)
