@@ -42,9 +42,9 @@ for (const {
 
     await expect(
       page
-        .getByRole('dialog', { name: settingsLabel })
-        .getByRole('radiogroup', { name: languageLabel })
-        .getByRole('radio', { name: localeName }),
+        .getByRole('menu', { name: settingsLabel })
+        .getByRole('group', { name: languageLabel })
+        .getByRole('menuitemradio', { name: localeName }),
     ).toBeChecked()
   })
 }
@@ -53,24 +53,31 @@ test('switching language translates the home page', async ({ page }) => {
   await page.goto('/')
 
   await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByRole('radio', { name: 'Français' }).click()
+  await page.getByRole('menuitemradio', { name: 'Français' }).click()
   await expect(page).toHaveURL(/\/fr\/?$/)
 
   await page.getByRole('button', { name: 'Réglages' }).click()
-  await expect(page.getByRole('radiogroup', { name: 'Langue' })).toBeVisible()
-  await expect(page.getByRole('radio', { name: 'Français' })).toBeChecked()
+  await expect(page.getByRole('group', { name: 'Langue' })).toBeVisible()
+  await expect(
+    page.getByRole('menuitemradio', { name: 'Français' }),
+  ).toBeChecked()
 
-  await page.getByRole('radio', { name: 'Español' }).click()
+  await page.getByRole('menuitemradio', { name: 'Español' }).click()
   await expect(page).toHaveURL(/\/es\/?$/)
   await expect(page.getByRole('button', { name: 'Ajustes' })).toBeVisible()
 })
 
-test('closes the settings with Escape', async ({ page }) => {
+test('drives the settings menu with the keyboard', async ({ page }) => {
   await page.goto('/')
+  const settings = page.getByRole('button', { name: 'Settings' })
 
-  await page.getByRole('button', { name: 'Settings' }).click()
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible()
+  await settings.focus()
+  await page.keyboard.press('Enter')
+  await expect(
+    page.getByRole('menuitemradio', { name: 'English' }),
+  ).toBeFocused()
 
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeHidden()
+  await expect(page.getByRole('menu', { name: 'Settings' })).toBeHidden()
+  await expect(settings).toBeFocused()
 })

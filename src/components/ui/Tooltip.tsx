@@ -1,13 +1,16 @@
-import type { ReactNode } from 'react'
+import { cloneElement, useRef } from 'react'
+import type { ReactElement, Ref } from 'react'
 import {
   Tooltip as AriaTooltip,
-  TooltipTrigger,
+  TooltipContext,
+  TooltipTriggerStateContext,
   composeRenderProps,
 } from 'react-aria-components'
-import type {
-  TooltipProps as AriaTooltipProps,
-  TooltipTriggerComponentProps,
-} from 'react-aria-components'
+import type { TooltipProps as AriaTooltipProps } from 'react-aria-components'
+import { mergeProps } from 'react-aria/mergeProps'
+import { useTooltipTrigger } from 'react-aria/useTooltipTrigger'
+import type { TooltipTriggerProps } from 'react-aria/useTooltipTrigger'
+import { useTooltipTriggerState } from 'react-stately/useTooltipTriggerState'
 
 import { tv } from '#/utils/tv'
 
@@ -17,10 +20,10 @@ export const tooltipStyles = tv({
 
 export interface TooltipProps
   extends
-    Omit<TooltipTriggerComponentProps, 'children'>,
+    TooltipTriggerProps,
     Pick<AriaTooltipProps, 'placement' | 'offset' | 'className'> {
   content: string
-  children: ReactNode
+  children: ReactElement<{ ref?: Ref<HTMLElement> }>
 }
 
 export function Tooltip({
@@ -30,20 +33,37 @@ export function Tooltip({
   offset = 6,
   className,
   delay = 500,
-  ...triggerProps
+  ...triggerOptions
 }: TooltipProps) {
+  const options = { delay, ...triggerOptions }
+  const state = useTooltipTriggerState(options)
+  const triggerRef = useRef<HTMLElement>(null)
+  const { triggerProps, tooltipProps } = useTooltipTrigger(
+    options,
+    state,
+    triggerRef,
+  )
+  const { 'aria-describedby': describedBy, ...visualTriggerProps } =
+    triggerProps
+
   return (
-    <TooltipTrigger delay={delay} {...triggerProps}>
-      {children}
-      <AriaTooltip
-        placement={placement}
-        offset={offset}
-        className={composeRenderProps(className, (resolvedClassName) =>
-          tooltipStyles({ className: resolvedClassName }),
-        )}
-      >
-        {content}
-      </AriaTooltip>
-    </TooltipTrigger>
+    <TooltipTriggerStateContext value={state}>
+      <TooltipContext value={{ ...tooltipProps, triggerRef }}>
+        {cloneElement(children, {
+          ...mergeProps(children.props, visualTriggerProps),
+          ref: triggerRef,
+        })}
+        <AriaTooltip
+          aria-hidden
+          placement={placement}
+          offset={offset}
+          className={composeRenderProps(className, (resolvedClassName) =>
+            tooltipStyles({ className: resolvedClassName }),
+          )}
+        >
+          {content}
+        </AriaTooltip>
+      </TooltipContext>
+    </TooltipTriggerStateContext>
   )
 }
