@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 
 const lightBackground = 'rgb(250, 250, 251)'
 const darkBackground = 'rgb(14, 14, 17)'
+
+async function openSettings(page: Page) {
+  await page.getByRole('button', { name: 'Settings' }).click()
+}
 
 test.describe('with a dark system preference', () => {
   test.use({ colorScheme: 'dark' })
@@ -18,6 +23,7 @@ test.describe('with a dark system preference', () => {
 
   test('keeps a forced light theme across reloads', async ({ page }) => {
     await page.goto('/')
+    await openSettings(page)
     await page.getByRole('radio', { name: 'Light' }).click()
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
@@ -27,6 +33,7 @@ test.describe('with a dark system preference', () => {
     )
 
     await page.reload()
+    await openSettings(page)
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
     await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked()
@@ -40,6 +47,7 @@ test('switches to dark and back to the system theme', async ({ page }) => {
     lightBackground,
   )
 
+  await openSettings(page)
   await page.getByRole('radio', { name: 'Dark' }).click()
   await expect(page.locator('body')).toHaveCSS(
     'background-color',

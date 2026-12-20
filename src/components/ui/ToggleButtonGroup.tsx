@@ -15,7 +15,7 @@ export const toggleButtonGroupStyles = tv({
 })
 
 export const toggleButtonStyles = tv({
-  base: 'inline-flex h-7 min-w-7 cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-0.125rem)] px-1.5 text-sm font-medium text-muted-foreground outline-accent transition-colors data-disabled:cursor-not-allowed data-focus-visible:outline-2 data-focus-visible:outline-offset-2 not-data-selected:data-hovered:bg-foreground/5 not-data-selected:data-hovered:text-foreground not-data-selected:data-pressed:bg-foreground/10 data-selected:bg-accent data-selected:text-accent-foreground',
+  base: 'inline-flex h-7 min-w-8 cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-0.125rem)] px-1.5 text-sm font-medium text-muted-foreground outline-accent transition-colors data-disabled:cursor-not-allowed data-focus-visible:outline-2 data-focus-visible:outline-offset-2 not-data-selected:data-hovered:bg-foreground/5 not-data-selected:data-hovered:text-foreground not-data-selected:data-pressed:bg-foreground/10 data-selected:bg-accent data-selected:text-accent-foreground',
 })
 
 export function ToggleButtonGroup({

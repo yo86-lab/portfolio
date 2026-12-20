@@ -27,7 +27,7 @@ server.
 | [Sentry](https://sentry.io)                                                              | Error monitoring and tracing on both server and client.                                        |
 | [MCP server](https://modelcontextprotocol.io)                                            | Exposes the portfolio to AI assistants at `/mcp` (server named `portfolio`, tools to come).    |
 | [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                 |
-| [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                    | Accessible primitives (button, link, toggle group…) behind the base UI components.             |
+| [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                    | Accessible primitives (button, toggle group, popover…) behind the base UI components.          |
 | [Lucide](https://lucide.dev) + country-flag-icons                                        | Tree-shaken SVG icons and flags.                                                               |
 | [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                           |
 

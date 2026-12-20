@@ -105,7 +105,7 @@ export function Hero() {
 
 ### UI components
 
-Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, ToggleButtonGroup). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
+Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, ToggleButtonGroup, Tooltip, Popover). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
 
 ### Data fetching
 
