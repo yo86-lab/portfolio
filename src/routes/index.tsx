@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { SettingsMenu } from '#/components/SettingsMenu'
+import { SettingsMenu } from '#/components/settings/SettingsMenu'
 
 export const Route = createFileRoute('/')({ component: Home })
 

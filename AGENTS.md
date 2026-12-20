@@ -54,6 +54,8 @@ src/
   routes/            file-based routes (TanStack Router)
   components/        React components
     ui/              base UI components (Button, Link, Heading, Text, Card, …)
+    <feature>/       a feature's components (e.g. settings/SettingsMenu.tsx)
+      private/       parts used only inside that feature folder
   integrations/      providers/devtools for third-party libs (TanStack Query, …)
   utils/             shared helpers
   env.ts             T3 Env schema — the only place env vars are declared
