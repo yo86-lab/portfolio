@@ -7,6 +7,7 @@ const config = {
   trailingComma: 'all',
   plugins: ['prettier-plugin-tailwindcss'],
   tailwindStylesheet: './src/styles.css',
+  tailwindFunctions: ['cn', 'tv'],
 }
 
 export default config
