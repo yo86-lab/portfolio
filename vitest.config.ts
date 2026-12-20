@@ -16,6 +16,7 @@ export default defineConfig({
         'src/routes/**',
         'src/env.ts',
         'src/server.ts',
+        'src/start.ts',
       ],
       thresholds: { 100: true },
     },

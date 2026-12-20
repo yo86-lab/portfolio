@@ -3,6 +3,7 @@ import { devtools } from '@tanstack/devtools-vite'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import { sentryTanstackStart } from '@sentry/tanstackstart-react/vite'
 import { nitro } from 'nitro/vite'
 
 import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
@@ -16,6 +17,12 @@ const config = defineConfig({
     paraglideVitePlugin({ project: './project.inlang' }),
     tailwindcss(),
     tanstackStart(),
+    sentryTanstackStart({
+      sourcemaps: { upload: false, injectDebugIds: false },
+      release: { create: false, finalize: false, setCommits: false },
+      autoInstrumentMiddleware: false,
+      telemetry: false,
+    }),
     nitro({ preset: 'node-server' }),
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),

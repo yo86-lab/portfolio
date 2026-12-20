@@ -1,13 +1,11 @@
 import * as Sentry from '@sentry/tanstackstart-react'
 
-const sentryDsn =
-  import.meta.env?.VITE_SENTRY_DSN ?? process.env.VITE_SENTRY_DSN
+const dsn = process.env.VITE_SENTRY_DSN
 
-if (!sentryDsn) {
-  console.warn('VITE_SENTRY_DSN is not defined. Sentry is not running.')
-} else {
+if (dsn) {
   Sentry.init({
-    dsn: sentryDsn,
+    dsn,
+    environment: process.env.VITE_SENTRY_ENVIRONMENT || 'development',
     dataCollection: {
       userInfo: false,
       httpBodies: [],

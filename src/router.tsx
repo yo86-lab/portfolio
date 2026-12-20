@@ -5,6 +5,7 @@ import { deLocalizeUrl, localizeUrl } from '#/paraglide/runtime'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 
 import { getContext } from './integrations/tanstack-query/root-provider'
+import { initSentryClient } from './integrations/sentry/init-client'
 import { RouteError } from '#/components/RouteError'
 
 export function getRouter() {
@@ -24,6 +25,8 @@ export function getRouter() {
   })
 
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient })
+
+  initSentryClient(router)
 
   return router
 }
