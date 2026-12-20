@@ -23,8 +23,8 @@ export function SettingsMenu() {
   return (
     <MenuTrigger>
       <Tooltip content={m.settings_label()}>
-        <Button variant="ghost" size="icon" aria-label={m.settings_label()}>
-          <Settings aria-hidden className="size-4" />
+        <Button variant="ghost" size="icon-md" aria-label={m.settings_label()}>
+          <Settings aria-hidden />
         </Button>
       </Tooltip>
       <Menu aria-label={m.settings_label()} placement="bottom end">

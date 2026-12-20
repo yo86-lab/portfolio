@@ -32,7 +32,8 @@ export const buttonStyles = tv({
     size: {
       sm: 'h-8 px-3 text-sm',
       md: 'h-10 px-4 text-base',
-      icon: 'size-8',
+      'icon-sm': 'size-6 [&_svg]:size-3.5',
+      'icon-md': 'size-8 [&_svg]:size-4',
     },
   },
   defaultVariants: {
