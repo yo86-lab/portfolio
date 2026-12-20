@@ -10,6 +10,10 @@ import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 
+import { env } from '#/env'
+
+const uploadsToSentry = env.SENTRY_AUTH_TOKEN !== undefined
+
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
@@ -18,8 +22,13 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart(),
     sentryTanstackStart({
-      sourcemaps: { upload: false, injectDebugIds: false },
-      release: { create: false, finalize: false, setCommits: false },
+      authToken: env.SENTRY_AUTH_TOKEN,
+      org: env.SENTRY_ORG,
+      project: env.SENTRY_PROJECT,
+      sourcemaps: { injectDebugIds: uploadsToSentry },
+      release: uploadsToSentry
+        ? undefined
+        : { create: false, finalize: false, setCommits: false },
       autoInstrumentMiddleware: false,
       telemetry: false,
     }),
