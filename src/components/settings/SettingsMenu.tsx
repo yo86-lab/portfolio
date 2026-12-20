@@ -22,17 +22,17 @@ export function SettingsMenu() {
 
   return (
     <Menu.Trigger>
-      <Tooltip content={m.settings_label()}>
+      <Tooltip content={m.common_settings_label()}>
         <Button
           variant="ghost"
           size="icon-lg"
           className="md:size-8 md:[&_svg]:size-4"
-          aria-label={m.settings_label()}
+          aria-label={m.common_settings_label()}
         >
           <Settings aria-hidden />
         </Button>
       </Tooltip>
-      <Menu aria-label={m.settings_label()} placement="bottom end">
+      <Menu aria-label={m.common_settings_label()} placement="bottom end">
         <LocaleMenuSection />
         <Menu.Separator />
         <ThemeMenuSection theme={theme} onThemeChange={chooseTheme} />
