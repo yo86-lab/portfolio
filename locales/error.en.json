@@ -28,5 +28,7 @@
   "error_not_found_routes": "Site routes",
   "error_not_found_no_match": "no route",
   "error_not_found_report": "A broken link on the site?",
-  "error_not_found_contact": "Let me know"
+  "error_not_found_contact": "Let me know",
+  "error_not_found_contact_subject": "Broken link to {path}",
+  "error_not_found_contact_body_intro": "Hi,\n\nI found a broken link on the site."
 }

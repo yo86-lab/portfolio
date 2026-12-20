@@ -28,5 +28,7 @@
   "error_not_found_routes": "Routes du site",
   "error_not_found_no_match": "aucune route",
   "error_not_found_report": "Un lien cassé sur le site ?",
-  "error_not_found_contact": "Écris-moi"
+  "error_not_found_contact": "Écris-moi",
+  "error_not_found_contact_subject": "Lien cassé vers {path}",
+  "error_not_found_contact_body_intro": "Bonjour,\n\nJ’ai trouvé un lien cassé sur le site."
 }
