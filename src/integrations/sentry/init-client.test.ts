@@ -37,7 +37,7 @@ describe('initSentryClient', () => {
     expect(Sentry.init).not.toHaveBeenCalled()
   })
 
-  it('does nothing on the server', () => {
+  it('leaves server initialization to instrument.server.mjs', () => {
     env.VITE_SENTRY_DSN = dsn
 
     initSentryClient(serverRouter)
