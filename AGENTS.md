@@ -49,7 +49,7 @@ Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` di
 lefthook.yml         git hooks (pre-commit, commit-msg, pre-push)
 locales/             Paraglide messages: <concern>.<locale>.json (common.en.json, …)
 project.inlang/      inlang project settings (locales, plugins) and Paraglide compiler options (paraglide.config.ts)
-instrument.server.mjs  Sentry server instrumentation (loaded via --import)
+instrument.server.mjs  Sentry server instrumentation (bundled into the build by the Sentry Vite plugin, --import in dev)
 src/
   routes/            file-based routes (TanStack Router)
   components/        React components
