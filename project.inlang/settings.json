@@ -6,7 +6,8 @@
   "plugin.inlang.messageFormat": {
     "pathPattern": [
       "./locales/common.{locale}.json",
-      "./locales/error.{locale}.json"
+      "./locales/error.{locale}.json",
+      "./locales/theme.{locale}.json"
     ]
   }
 }

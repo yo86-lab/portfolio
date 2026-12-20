@@ -5,10 +5,18 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { createIsomorphicFn } from '@tanstack/react-start'
+import { getCookie } from '@tanstack/react-start/server'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
 import { getLocale } from '#/paraglide/runtime'
+import {
+  parseTheme,
+  readThemeCookie,
+  themeAttribute,
+  themeCookieName,
+} from '#/utils/theme'
 
 import appCss from '../styles.css?url'
 
@@ -18,6 +26,10 @@ interface MyRouterContext {
   queryClient: QueryClient
 }
 
+const getTheme = createIsomorphicFn()
+  .server(() => parseTheme(getCookie(themeCookieName)))
+  .client(() => readThemeCookie(document.cookie))
+
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
     // Other redirect strategies are possible; see
@@ -25,6 +37,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', getLocale())
     }
+
+    return { theme: getTheme() }
   },
 
   head: () => ({
@@ -51,8 +65,10 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const { theme } = Route.useRouteContext()
+
   return (
-    <html lang={getLocale()}>
+    <html lang={getLocale()} data-theme={themeAttribute(theme)}>
       <head>
         <HeadContent />
       </head>

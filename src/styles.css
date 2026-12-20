@@ -5,14 +5,29 @@
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme='light']),
+      :root:not([data-theme='light']) *
+    ) {
+      @slot;
+    }
+  }
+}
+
 @theme {
-  --color-background: #fafafb;
-  --color-surface: #ffffff;
-  --color-foreground: #18181b;
-  --color-muted-foreground: #5d5d68;
-  --color-border: #e4e4ea;
-  --color-accent: #5335d9;
-  --color-accent-foreground: #ffffff;
+  --color-background: light-dark(#fafafb, #0e0e11);
+  --color-surface: light-dark(#ffffff, #141418);
+  --color-foreground: light-dark(#18181b, #ececf0);
+  --color-muted-foreground: light-dark(#5d5d68, #a1a1ac);
+  --color-border: light-dark(#e4e4ea, #2c2c34);
+  --color-accent: light-dark(#5335d9, #a493ff);
+  --color-accent-foreground: light-dark(#ffffff, #140f26);
   --color-code: #17171c;
   --color-code-foreground: #e6e6ea;
   --color-code-muted-foreground: #9a9aa6;
@@ -32,6 +47,18 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
