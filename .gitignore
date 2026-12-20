@@ -1,5 +1,8 @@
 # generated
 src/paraglide/
+project.inlang/*
+!project.inlang/settings.json
+!project.inlang/paraglide.config.ts
 /.claude/skills/.gitignore
 
 node_modules
