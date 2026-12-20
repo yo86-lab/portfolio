@@ -107,8 +107,6 @@ export function Hero() {
 
 Build pages from the base components in `src/components/ui/` (Button, Link, ButtonLink, ExternalLink, Heading, Text, Card, Section, Container, Badge). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`). Internal links go through `Link` or `ButtonLink` (TanStack `createLink`), so they keep typed routes, preloading and localized URLs.
 
-Define variants with `tv` from `#/utils/tv` and merge classes with `cn` from `#/utils/cn`: both know the design tokens (`rounded-control`, `rounded-card`, `tracking-heading`), so a `className` passed to a component overrides them.
-
 ### Data fetching
 
 Use TanStack Query on the client and server functions (`createServerFn` from `@tanstack/react-start`) for server-side work. Validate server function inputs with zod.
