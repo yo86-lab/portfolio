@@ -6,5 +6,7 @@
   "error_not_found_description": "Esta dirección no corresponde a ninguna página. Puede que se haya movido o que el enlace tenga una errata.",
   "error_not_found_home": "Volver al inicio",
   "error_not_found_routes": "Rutas del sitio",
-  "error_not_found_no_match": "ninguna ruta"
+  "error_not_found_no_match": "ninguna ruta",
+  "error_not_found_report": "¿Un enlace roto en el sitio?",
+  "error_not_found_contact": "Escríbeme"
 }

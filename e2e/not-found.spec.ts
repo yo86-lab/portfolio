@@ -47,4 +47,8 @@ test('404 page lists the site routes and the missing one', async ({ page }) => {
     '/',
     '/projects/portfolio-v1no route',
   ])
+  await expect(page.getByRole('link', { name: 'Let me know' })).toHaveAttribute(
+    'href',
+    /^mailto:/,
+  )
 })

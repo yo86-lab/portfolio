@@ -6,5 +6,7 @@
   "error_not_found_description": "Cette adresse ne correspond à aucune page. Elle a peut-être été déplacée, ou le lien contient une faute de frappe.",
   "error_not_found_home": "Retour à l’accueil",
   "error_not_found_routes": "Routes du site",
-  "error_not_found_no_match": "aucune route"
+  "error_not_found_no_match": "aucune route",
+  "error_not_found_report": "Un lien cassé sur le site ?",
+  "error_not_found_contact": "Écris-moi"
 }

@@ -6,5 +6,7 @@
   "error_not_found_description": "This address doesn’t match any page. It may have moved, or the link has a typo.",
   "error_not_found_home": "Back to home",
   "error_not_found_routes": "Site routes",
-  "error_not_found_no_match": "no route"
+  "error_not_found_no_match": "no route",
+  "error_not_found_report": "A broken link on the site?",
+  "error_not_found_contact": "Let me know"
 }
