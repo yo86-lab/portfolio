@@ -107,9 +107,9 @@ export function Hero() {
 
 ### UI components
 
-Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, ToggleButtonGroup, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
+Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
 
-A component made of several parts exposes them as properties of a single export, so only the root is imported: `Menu.Trigger`, `Menu.Section`, `Menu.Item`, `ToggleButtonGroup.Item`, `Heading.H1`. Build it with `Object.assign(Root, { Part })`, or a plain object when there is no root.
+A component made of several parts exposes them as properties of a single export, so only the root is imported: `Menu.Trigger`, `Menu.Section`, `Menu.Item`, `Heading.H1`. Build it with `Object.assign(Root, { Part })`, or a plain object when there is no root.
 
 ### Data fetching
 
