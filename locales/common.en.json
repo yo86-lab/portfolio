@@ -1,5 +1,5 @@
 {
-  "language_label": "Language",
-  "settings_label": "Settings",
+  "common_language_label": "Language",
+  "common_settings_label": "Settings",
   "common_opens_in_new_tab": "(opens in a new tab)"
 }

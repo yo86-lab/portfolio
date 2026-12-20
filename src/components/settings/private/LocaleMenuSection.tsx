@@ -20,7 +20,7 @@ function chooseLocale(keys: Selection) {
 export function LocaleMenuSection() {
   return (
     <Menu.Section
-      title={m.language_label()}
+      title={m.common_language_label()}
       selectionMode="single"
       disallowEmptySelection
       selectedKeys={[getLocale()]}
