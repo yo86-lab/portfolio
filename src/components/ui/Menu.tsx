@@ -5,6 +5,7 @@ import {
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   MenuSection as AriaMenuSection,
+  MenuTrigger,
   Popover,
   Separator,
   composeRenderProps,
@@ -19,8 +20,6 @@ import type {
 import { cn } from '#/utils/cn'
 import { tv } from '#/utils/tv'
 
-export { MenuTrigger } from 'react-aria-components'
-
 export const menuPopoverStyles = tv({
   base: 'min-w-44 rounded-card border border-border bg-surface p-1 shadow-lg outline-none data-entering:animate-fade-in data-exiting:invisible motion-reduce:animate-none',
 })
@@ -32,7 +31,7 @@ export const menuItemStyles = tv({
 export interface MenuProps<T>
   extends AriaMenuProps<T>, Pick<PopoverProps, 'placement' | 'offset'> {}
 
-export function Menu<T extends object>({
+function MenuRoot<T extends object>({
   placement,
   offset = 8,
   className,
@@ -62,7 +61,7 @@ export interface MenuSectionProps<T> extends Omit<
   children: ReactNode
 }
 
-export function MenuSection<T extends object>({
+function MenuSection<T extends object>({
   title,
   children,
   ...props
@@ -85,7 +84,7 @@ export interface MenuItemProps<T> extends Omit<
   children: ReactNode
 }
 
-export function MenuItem<T extends object>({
+function MenuItem<T extends object>({
   children,
   className,
   ...props
@@ -112,6 +111,13 @@ export function MenuItem<T extends object>({
   )
 }
 
-export function MenuSeparator() {
+function MenuSeparator() {
   return <Separator className="m-1 h-px border-none bg-border" />
 }
+
+export const Menu = Object.assign(MenuRoot, {
+  Trigger: MenuTrigger,
+  Section: MenuSection,
+  Item: MenuItem,
+  Separator: MenuSeparator,
+})

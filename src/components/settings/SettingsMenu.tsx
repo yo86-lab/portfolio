@@ -5,7 +5,7 @@ import { Settings } from 'lucide-react'
 import { LocaleMenuSection } from '#/components/settings/private/LocaleMenuSection'
 import { ThemeMenuSection } from '#/components/settings/private/ThemeMenuSection'
 import { Button } from '#/components/ui/Button'
-import { Menu, MenuSeparator, MenuTrigger } from '#/components/ui/Menu'
+import { Menu } from '#/components/ui/Menu'
 import { Tooltip } from '#/components/ui/Tooltip'
 import { m } from '#/paraglide/messages'
 import { saveTheme } from '#/utils/theme'
@@ -21,7 +21,7 @@ export function SettingsMenu() {
   }
 
   return (
-    <MenuTrigger>
+    <Menu.Trigger>
       <Tooltip content={m.settings_label()}>
         <Button variant="ghost" size="icon-md" aria-label={m.settings_label()}>
           <Settings aria-hidden />
@@ -29,9 +29,9 @@ export function SettingsMenu() {
       </Tooltip>
       <Menu aria-label={m.settings_label()} placement="bottom end">
         <LocaleMenuSection />
-        <MenuSeparator />
+        <Menu.Separator />
         <ThemeMenuSection theme={theme} onThemeChange={chooseTheme} />
       </Menu>
-    </MenuTrigger>
+    </Menu.Trigger>
   )
 }

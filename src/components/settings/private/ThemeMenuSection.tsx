@@ -2,7 +2,7 @@ import { Monitor, Moon, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Selection } from 'react-aria-components'
 
-import { MenuItem, MenuSection } from '#/components/ui/Menu'
+import { Menu } from '#/components/ui/Menu'
 import { m } from '#/paraglide/messages'
 import { parseTheme, themes } from '#/utils/theme'
 import type { Theme } from '#/utils/theme'
@@ -29,7 +29,7 @@ export function ThemeMenuSection({
   }
 
   return (
-    <MenuSection
+    <Menu.Section
       title={m.theme_label()}
       selectionMode="single"
       disallowEmptySelection
@@ -40,12 +40,12 @@ export function ThemeMenuSection({
         const { label, Icon } = themeOptions[option]
 
         return (
-          <MenuItem key={option} id={option} textValue={label()}>
+          <Menu.Item key={option} id={option} textValue={label()}>
             <Icon aria-hidden className="size-4 text-muted-foreground" />
             {label()}
-          </MenuItem>
+          </Menu.Item>
         )
       })}
-    </MenuSection>
+    </Menu.Section>
   )
 }

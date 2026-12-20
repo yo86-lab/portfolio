@@ -1,7 +1,7 @@
 import { ES, FR, GB } from 'country-flag-icons/react/3x2'
 import type { Selection } from 'react-aria-components'
 
-import { MenuItem, MenuSection } from '#/components/ui/Menu'
+import { Menu } from '#/components/ui/Menu'
 import { m } from '#/paraglide/messages'
 import { getLocale, isLocale, locales, setLocale } from '#/paraglide/runtime'
 import type { Locale } from '#/paraglide/runtime'
@@ -19,7 +19,7 @@ function chooseLocale(keys: Selection) {
 
 export function LocaleMenuSection() {
   return (
-    <MenuSection
+    <Menu.Section
       title={m.language_label()}
       selectionMode="single"
       disallowEmptySelection
@@ -31,12 +31,12 @@ export function LocaleMenuSection() {
         const name = localeName(locale)
 
         return (
-          <MenuItem key={locale} id={locale} lang={locale} textValue={name}>
+          <Menu.Item key={locale} id={locale} lang={locale} textValue={name}>
             <Flag aria-hidden className="h-auto w-4 rounded-xs" />
             {name}
-          </MenuItem>
+          </Menu.Item>
         )
       })}
-    </MenuSection>
+    </Menu.Section>
   )
 }
