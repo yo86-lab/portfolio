@@ -130,6 +130,7 @@ _(upcoming)_.
 - Run `pnpm lint` and `pnpm check` before opening a PR.
 - Git hooks enforce most of this locally; do not bypass them with
   `--no-verify`.
-- CI (`.github/workflows/quality.yml`) runs lint, format check, typecheck,
-  unit tests with coverage and the production build on every pull request.
+- CI (`.github/workflows/pull-request.yml`) runs lint, format check,
+  typecheck, unit tests with coverage, the production build and the Playwright
+  end-to-end tests on every pull request.
 - Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).
