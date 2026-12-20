@@ -105,7 +105,7 @@ export function Hero() {
 
 ### UI components
 
-Build pages from the base components in `src/components/ui/` (Button, Link, ButtonLink, ExternalLink, Heading, Text, Card, Section, Container, Badge). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`). Internal links go through `Link` or `ButtonLink` (TanStack `createLink`), so they keep typed routes, preloading and localized URLs.
+Build pages from the base components in `src/components/ui/` (Button, Link, ExternalLink, Heading, Text, Card, Section, Container, Badge). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`). Internal links go through `Link` (TanStack `createLink`), so they keep typed routes, preloading and localized URLs; its `primary`, `secondary` and `ghost` variants make a link look like a button.
 
 ### Data fetching
 
