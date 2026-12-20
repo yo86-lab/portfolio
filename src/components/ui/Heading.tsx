@@ -1,0 +1,51 @@
+import { Heading as AriaHeading } from 'react-aria-components'
+import type { HeadingProps as AriaHeadingProps } from 'react-aria-components'
+import type { VariantProps } from 'tailwind-variants'
+
+import { tv } from '#/utils/tv'
+
+export const headingStyles = tv({
+  base: 'text-balance text-foreground',
+  variants: {
+    size: {
+      display: 'text-4xl sm:text-5xl',
+      xl: 'text-3xl',
+      lg: 'text-2xl',
+      md: 'text-xl',
+      sm: 'text-lg',
+    },
+  },
+})
+
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
+
+type HeadingSize = NonNullable<VariantProps<typeof headingStyles>['size']>
+
+const sizeByLevel: Record<HeadingLevel, HeadingSize> = {
+  1: 'xl',
+  2: 'lg',
+  3: 'md',
+  4: 'sm',
+  5: 'sm',
+  6: 'sm',
+}
+
+export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
+  level: HeadingLevel
+  size?: HeadingSize
+}
+
+export function Heading({
+  level,
+  size = sizeByLevel[level],
+  className,
+  ...props
+}: HeadingProps) {
+  return (
+    <AriaHeading
+      {...props}
+      level={level}
+      className={headingStyles({ size, className })}
+    />
+  )
+}

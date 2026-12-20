@@ -2,6 +2,7 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { m } from '#/paraglide/messages'
+import { Button } from '#/components/ui/Button'
 
 export function RouteError({ reset }: ErrorComponentProps) {
   const router = useRouter()
@@ -17,13 +18,9 @@ export function RouteError({ reset }: ErrorComponentProps) {
     <main role="alert" className="p-8">
       <h1 className="text-2xl font-bold">{m.error_title()}</h1>
       <p className="mt-2">{m.error_description()}</p>
-      <button
-        type="button"
-        onClick={retry}
-        className="mt-4 cursor-pointer rounded-sm border px-3 py-1"
-      >
+      <Button variant="secondary" onPress={retry} className="mt-4">
         {m.error_retry()}
-      </button>
+      </Button>
     </main>
   )
 }
