@@ -6,6 +6,60 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
 import local from './eslint-rules/index.js'
 
+const tailwindPaletteColors = [
+  'slate',
+  'gray',
+  'zinc',
+  'neutral',
+  'stone',
+  'mauve',
+  'olive',
+  'mist',
+  'taupe',
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'lime',
+  'green',
+  'emerald',
+  'teal',
+  'cyan',
+  'sky',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+].join('|')
+
+const tailwindColorUtilities = [
+  'bg',
+  'text',
+  'border',
+  'border-[xytrblse]',
+  'outline',
+  'ring',
+  'ring-offset',
+  'inset-ring',
+  'divide',
+  'fill',
+  'stroke',
+  'decoration',
+  'accent',
+  'caret',
+  'shadow',
+  'inset-shadow',
+  'drop-shadow',
+  'text-shadow',
+  'placeholder',
+  'from',
+  'via',
+  'to',
+].join('|')
+
 export default [
   ...tanstackConfig,
   {
@@ -41,6 +95,18 @@ export default [
       'better-tailwindcss/no-duplicate-classes': 'error',
       'better-tailwindcss/no-deprecated-classes': 'error',
       'better-tailwindcss/enforce-canonical-classes': 'error',
+      'better-tailwindcss/no-restricted-classes': [
+        'error',
+        {
+          restrict: [
+            {
+              pattern: `^(?:\\S*:)?!?(?:${tailwindColorUtilities})-((?:${tailwindPaletteColors})-\\d+|black|white)(?:/\\S+)?!?$`,
+              message:
+                'Use a color token from src/styles.css instead of the Tailwind palette color "$1".',
+            },
+          ],
+        },
+      ],
     },
   },
   {
