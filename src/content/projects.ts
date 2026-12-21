@@ -5,7 +5,7 @@ import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.web
 import unbustedImage from '#/assets/projects/unbusted-placeholder.svg'
 
 import { hasDuplicates, httpsUrl, slug, text, yearMonth } from './fields'
-import { localized } from './localized'
+import { localized } from '#/utils/localized'
 
 export const projectSchema = z
   .strictObject({

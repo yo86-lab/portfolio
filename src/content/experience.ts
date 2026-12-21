@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 import { text, year } from './fields'
-import { localized } from './localized'
+import { localized } from '#/utils/localized'
 
 export const experienceEntrySchema = z
   .strictObject({

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 import { paragraphs, text } from './fields'
-import { localized } from './localized'
+import { localized } from '#/utils/localized'
 
 export const profileSchema = z.strictObject({
   status: localized(text),
