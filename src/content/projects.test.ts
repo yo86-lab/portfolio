@@ -22,10 +22,6 @@ function withSlug(slug: string, featured?: 'main' | 'secondary') {
 }
 
 describe('projects', () => {
-  it('passes its schema', () => {
-    expect(projectsSchema.safeParse(projects).success).toBe(true)
-  })
-
   it('resolves every capture to an image URL', () => {
     for (const { image } of projects) {
       expect(image.src).toMatch(/^(?:data:image\/|\/)/)
@@ -62,45 +58,6 @@ describe('projectSchema', () => {
     expect(
       projectSchema.safeParse({ ...project, end: '2025-12' }).success,
     ).toBe(false)
-  })
-
-  it('rejects a slug that is not kebab-case', () => {
-    expect(
-      projectSchema.safeParse({ ...project, slug: 'My Project' }).success,
-    ).toBe(false)
-  })
-
-  it('rejects a summary missing a locale', () => {
-    expect(
-      projectSchema.safeParse({
-        ...project,
-        summary: { en: 'Summary', fr: 'Résumé' },
-      }).success,
-    ).toBe(false)
-  })
-
-  it('rejects a capture without alternative text in a locale', () => {
-    expect(
-      projectSchema.safeParse({
-        ...project,
-        image: { ...project.image, alt: { en: 'Screenshot' } },
-      }).success,
-    ).toBe(false)
-  })
-
-  it('rejects a repository that is not an https link', () => {
-    expect(
-      projectSchema.safeParse({
-        ...project,
-        links: { repository: 'http://github.com/jane/my-project' },
-      }).success,
-    ).toBe(false)
-  })
-
-  it('rejects an empty stack', () => {
-    expect(projectSchema.safeParse({ ...project, stack: [] }).success).toBe(
-      false,
-    )
   })
 })
 

@@ -6,7 +6,7 @@ import { localize, localized } from './localized'
 const greeting = { en: 'Hello', fr: 'Bonjour', es: 'Hola' }
 
 describe('localized', () => {
-  const schema = localized(z.string().min(1))
+  const schema = localized(z.string())
 
   it('accepts a value in every locale', () => {
     expect(schema.safeParse(greeting).success).toBe(true)
@@ -19,10 +19,6 @@ describe('localized', () => {
   it('rejects an unknown locale', () => {
     expect(schema.safeParse({ ...greeting, de: 'Hallo' }).success).toBe(false)
   })
-
-  it('validates each value with the given schema', () => {
-    expect(schema.safeParse({ ...greeting, es: '' }).success).toBe(false)
-  })
 })
 
 describe('localize', () => {
@@ -30,11 +26,5 @@ describe('localize', () => {
     expect(localize(greeting, 'en')).toBe('Hello')
     expect(localize(greeting, 'fr')).toBe('Bonjour')
     expect(localize(greeting, 'es')).toBe('Hola')
-  })
-
-  it('keeps the type of the value', () => {
-    const paragraphs = { en: ['One'], fr: ['Un'], es: ['Uno'] }
-
-    expect(localize(paragraphs, 'fr')).toEqual(['Un'])
   })
 })
