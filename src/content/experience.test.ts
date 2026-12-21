@@ -5,8 +5,8 @@ import { experienceSchema } from './experience'
 const entry = {
   start: 2024,
   end: 2025,
-  title: { en: 'Title', fr: 'Titre', es: 'Título' },
-  description: { en: 'Text', fr: 'Texte', es: 'Texto' },
+  title: () => 'Title',
+  description: () => 'Text',
 }
 
 describe('experienceSchema', () => {

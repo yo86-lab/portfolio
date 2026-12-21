@@ -5,7 +5,7 @@ import { projectSchema, projects, projectsSchema } from './projects'
 const project = {
   slug: 'my-project',
   title: 'My project',
-  summary: { en: 'Summary', fr: 'Résumé', es: 'Resumen' },
+  summary: () => 'Summary',
   stack: ['React'],
   status: 'completed',
   start: '2026-01',
@@ -13,7 +13,7 @@ const project = {
   links: { repository: 'https://github.com/jane/my-project' },
   image: {
     src: '/src/assets/projects/my-project.png',
-    alt: { en: 'Screenshot', fr: 'Capture', es: 'Captura' },
+    alt: () => 'Screenshot',
   },
 }
 

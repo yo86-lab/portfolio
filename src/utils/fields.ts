@@ -1,8 +1,15 @@
 import { z } from 'zod'
 
-export const text = z.string().trim().min(1)
+import type { Locale } from '#/paraglide/runtime'
 
-export const paragraphs = z.array(text).min(1)
+export type Message = (
+  inputs?: Record<string, never>,
+  options?: { locale?: Locale },
+) => string
+
+export const message = z.custom<Message>((value) => typeof value === 'function')
+
+export const text = z.string().trim().min(1)
 
 export const httpsUrl = z.url({ protocol: /^https$/ })
 

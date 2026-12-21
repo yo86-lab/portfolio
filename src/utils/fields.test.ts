@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { hasDuplicates, slug, yearMonth } from './fields'
+import { hasDuplicates, message, slug, yearMonth } from './fields'
 
 describe('slug', () => {
   it.each(['unbusted', 'the-tilted-director', 'project-2'])(
@@ -35,5 +35,15 @@ describe('hasDuplicates', () => {
 
   it('accepts distinct values', () => {
     expect(hasDuplicates(['a', 'b'])).toBe(false)
+  })
+})
+
+describe('message', () => {
+  it('accepts a message function', () => {
+    expect(message.safeParse(() => 'Hello').success).toBe(true)
+  })
+
+  it('rejects a plain string', () => {
+    expect(message.safeParse('Hello').success).toBe(false)
   })
 })
