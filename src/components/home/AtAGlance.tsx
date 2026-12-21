@@ -21,7 +21,7 @@ export function AtAGlance() {
       aria-labelledby="path-title"
       className="grid gap-x-16 gap-y-7 pb-20 sm:pb-28 lg:grid-cols-2 lg:items-start"
     >
-      <div className="flex min-w-0 flex-col gap-7 lg:col-start-1">
+      <div className="flex min-w-0 flex-col gap-7">
         <SectionHeading id="path-title">{m.home_path_title()}</SectionHeading>
         <ol className="flex flex-col gap-6 border-l border-border">
           {experience.map((entry, index) => {
@@ -61,27 +61,29 @@ export function AtAGlance() {
           })}
         </ol>
       </div>
-      <GitHubActivity className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-start-1">
-        {site.resume && (
-          <Button
-            href={site.resume}
-            download
-            variant="secondary"
-            className="h-11 px-4.5"
+      <div className="flex min-w-0 flex-col gap-6">
+        <GitHubActivity />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {site.resume && (
+            <Button
+              href={site.resume}
+              download
+              variant="secondary"
+              className="h-11 px-4.5"
+            >
+              <Download aria-hidden className="size-4" />
+              {m.home_path_cv()}
+            </Button>
+          )}
+          <Link
+            to="/about"
+            variant="plain"
+            className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 data-hovered:underline"
           >
-            <Download aria-hidden className="size-4" />
-            {m.home_path_cv()}
-          </Button>
-        )}
-        <Link
-          to="/about"
-          variant="plain"
-          className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 data-hovered:underline"
-        >
-          {m.home_path_about()}
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
+            {m.home_path_about()}
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
       </div>
     </section>
   )

@@ -95,17 +95,12 @@ function Calendar({ contributions }: { contributions: Contributions }) {
   )
 }
 
-export function GitHubActivity({ className }: { className?: string }) {
+export function GitHubActivity() {
   const { data } = useSuspenseQuery(contributionsQueryOptions)
   const handle = new URL(site.github).pathname.slice(1)
 
   return (
-    <figure
-      className={cn(
-        'm-0 flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-6',
-        className,
-      )}
-    >
+    <figure className="m-0 flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-6">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-[15px] font-semibold">
           {m.home_github_title()}
