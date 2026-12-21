@@ -32,7 +32,7 @@ export function HomeHero() {
             {m.home_hero_cta_projects()}
             <ArrowRight aria-hidden className="size-4" />
           </Button>
-          <Button href="#contact" variant="secondary" className="h-11 px-5">
+          <Button to="/contact" variant="secondary" className="h-11 px-5">
             {m.home_hero_cta_contact()}
           </Button>
         </div>

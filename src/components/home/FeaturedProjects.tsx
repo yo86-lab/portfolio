@@ -129,11 +129,10 @@ export function FeaturedProjects() {
           ))}
           <Button
             to="/projects"
-            variant="secondary"
-            className="h-13 px-6 text-lg sm:self-start sm:justify-self-start"
+            className="h-14 px-8 text-lg sm:self-start sm:justify-self-start"
           >
             {m.home_projects_all()}
-            <ArrowRight aria-hidden className="size-4.5" />
+            <ArrowRight aria-hidden className="size-5" />
           </Button>
         </div>
       </div>

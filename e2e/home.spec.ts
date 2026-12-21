@@ -178,7 +178,7 @@ test('featured projects lead to their pages', async ({ page }) => {
   ).toBeVisible()
 
   await page.goBack()
-  await page.getByRole('link', { name: 'Tous les projets' }).click()
+  await page.getByRole('link', { name: 'Voir tous mes projets' }).click()
   await expect(page).toHaveURL(/\/fr\/projects$/)
 })
 
@@ -214,15 +214,16 @@ test('the contact band links to the contact page and the email', async ({
   await expect(page).toHaveURL(/\/es\/contact$/)
 })
 
-test('the hero contact button scrolls to the contact band', async ({
-  page,
-}) => {
+test('the hero contact button leads to the contact page', async ({ page }) => {
   await page.goto('/')
 
-  await page.getByRole('link', { name: 'Contact me' }).first().click()
+  await page
+    .getByRole('region', { name: 'Full-stack developer, product-minded.' })
+    .getByRole('link', { name: 'Contact me' })
+    .click()
 
-  await expect(page).toHaveURL(/#contact$/)
+  await expect(page).toHaveURL(/\/contact$/)
   await expect(
-    page.getByRole('heading', { name: 'A role, a project, a question?' }),
-  ).toBeInViewport()
+    page.getByRole('heading', { level: 1, name: 'Contact' }),
+  ).toBeVisible()
 })

@@ -8,11 +8,7 @@ import { m } from '#/paraglide/messages'
 
 export function ContactBand() {
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="scroll-mt-6 pb-20 sm:pb-28"
-    >
+    <section aria-labelledby="contact-title" className="pb-20 sm:pb-28">
       <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-card border border-border bg-surface p-6 sm:p-12">
         <div className="flex min-w-0 flex-[1_1_26rem] flex-col gap-2.5">
           <SectionHeading id="contact-title">

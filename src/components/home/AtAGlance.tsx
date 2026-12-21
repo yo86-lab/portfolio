@@ -19,7 +19,7 @@ export function AtAGlance() {
   return (
     <section
       aria-labelledby="path-title"
-      className="grid gap-x-16 gap-y-7 pb-20 sm:pb-28 lg:grid-cols-2 lg:items-center"
+      className="grid gap-x-16 gap-y-7 pb-20 sm:pb-28 lg:grid-cols-2 lg:items-start"
     >
       <div className="flex min-w-0 flex-col gap-7 lg:col-start-1">
         <SectionHeading id="path-title">{m.home_path_title()}</SectionHeading>
