@@ -127,13 +127,12 @@ export function FeaturedProjects() {
               index={index + 1}
             />
           ))}
-          <Button
-            to="/projects"
-            className="h-14 px-8 text-lg sm:self-start sm:justify-self-start"
-          >
-            {m.home_projects_all()}
-            <ArrowRight aria-hidden className="size-5" />
-          </Button>
+          <div className="sm:px-6 sm:pt-6">
+            <Button to="/projects" className="h-14 w-full px-8 text-lg">
+              {m.home_projects_all()}
+              <ArrowRight aria-hidden className="size-5" />
+            </Button>
+          </div>
         </div>
       </div>
     </section>

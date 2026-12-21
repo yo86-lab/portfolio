@@ -16,7 +16,7 @@ import { cn } from '#/utils/cn'
 import { tv } from '#/utils/tv'
 
 export const tabStyles = tv({
-  base: 'inline-flex min-h-9 cursor-pointer items-center rounded-sm border-b-2 border-transparent px-2.5 text-xs whitespace-nowrap outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:-outline-offset-2',
+  base: 'inline-flex min-h-9 cursor-pointer items-center border-b-2 border-transparent px-2.5 text-xs whitespace-nowrap outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:-outline-offset-2',
   variants: {
     tone: {
       default:
