@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
+import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.webp'
 import unbustedImage from '#/assets/projects/unbusted-placeholder.svg'
 
 import { hasDuplicates, httpsUrl, slug, text, yearMonth } from './fields'
@@ -84,5 +86,56 @@ export const projects = projectsSchema.parse([
       },
     },
     featured: 'main',
+  },
+  {
+    slug: 'secretoprivado',
+    title: 'Secretoprivado',
+    summary: {
+      en: 'An online catalogue for a wine merchant, kept up to date by the merchant directly from a Google Sheets spreadsheet.',
+      fr: 'Un catalogue en ligne pour un marchand de vin, qu’il met à jour lui-même depuis une feuille Google Sheets.',
+      es: 'Un catálogo en línea para un comerciante de vinos, que él mismo actualiza desde una hoja de Google Sheets.',
+    },
+    stack: ['Astro', 'Google Sheets'],
+    status: 'completed',
+    start: '2026-07',
+    end: '2026-07',
+    links: {
+      repository: 'https://github.com/secretoprivado/wines_catalog',
+      website: 'https://secretoprivado.github.io/wines_catalog/',
+    },
+    image: {
+      src: secretoprivadoImage,
+      alt: {
+        en: 'Home page of the La Cave Secretoprivado catalogue: an elegant title on a cream background, tabs for wines, spirits, services and the customer’s selection, a catalogue filter and Spanish wines listed by region.',
+        fr: 'Page d’accueil du catalogue La Cave Secretoprivado : titre élégant sur fond crème, onglets Vins, Spiritueux, Moi et mes services et Ma sélection, filtre du catalogue et vins d’Espagne classés par région.',
+        es: 'Página de inicio del catálogo La Cave Secretoprivado: título elegante sobre fondo crema, pestañas de vinos, licores, servicios y selección, un filtro del catálogo y los vinos de España ordenados por región.',
+      },
+    },
+    featured: 'secondary',
+  },
+  {
+    slug: 'the-tilted-director',
+    title: 'The Tilted Director',
+    summary: {
+      en: 'A poker tournament manager for games with friends, no sign-up or setup needed: everything runs in the browser, with no server or database.',
+      fr: 'Un gestionnaire de tournoi de poker pour des parties entre amis, sans inscription ni configuration : tout tourne dans le navigateur, sans serveur ni base de données.',
+      es: 'Un gestor de torneos de póker para partidas entre amigos, sin registro ni configuración: todo funciona en el navegador, sin servidor ni base de datos.',
+    },
+    stack: ['React', 'Zustand'],
+    status: 'completed',
+    start: '2026-04',
+    end: '2026-04',
+    links: {
+      website: 'https://tilted-director.yolab.fr/',
+    },
+    image: {
+      src: tiltedDirectorImage,
+      alt: {
+        en: 'The Tilted Director dashboard during a tournament: a 19:42 timer at level 3 (blinds 100/200), 5 of 6 players left, a $140 prize pool and a bottom navigation bar, on a poker-table green background.',
+        fr: 'Tableau de bord de The Tilted Director pendant un tournoi : minuteur à 19:42 au niveau 3 (blindes 100/200), 5 joueurs sur 6, prize pool de 140 $ et barre de navigation en bas, sur un fond vert de table de poker.',
+        es: 'Panel de The Tilted Director durante un torneo: temporizador en 19:42 en el nivel 3 (ciegas 100/200), 5 de 6 jugadores, un bote de 140 $ y una barra de navegación inferior, sobre un fondo verde de mesa de póker.',
+      },
+    },
+    featured: 'secondary',
   },
 ])
