@@ -14,7 +14,7 @@ const homes = [
       'How I work',
       'AI writes fast. I decide what ships to production.',
       'At a glance',
-      'A role, a project, a question?',
+      'Let’s build something together.',
     ],
   },
   {
@@ -30,7 +30,7 @@ const homes = [
       'Ma façon de travailler',
       'L’IA écrit vite. Je décide de ce qui part en prod.',
       'En bref',
-      'Un poste, un projet, une question ?',
+      'Construisons quelque chose ensemble.',
     ],
   },
   {
@@ -46,7 +46,7 @@ const homes = [
       'Mi forma de trabajar',
       'La IA escribe rápido. Yo decido qué llega a producción.',
       'En resumen',
-      '¿Un puesto, un proyecto, una pregunta?',
+      'Construyamos algo juntos.',
     ],
   },
 ]
@@ -204,7 +204,7 @@ test('the contact band links to the contact page and the email', async ({
 }) => {
   await page.goto('/es/')
   const band = page.getByRole('region', {
-    name: '¿Un puesto, un proyecto, una pregunta?',
+    name: 'Construyamos algo juntos.',
   })
 
   await expect(

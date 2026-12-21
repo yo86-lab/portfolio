@@ -53,8 +53,8 @@
   "home_github_more": "more",
   "home_github_last": "Last contribution",
   "home_github_unavailable": "Activity unavailable right now.",
-  "home_contact_title": "A role, a project, a question?",
-  "home_contact_description": "Let’s talk about your team and what you’re building.",
+  "home_contact_title": "Let’s build something together.",
+  "home_contact_description": "Tell me about your team and your projects, I’ll get back to you quickly.",
   "home_github_total": [
     {
       "declarations": [
