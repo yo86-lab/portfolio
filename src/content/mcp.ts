@@ -1,0 +1,50 @@
+import { z } from 'zod'
+
+import { hasDuplicates, httpsUrl, slug, text } from './fields'
+
+export const mcpSchema = z.strictObject({
+  endpoint: httpsUrl,
+  clients: z
+    .array(
+      z.strictObject({
+        id: slug,
+        name: text,
+        snippet: text,
+        file: text.optional(),
+      }),
+    )
+    .min(1)
+    .refine((clients) => !hasDuplicates(clients.map(({ id }) => id)), {
+      message: 'Each MCP client needs a unique id',
+    }),
+})
+
+export type Mcp = z.infer<typeof mcpSchema>
+
+const endpoint = 'https://yoannauroy.fr/mcp'
+
+export const mcp = mcpSchema.parse({
+  endpoint,
+  clients: [
+    {
+      id: 'claude-code',
+      name: 'Claude Code',
+      snippet: `claude mcp add --transport http portfolio ${endpoint}`,
+    },
+    {
+      id: 'codex',
+      name: 'Codex',
+      snippet: `codex mcp add portfolio --url ${endpoint}`,
+    },
+    {
+      id: 'cursor',
+      name: 'Cursor',
+      file: '~/.cursor/mcp.json',
+      snippet: JSON.stringify(
+        { mcpServers: { portfolio: { url: endpoint } } },
+        null,
+        2,
+      ),
+    },
+  ],
+})
