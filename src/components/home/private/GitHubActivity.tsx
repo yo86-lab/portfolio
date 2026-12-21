@@ -29,8 +29,7 @@ const levelClassNames: Record<ContributionLevel, string> = {
 const legendLevels: ContributionLevel[] = [0, 1, 2, 3, 4]
 
 function Calendar({ contributions }: { contributions: Contributions }) {
-  const { weeks, total, recentTotal, daysSinceLast, privatePercent } =
-    contributions
+  const { weeks, total, recentTotal, daysSinceLast } = contributions
   const firstRecentWeek = weeks.length - recentActivityWeeks
 
   return (
@@ -82,21 +81,16 @@ function Calendar({ contributions }: { contributions: Contributions }) {
           <span className="ml-1">{m.home_github_more()}</span>
         </span>
       </div>
-      <figcaption className="flex flex-col gap-1 border-t border-border pt-4">
-        {daysSinceLast !== null && (
-          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-sm text-muted-foreground">
-              {m.home_github_last()}
-            </span>
-            <span className="font-mono text-sm">
-              {formatDaysAgo(daysSinceLast, getLocale())}
-            </span>
+      {daysSinceLast !== null && (
+        <figcaption className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-4">
+          <span className="text-sm text-muted-foreground">
+            {m.home_github_last()}
           </span>
-        )}
-        <span className="font-mono text-xs text-muted-foreground">
-          {m.home_github_private({ percent: privatePercent })}
-        </span>
-      </figcaption>
+          <span className="font-mono text-sm">
+            {formatDaysAgo(daysSinceLast, getLocale())}
+          </span>
+        </figcaption>
+      )}
     </>
   )
 }

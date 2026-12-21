@@ -30,25 +30,12 @@ export interface Contributions {
   total: number
   recentTotal: number
   daysSinceLast: number | null
-  privatePercent: number
 }
-
-const byRepository = z.array(
-  z.object({
-    repository: z.object({ isPrivate: z.boolean() }),
-    contributions: z.object({ totalCount: z.number() }),
-  }),
-)
 
 const responseSchema = z.object({
   data: z.object({
     viewer: z.object({
       contributionsCollection: z.object({
-        restrictedContributionsCount: z.number(),
-        commitContributionsByRepository: byRepository,
-        issueContributionsByRepository: byRepository,
-        pullRequestContributionsByRepository: byRepository,
-        pullRequestReviewContributionsByRepository: byRepository,
         contributionCalendar: z.object({
           totalContributions: z.number(),
           weeks: z.array(
@@ -72,16 +59,9 @@ const responseSchema = z.object({
 
 export type ContributionsResponse = z.infer<typeof responseSchema>
 
-const repositoryFields = 'repository { isPrivate } contributions { totalCount }'
-
 export const contributionsQuery = `query ($from: DateTime!, $to: DateTime!) {
   viewer {
     contributionsCollection(from: $from, to: $to) {
-      restrictedContributionsCount
-      commitContributionsByRepository(maxRepositories: 100) { ${repositoryFields} }
-      issueContributionsByRepository(maxRepositories: 100) { ${repositoryFields} }
-      pullRequestContributionsByRepository(maxRepositories: 100) { ${repositoryFields} }
-      pullRequestReviewContributionsByRepository(maxRepositories: 100) { ${repositoryFields} }
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
@@ -110,8 +90,8 @@ export function parseContributions(
   response: ContributionsResponse,
   now: Date,
 ): Contributions {
-  const collection = response.data.viewer.contributionsCollection
-  const calendar = collection.contributionCalendar
+  const calendar =
+    response.data.viewer.contributionsCollection.contributionCalendar
   const weeks = calendar.weeks.map((week) =>
     week.contributionDays.map((day) => ({
       date: day.date,
@@ -125,32 +105,15 @@ export function parseContributions(
     .reverse()
     .find((day) => day.count > 0)
 
-  const privateCount = [
-    collection.commitContributionsByRepository,
-    collection.issueContributionsByRepository,
-    collection.pullRequestContributionsByRepository,
-    collection.pullRequestReviewContributionsByRepository,
-  ]
-    .flat()
-    .filter((entry) => entry.repository.isPrivate)
-    .reduce(
-      (total, entry) => total + entry.contributions.totalCount,
-      collection.restrictedContributionsCount,
-    )
-
-  const total = calendar.totalContributions
-
   return {
     weeks,
-    total,
+    total: calendar.totalContributions,
     recentTotal: sumCounts(weeks.slice(-recentActivityWeeks).flat()),
     daysSinceLast: lastActiveDay
       ? Math.round(
           (startOfUtcDay(now) - Date.parse(lastActiveDay.date)) / dayMs,
         )
       : null,
-    privatePercent:
-      total === 0 ? 0 : Math.min(100, Math.round((privateCount / total) * 100)),
   }
 }
 

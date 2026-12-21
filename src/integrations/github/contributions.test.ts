@@ -11,10 +11,6 @@ import type { Contributions, ContributionsResponse } from './contributions'
 
 const now = new Date('2026-12-21T15:00:00Z')
 
-function repositories(isPrivate: boolean, totalCount: number) {
-  return [{ repository: { isPrivate }, contributions: { totalCount } }]
-}
-
 type CalendarDay =
   ContributionsResponse['data']['viewer']['contributionsCollection']['contributionCalendar']['weeks'][number]['contributionDays'][number]
 
@@ -30,20 +26,11 @@ const activeDays: CalendarDay[] = [
 function response({
   days = activeDays,
   total = 10,
-  restricted = 4,
 } = {}): ContributionsResponse {
   return {
     data: {
       viewer: {
         contributionsCollection: {
-          restrictedContributionsCount: restricted,
-          commitContributionsByRepository: [
-            ...repositories(true, 2),
-            ...repositories(false, 3),
-          ],
-          issueContributionsByRepository: [],
-          pullRequestContributionsByRepository: repositories(true, 1),
-          pullRequestReviewContributionsByRepository: [],
           contributionCalendar: {
             totalContributions: total,
             weeks: [
@@ -83,24 +70,16 @@ describe('parseContributions', () => {
       total: 10,
       recentTotal: 3,
       daysSinceLast: 2,
-      privatePercent: 70,
     })
   })
 
-  it('has no last contribution and no private share without contributions', () => {
+  it('has no last contribution without contributions', () => {
     const contributions = parseContributions(
-      response({ days: [], total: 0, restricted: 0 }),
+      response({ days: [], total: 0 }),
       now,
     )
 
     expect(contributions.daysSinceLast).toBeNull()
-    expect(contributions.privatePercent).toBe(0)
-  })
-
-  it('caps the private share at 100 %', () => {
-    expect(parseContributions(response({ total: 2 }), now).privatePercent).toBe(
-      100,
-    )
   })
 })
 
@@ -164,7 +143,6 @@ describe('createContributionsLoader', () => {
     total: 1,
     recentTotal: 1,
     daysSinceLast: 0,
-    privatePercent: 0,
   }
 
   function setup(load: (token: string) => Promise<Contributions>) {
