@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { text } from './fields'
+import { text } from '#/utils/fields'
 import { localized } from '#/utils/localized'
 
 export const methodSchema = z

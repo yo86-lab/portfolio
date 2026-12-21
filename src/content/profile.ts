@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { paragraphs, text } from './fields'
+import { paragraphs, text } from '#/utils/fields'
 import { localized } from '#/utils/localized'
 
 export const profileSchema = z.strictObject({

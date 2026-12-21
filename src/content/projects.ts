@@ -4,7 +4,7 @@ import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
 import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.webp'
 import unbustedImage from '#/assets/projects/unbusted-placeholder.svg'
 
-import { hasDuplicates, httpsUrl, slug, text, yearMonth } from './fields'
+import { hasDuplicates, httpsUrl, slug, text, yearMonth } from '#/utils/fields'
 import { localized } from '#/utils/localized'
 
 export const projectSchema = z

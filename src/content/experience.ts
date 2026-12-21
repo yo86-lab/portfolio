@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { text, year } from './fields'
+import { text, year } from '#/utils/fields'
 import { localized } from '#/utils/localized'
 
 export const experienceEntrySchema = z

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { hasDuplicates, httpsUrl, slug, text } from './fields'
+import { hasDuplicates, httpsUrl, slug, text } from '#/utils/fields'
 
 export const mcpSchema = z.strictObject({
   endpoint: httpsUrl,
