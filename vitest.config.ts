@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitest/config'
+import { paraglideVitePlugin } from '@inlang/paraglide-js'
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  plugins: [paraglideVitePlugin({ project: './project.inlang' })],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
@@ -16,6 +18,7 @@ export default defineConfig({
         'src/routeTree.gen.ts',
         'src/routes/**',
         'src/env.ts',
+        'src/content/method.ts',
         'src/server.ts',
         'src/start.ts',
       ],
