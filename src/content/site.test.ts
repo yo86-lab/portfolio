@@ -9,6 +9,7 @@ describe('site', () => {
       github: 'https://github.com/Yoann-86',
       linkedin: 'https://www.linkedin.com/in/yoann-auroy',
       email: 'yoann.ar.pro@gmail.com',
+      resume: expect.stringMatching(/\.pdf$/),
     })
   })
 })
@@ -36,6 +37,10 @@ describe('siteSchema', () => {
     expect(siteSchema.safeParse({ ...valid, email: 'jane' }).success).toBe(
       false,
     )
+  })
+
+  it('rejects an empty resume path', () => {
+    expect(siteSchema.safeParse({ ...valid, resume: '' }).success).toBe(false)
   })
 
   it('rejects an empty owner', () => {

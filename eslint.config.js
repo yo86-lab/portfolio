@@ -127,6 +127,7 @@ export default [
       'src/env.ts',
       'src/server.ts',
       'src/start.ts',
+      'src/integrations/github/get-contributions.ts',
     ],
     plugins: { local },
     rules: { 'local/require-unit-test': 'error' },

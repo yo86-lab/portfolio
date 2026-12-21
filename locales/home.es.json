@@ -23,5 +23,51 @@
   "home_method_review_description": "Pruebo el recorrido real, releo cada línea y una PR pequeña pasa a revisión. Respondo por ello.",
   "home_method_tool_tests": "Tests unitarios y de integración",
   "home_method_tool_e2e": "Tests e2e",
-  "home_method_tool_review": "revisión"
+  "home_method_tool_review": "revisión",
+  "home_hero_cta_projects": "Ver los proyectos",
+  "home_hero_cta_contact": "Contactarme",
+  "home_mcp_title": "Este portfolio también habla con las IA",
+  "home_mcp_description_lead": "Un servidor MCP expone el sitio en",
+  "home_mcp_description_end": "Conéctalo a tu asistente y pregúntale por mi trayectoria.",
+  "home_mcp_clients_label": "Clientes MCP",
+  "home_mcp_copy": "Copiar",
+  "home_mcp_copied": "Copiado",
+  "home_mcp_copy_label": "Copiar el comando",
+  "home_mcp_copied_label": "Comando copiado",
+  "home_mcp_note": "Funciona con cualquier cliente MCP: Claude, Cursor, VS Code…",
+  "home_projects_title": "Proyectos destacados",
+  "home_projects_main_label": "proyecto principal",
+  "home_projects_view": "Ver el proyecto",
+  "home_projects_code": "Código",
+  "home_projects_all": "Todos los proyectos",
+  "home_approach_title": "Mi forma de trabajar",
+  "home_method_title": "La IA escribe rápido. Yo decido qué llega a producción.",
+  "home_method_intro": "Las herramientas cambian cada seis meses. Lo que queda: definir el marco, verificar, asumir. Así trabajo con un agente de código.",
+  "home_path_title": "En resumen",
+  "home_path_present": "hoy",
+  "home_path_cv": "Descargar mi CV",
+  "home_path_about": "Más sobre mí",
+  "home_github_title": "Actividad en GitHub",
+  "home_github_chart_label": "Contribuciones de los últimos 6 meses, incluidos los repositorios privados",
+  "home_github_less": "menos",
+  "home_github_more": "más",
+  "home_github_last": "Última contribución",
+  "home_github_private": "{percent} % en repositorios privados · código de empresa",
+  "home_github_unavailable": "Actividad no disponible por ahora.",
+  "home_contact_title": "¿Un puesto, un proyecto, una pregunta?",
+  "home_contact_description": "Hablemos de tu equipo y de lo que construyes.",
+  "home_github_total": [
+    {
+      "declarations": [
+        "input count",
+        "input months",
+        "local countPlural = count: plural"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} contribución en {months} meses",
+        "countPlural=other": "{count} contribuciones en {months} meses"
+      }
+    }
+  ]
 }

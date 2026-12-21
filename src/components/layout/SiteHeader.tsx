@@ -5,8 +5,13 @@ import { SettingsMenu } from '#/components/settings/SettingsMenu'
 import { Container } from '#/components/ui/Container'
 import { Link } from '#/components/ui/Link'
 import { site } from '#/content/site'
+import { m } from '#/paraglide/messages'
 
-const navItems: NavItem[] = []
+const navItems: NavItem[] = [
+  { to: '/projects', label: m.layout_nav_projects },
+  { to: '/about', label: m.layout_nav_about },
+  { to: '/contact', label: m.layout_nav_contact },
+]
 
 export function SiteHeader() {
   return (

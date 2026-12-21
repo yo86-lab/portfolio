@@ -1,10 +1,20 @@
+import { Approach } from '#/components/home/Approach'
+import { AtAGlance } from '#/components/home/AtAGlance'
+import { ContactBand } from '#/components/home/ContactBand'
+import { FeaturedProjects } from '#/components/home/FeaturedProjects'
+import { HomeHero } from '#/components/home/HomeHero'
+import { Method } from '#/components/home/Method'
 import { Container } from '#/components/ui/Container'
-import { Heading } from '#/components/ui/Heading'
 
 export function HomePage() {
   return (
-    <Container className="py-14">
-      <Heading.H1>Portfolio</Heading.H1>
+    <Container>
+      <HomeHero />
+      <FeaturedProjects />
+      <Approach />
+      <Method />
+      <AtAGlance />
+      <ContactBand />
     </Container>
   )
 }

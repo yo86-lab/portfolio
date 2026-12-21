@@ -10,5 +10,8 @@
   "layout_footer_links_label": "Encuéntrame en otros sitios",
   "layout_footer_github": "GitHub",
   "layout_footer_linkedin": "LinkedIn",
-  "layout_footer_email": "Correo"
+  "layout_footer_email": "Correo",
+  "layout_nav_projects": "Proyectos",
+  "layout_nav_about": "Sobre mí",
+  "layout_nav_contact": "Contacto"
 }

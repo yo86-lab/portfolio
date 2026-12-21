@@ -122,3 +122,7 @@ export const projects = projectsSchema.parse([
     featured: 'secondary',
   },
 ])
+
+export function findProject(projectSlug: string) {
+  return projects.find((project) => project.slug === projectSlug)
+}

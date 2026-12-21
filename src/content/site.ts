@@ -1,12 +1,14 @@
 import { z } from 'zod'
 
-const httpsUrl = z.url({ protocol: /^https$/ })
+import resume from '#/assets/resume/CV_Auroy_Yoann_2025.pdf'
+import { httpsUrl, text } from '#/utils/fields'
 
 export const siteSchema = z.object({
-  owner: z.string().min(1),
+  owner: text,
   github: httpsUrl,
   linkedin: httpsUrl,
   email: z.email(),
+  resume: text.optional(),
 })
 
 export type Site = z.infer<typeof siteSchema>
@@ -16,4 +18,5 @@ export const site = siteSchema.parse({
   github: 'https://github.com/Yoann-86',
   linkedin: 'https://www.linkedin.com/in/yoann-auroy',
   email: 'yoann.ar.pro@gmail.com',
+  resume,
 })

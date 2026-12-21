@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { projectSchema, projects, projectsSchema } from './projects'
+import {
+  findProject,
+  projectSchema,
+  projects,
+  projectsSchema,
+} from './projects'
 
 const project = {
   slug: 'my-project',
@@ -26,6 +31,16 @@ describe('projects', () => {
     for (const { image } of projects) {
       expect(image.src).toMatch(/^(?:data:image\/|\/)/)
     }
+  })
+})
+
+describe('findProject', () => {
+  it('finds a project by its slug', () => {
+    expect(findProject('unbusted')?.title).toBe('Unbusted')
+  })
+
+  it('returns undefined for an unknown slug', () => {
+    expect(findProject('nowhere')).toBeUndefined()
   })
 })
 

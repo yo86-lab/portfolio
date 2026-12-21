@@ -23,5 +23,51 @@
   "home_method_review_description": "I test the real user flow, read every line, and a small PR goes to review. I answer for it.",
   "home_method_tool_tests": "Unit and integration tests",
   "home_method_tool_e2e": "E2E tests",
-  "home_method_tool_review": "review"
+  "home_method_tool_review": "review",
+  "home_hero_cta_projects": "View projects",
+  "home_hero_cta_contact": "Contact me",
+  "home_mcp_title": "This portfolio also talks to AI",
+  "home_mcp_description_lead": "An MCP server exposes the site at",
+  "home_mcp_description_end": "Connect it to your assistant and ask it about my background.",
+  "home_mcp_clients_label": "MCP clients",
+  "home_mcp_copy": "Copy",
+  "home_mcp_copied": "Copied",
+  "home_mcp_copy_label": "Copy the command",
+  "home_mcp_copied_label": "Command copied",
+  "home_mcp_note": "Works with any MCP client: Claude, Cursor, VS Code…",
+  "home_projects_title": "Featured projects",
+  "home_projects_main_label": "flagship project",
+  "home_projects_view": "View project",
+  "home_projects_code": "Code",
+  "home_projects_all": "All projects",
+  "home_approach_title": "How I work",
+  "home_method_title": "AI writes fast. I decide what ships to production.",
+  "home_method_intro": "Tools change every six months. What stays: framing, checking, owning the result. Here is how I work with a coding agent.",
+  "home_path_title": "At a glance",
+  "home_path_present": "present",
+  "home_path_cv": "Download my résumé",
+  "home_path_about": "More about me",
+  "home_github_title": "GitHub activity",
+  "home_github_chart_label": "Contributions over the last 6 months, private repositories included",
+  "home_github_less": "less",
+  "home_github_more": "more",
+  "home_github_last": "Last contribution",
+  "home_github_private": "{percent}% in private repositories · company code",
+  "home_github_unavailable": "Activity unavailable right now.",
+  "home_contact_title": "A role, a project, a question?",
+  "home_contact_description": "Let’s talk about your team and what you’re building.",
+  "home_github_total": [
+    {
+      "declarations": [
+        "input count",
+        "input months",
+        "local countPlural = count: plural"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} contribution in {months} months",
+        "countPlural=other": "{count} contributions in {months} months"
+      }
+    }
+  ]
 }

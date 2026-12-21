@@ -45,6 +45,9 @@ test('404 page lists the site routes and the missing one', async ({ page }) => {
 
   await expect(routes.getByRole('listitem')).toHaveText([
     '/',
+    '/about',
+    '/contact',
+    '/projects',
     '/projects/portfolio-v1no route',
   ])
   await expect(page.getByRole('link', { name: 'Let me know' })).toHaveAttribute(
