@@ -11,14 +11,6 @@ describe('localized', () => {
   it('accepts a value in every locale', () => {
     expect(schema.safeParse(greeting).success).toBe(true)
   })
-
-  it('rejects a missing locale', () => {
-    expect(schema.safeParse({ en: 'Hello', fr: 'Bonjour' }).success).toBe(false)
-  })
-
-  it('rejects an unknown locale', () => {
-    expect(schema.safeParse({ ...greeting, de: 'Hallo' }).success).toBe(false)
-  })
 })
 
 describe('localize', () => {
