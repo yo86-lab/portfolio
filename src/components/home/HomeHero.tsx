@@ -10,7 +10,7 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex flex-wrap items-center gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-18 sm:pb-28"
+      className="flex flex-wrap items-start gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-18 sm:pb-28"
     >
       <div className="flex min-w-0 flex-[1_1_32rem] flex-col items-start gap-6">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted-foreground">
