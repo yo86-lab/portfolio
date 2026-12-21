@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { projectSchema, projectsSchema } from './projects'
+import { projectSchema, projects, projectsSchema } from './projects'
 
 const project = {
   slug: 'my-project',
@@ -20,6 +20,18 @@ const project = {
 function withSlug(slug: string, featured?: 'main' | 'secondary') {
   return { ...project, slug, featured }
 }
+
+describe('projects', () => {
+  it('passes its schema', () => {
+    expect(projectsSchema.safeParse(projects).success).toBe(true)
+  })
+
+  it('resolves every capture to an image URL', () => {
+    for (const { image } of projects) {
+      expect(image.src).toMatch(/^(?:data:image\/|\/)/)
+    }
+  })
+})
 
 describe('projectSchema', () => {
   it('accepts a completed project', () => {

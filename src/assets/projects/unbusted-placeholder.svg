@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#e7e5e4"/>
+  <g fill="none" stroke="#a8a29e" stroke-width="6" stroke-dasharray="24 18">
+    <rect x="60" y="60" width="1480" height="880" rx="32"/>
+  </g>
+  <path d="M800 330c-70 70-150 115-150 185 0 45 35 80 80 80 30 0 52-14 62-30-6 45-22 80-52 105h120c-30-25-46-60-52-105 10 16 32 30 62 30 45 0 80-35 80-80 0-70-80-115-150-185z" fill="#78716c"/>
+  <text x="800" y="790" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="88" font-weight="700" fill="#57534e">Unbusted</text>
+</svg>

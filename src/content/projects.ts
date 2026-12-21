@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import unbustedImage from '#/assets/projects/unbusted-placeholder.svg'
+
 import { hasDuplicates, httpsUrl, slug, text, yearMonth } from './fields'
 import { localized } from './localized'
 
@@ -59,3 +61,28 @@ export const projectsSchema = z
   .refine((projects) => countFeatured(projects, 'secondary') <= 2, {
     message: 'At most two projects are secondary featured projects',
   })
+
+export const projects = projectsSchema.parse([
+  {
+    slug: 'unbusted',
+    title: 'Unbusted',
+    summary: {
+      en: 'An app to create and run your own poker club: members, tournaments and live tracking. The foundation of my master’s final project, with a social side coming next.',
+      fr: 'Une app pour créer et animer son club de poker : membres, tournois et suivi en direct. Base de mon projet de fin de mastère, avec une dimension sociale à venir.',
+      es: 'Una app para crear y dinamizar tu club de póker: miembros, torneos y seguimiento en directo. Base de mi proyecto de fin de máster, con una dimensión social en camino.',
+    },
+    stack: ['React', 'Go', 'PostgreSQL'],
+    status: 'in-progress',
+    start: '2026-11',
+    links: {},
+    image: {
+      src: unbustedImage,
+      alt: {
+        en: 'Unbusted screenshot coming soon: the app name on a grey background with a spade.',
+        fr: 'Capture d’Unbusted à venir : le nom de l’app sur fond gris, avec un pique.',
+        es: 'Captura de Unbusted próximamente: el nombre de la app sobre fondo gris, con una pica.',
+      },
+    },
+    featured: 'main',
+  },
+])
