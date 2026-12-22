@@ -29,14 +29,11 @@ export const tabStyles = tv({
   },
 })
 
-export function Tabs(props: AriaTabsProps) {
+function Root(props: AriaTabsProps) {
   return <AriaTabs {...props} />
 }
 
-export function TabList<T extends object>({
-  className,
-  ...props
-}: AriaTabListProps<T>) {
+function List<T extends object>({ className, ...props }: AriaTabListProps<T>) {
   return (
     <AriaTabList
       {...props}
@@ -47,11 +44,11 @@ export function TabList<T extends object>({
   )
 }
 
-interface TabProps extends AriaTabProps {
+interface ItemProps extends AriaTabProps {
   tone?: 'default' | 'code'
 }
 
-export function Tab({ tone, className, ...props }: TabProps) {
+function Item({ tone, className, ...props }: ItemProps) {
   return (
     <AriaTab
       {...props}
@@ -62,7 +59,7 @@ export function Tab({ tone, className, ...props }: TabProps) {
   )
 }
 
-export function TabPanel({ className, ...props }: AriaTabPanelProps) {
+function Panel({ className, ...props }: AriaTabPanelProps) {
   return (
     <AriaTabPanel
       {...props}
@@ -72,3 +69,5 @@ export function TabPanel({ className, ...props }: AriaTabPanelProps) {
     />
   )
 }
+
+export const Tab = { Root, List, Item, Panel }

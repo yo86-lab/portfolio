@@ -4,7 +4,7 @@ import type { Key } from 'react-aria-components'
 
 import { Button } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
-import { Tab, TabList, TabPanel, Tabs } from '#/components/ui/Tabs'
+import { Tab } from '#/components/ui/Tabs'
 import { Text } from '#/components/ui/Text'
 import { mcp } from '#/content/mcp'
 import { m } from '#/paraglide/messages'
@@ -35,23 +35,23 @@ export function McpCard() {
         <code className="font-mono text-sm text-foreground">/mcp</code>.{' '}
         {m.home_mcp_description_end()}
       </Text>
-      <Tabs
+      <Tab.Root
         selectedKey={selectedId}
         onSelectionChange={setSelectedId}
         className="rounded-control border border-code-border bg-code font-mono text-sm/[1.7] text-code-foreground"
       >
         <div className="flex items-center justify-between gap-2 border-b border-code-border py-1 pr-1 pl-2">
-          <TabList aria-label={m.home_mcp_clients_label()} items={mcp.clients}>
+          <Tab.List aria-label={m.home_mcp_clients_label()} items={mcp.clients}>
             {(client) => (
-              <Tab id={client.id} tone="code">
+              <Tab.Item id={client.id} tone="code">
                 {client.name}
-              </Tab>
+              </Tab.Item>
             )}
-          </TabList>
+          </Tab.List>
           <CopyButton key={selected.id} text={selected.snippet} />
         </div>
         {mcp.clients.map((client) => (
-          <TabPanel
+          <Tab.Panel
             key={client.id}
             id={client.id}
             className="rounded-b-control"
@@ -71,9 +71,9 @@ export function McpCard() {
                 {client.snippet}
               </code>
             </pre>
-          </TabPanel>
+          </Tab.Panel>
         ))}
-      </Tabs>
+      </Tab.Root>
       <Text tone="muted" size="sm">
         {m.home_mcp_note()}
       </Text>
