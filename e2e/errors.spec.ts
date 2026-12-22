@@ -55,3 +55,43 @@ test('404 page lists the site routes and the missing one', async ({ page }) => {
     /^mailto:[^?]+\?subject=Broken%20link%20to%20%2Fprojects%2Fportfolio-v1&body=/,
   )
 })
+
+test('a failed load shows the error page, then recovers on retry', async ({
+  page,
+}) => {
+  await page.goto('/about')
+  await page.route('**/_serverFn/**', (route) => route.abort())
+
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Yoann Auroy' })
+    .click()
+
+  const alert = page.getByRole('alert')
+  await expect(
+    alert.getByRole('heading', { level: 1, name: 'Something went wrong' }),
+  ).toBeVisible({ timeout: 15_000 })
+  await expect(alert.getByRole('link', { name: 'Email me' })).toHaveAttribute(
+    'href',
+    /^mailto:/,
+  )
+
+  await page.unroute('**/_serverFn/**')
+  await alert.getByRole('button', { name: 'Try again' }).click()
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Full-stack developer, product-minded.',
+    }),
+  ).toBeVisible()
+})
+
+test('an unknown project shows the 404 page', async ({ page }) => {
+  const response = await page.goto('/projects/nowhere')
+
+  expect(response?.status()).toBe(404)
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'This page doesn’t exist' }),
+  ).toBeVisible()
+})

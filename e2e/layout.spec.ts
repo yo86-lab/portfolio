@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 
+const lightBackground = 'rgb(250, 250, 251)'
+const darkBackground = 'rgb(14, 14, 17)'
+
 const shells = [
   {
     locale: 'en',
@@ -98,6 +101,17 @@ test('the skip link is the first stop and moves focus to the content', async ({
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
+  test('the menu leads to the pages', async ({ page }) => {
+    await page.goto('/')
+    const menu = page.getByRole('dialog', { name: 'Menu' })
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    await menu.getByRole('link', { name: 'About' }).click()
+
+    await expect(page).toHaveURL(/\/about$/)
+    await expect(menu).toBeHidden()
+  })
+
   test('the settings button is a 44 px touch target', async ({ page }) => {
     await page.goto('/')
 
@@ -117,4 +131,58 @@ test('the settings button stays compact on a desktop', async ({ page }) => {
 
   expect(box?.width).toBe(32)
   expect(box?.height).toBe(32)
+})
+
+test('the main navigation leads to every page', async ({ page }) => {
+  await page.goto('/')
+  const banner = page.getByRole('banner')
+  const nav = banner.getByRole('navigation', { name: 'Main navigation' })
+
+  for (const [name, path] of [
+    ['Projects', /\/projects$/],
+    ['About', /\/about$/],
+    ['Contact', /\/contact$/],
+  ] as const) {
+    await nav.getByRole('link', { name }).click()
+    await expect(page).toHaveURL(path)
+    await expect(
+      page.getByRole('heading', { level: 1, name, exact: true }),
+    ).toBeVisible()
+  }
+
+  await banner.getByRole('link', { name: 'Yoann Auroy' }).click()
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('switches the theme and keeps it across reloads', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const body = page.locator('body')
+  await expect(body).toHaveCSS('background-color', lightBackground)
+
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('menuitemradio', { name: 'Dark' }).click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await expect(body).toHaveCSS('background-color', darkBackground)
+
+  await page.reload()
+  await expect(body).toHaveCSS('background-color', darkBackground)
+
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('menuitemradio', { name: 'System' }).click()
+  await expect(html).not.toHaveAttribute('data-theme')
+  await expect(body).toHaveCSS('background-color', lightBackground)
+})
+
+test('switches the language and keeps the current page', async ({ page }) => {
+  await page.goto('/about')
+
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('menuitemradio', { name: 'Français' }).click()
+
+  await expect(page).toHaveURL(/\/fr\/about$/)
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'À propos' }),
+  ).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 })

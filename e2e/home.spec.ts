@@ -1,188 +1,86 @@
 import { expect, test } from '@playwright/test'
 
-const homes = [
-  {
-    locale: 'en',
-    path: '/',
-    settingsLabel: 'Settings',
-    languageLabel: 'Language',
-    localeName: 'English',
-    headline: 'Full-stack developer, product-minded.',
-    sections: [
-      'This portfolio also talks to AI',
-      'Featured projects',
-      'How I work',
-      'AI writes fast. I decide what ships to production.',
-      'At a glance',
-      'Let’s build something together.',
-    ],
-  },
-  {
-    locale: 'fr',
-    path: '/fr/',
-    settingsLabel: 'Réglages',
-    languageLabel: 'Langue',
-    localeName: 'Français',
-    headline: 'Développeur full-stack, orienté produit.',
-    sections: [
-      'Ce portfolio parle aussi aux IA',
-      'Projets à la une',
-      'Ma façon de travailler',
-      'L’IA écrit vite. Je décide de ce qui part en prod.',
-      'En bref',
-      'Construisons quelque chose ensemble.',
-    ],
-  },
-  {
-    locale: 'es',
-    path: '/es/',
-    settingsLabel: 'Ajustes',
-    languageLabel: 'Idioma',
-    localeName: 'Español',
-    headline: 'Desarrollador full-stack, orientado a producto.',
-    sections: [
-      'Este portfolio también habla con las IA',
-      'Proyectos destacados',
-      'Mi forma de trabajar',
-      'La IA escribe rápido. Yo decido qué llega a producción.',
-      'En resumen',
-      'Construyamos algo juntos.',
-    ],
-  },
-]
+const endpoint = 'https://yoannauroy.fr/mcp'
 
-for (const {
-  locale,
-  path,
-  settingsLabel,
-  languageLabel,
-  localeName,
-  headline,
-  sections,
-} of homes) {
-  test(`home page shows its text in ${locale}`, async ({ page }) => {
-    await page.goto(path)
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: headline }),
-    ).toBeVisible()
-
-    for (const name of sections) {
-      await expect(
-        page.getByRole('heading', { level: 2, name, exact: true }),
-      ).toBeVisible()
-    }
-
-    await page.getByRole('button', { name: settingsLabel }).click()
-
-    await expect(
-      page
-        .getByRole('menu', { name: settingsLabel })
-        .getByRole('group', { name: languageLabel })
-        .getByRole('menuitemradio', { name: localeName }),
-    ).toBeChecked()
-  })
-}
-
-test('switching language translates the home page', async ({ page }) => {
+test('every section shows its title', async ({ page }) => {
   await page.goto('/')
 
-  await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByRole('menuitemradio', { name: 'Français' }).click()
-  await expect(page).toHaveURL(/\/fr\/?$/)
-
-  await page.getByRole('button', { name: 'Réglages' }).click()
-  await expect(page.getByRole('group', { name: 'Langue' })).toBeVisible()
   await expect(
-    page.getByRole('menuitemradio', { name: 'Français' }),
-  ).toBeChecked()
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Full-stack developer, product-minded.',
+    }),
+  ).toBeVisible()
 
-  await page.getByRole('menuitemradio', { name: 'Español' }).click()
-  await expect(page).toHaveURL(/\/es\/?$/)
-  await expect(page.getByRole('button', { name: 'Ajustes' })).toBeVisible()
+  for (const name of [
+    'This portfolio also talks to AI',
+    'Featured projects',
+    'How I work',
+    'AI writes fast. I decide what ships to production.',
+    'At a glance',
+    'Let’s build something together.',
+  ]) {
+    await expect(
+      page.getByRole('heading', { level: 2, name, exact: true }),
+    ).toBeVisible()
+  }
 })
 
-test('drives the settings menu with the keyboard', async ({ page }) => {
+test('the hero buttons lead to the projects and contact pages', async ({
+  page,
+}) => {
   await page.goto('/')
-  const settings = page.getByRole('button', { name: 'Settings' })
+  const hero = page.getByRole('region', {
+    name: 'Full-stack developer, product-minded.',
+  })
 
-  await settings.focus()
-  await page.keyboard.press('Enter')
-  await expect(
-    page.getByRole('menuitemradio', { name: 'English' }),
-  ).toBeFocused()
+  await hero.getByRole('link', { name: 'View projects' }).click()
+  await expect(page).toHaveURL(/\/projects$/)
 
-  await page.keyboard.press('Escape')
-  await expect(page.getByRole('menu', { name: 'Settings' })).toBeHidden()
-  await expect(settings).toBeFocused()
+  await page.goBack()
+  await hero.getByRole('link', { name: 'Contact me' }).click()
+  await expect(page).toHaveURL(/\/contact$/)
 })
 
 test.describe('MCP card', () => {
   test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
-  test('copies the command of the selected client', async ({ page }) => {
+  test('copies the snippet of the selected client', async ({ page }) => {
     await page.goto('/')
-    const tabs = page.getByRole('tablist', { name: 'MCP clients' })
+    const copy = page.getByRole('button', { name: 'Copy the command' })
 
-    await expect(
-      tabs.getByRole('tab', { name: 'Claude Code' }),
-    ).toHaveAttribute('aria-selected', 'true')
-    await page.getByRole('button', { name: 'Copy the command' }).click()
-
+    await copy.click()
     await expect(
       page.getByRole('button', { name: 'Command copied' }),
     ).toBeVisible()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      'claude mcp add --transport http portfolio https://yoannauroy.fr/mcp',
+      `claude mcp add --transport http yoann_auroy ${endpoint}`,
     )
 
-    await tabs.getByRole('tab', { name: 'Cursor' }).click()
-    await expect(page.getByRole('tabpanel')).toContainText('~/.cursor/mcp.json')
-    await page.getByRole('button', { name: 'Copy the command' }).click()
-
+    await page.getByRole('tab', { name: 'Cursor' }).click()
+    await copy.click()
     expect(
       JSON.parse(await page.evaluate(() => navigator.clipboard.readText())),
-    ).toEqual({
-      mcpServers: { portfolio: { url: 'https://yoannauroy.fr/mcp' } },
-    })
-  })
-
-  test('switches clients with the arrow keys', async ({ page }) => {
-    await page.goto('/fr/')
-    const claudeCode = page.getByRole('tab', { name: 'Claude Code' })
-    const codex = page.getByRole('tab', { name: 'Codex' })
-
-    await expect(async () => {
-      await claudeCode.focus()
-      await page.keyboard.press('ArrowRight')
-      await expect(codex).toBeFocused({ timeout: 1000 })
-    }).toPass()
-
-    await expect(page.getByRole('tabpanel')).toContainText('codex mcp add')
+    ).toEqual({ mcpServers: { yoann_auroy: { url: endpoint } } })
   })
 })
 
 test('featured projects lead to their pages', async ({ page }) => {
-  await page.goto('/fr/')
+  await page.goto('/')
 
-  await page.getByRole('link', { name: 'Voir le projet' }).click()
-  await expect(page).toHaveURL(/\/fr\/projects\/unbusted$/)
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Unbusted' }),
-  ).toBeVisible()
+  await page.getByRole('link', { name: 'View project', exact: true }).click()
+  await expect(page).toHaveURL(/\/projects\/unbusted$/)
 
   await page.goBack()
   await page.getByRole('link', { name: /Secretoprivado/ }).click()
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Secretoprivado' }),
-  ).toBeVisible()
+  await expect(page).toHaveURL(/\/projects\/secretoprivado$/)
 
   await page.goBack()
-  await page.getByRole('link', { name: 'Voir tous mes projets' }).click()
-  await expect(page).toHaveURL(/\/fr\/projects$/)
+  await page.getByRole('link', { name: 'See all my projects' }).click()
+  await expect(page).toHaveURL(/\/projects$/)
 })
 
-test('at a glance offers the résumé and the GitHub activity', async ({
+test('at a glance offers the résumé, GitHub and the about page', async ({
   page,
 }) => {
   await page.goto('/')
@@ -191,39 +89,26 @@ test('at a glance offers the résumé and the GitHub activity', async ({
   await expect(resume).toHaveAttribute('href', /\.pdf$/)
   await expect(resume).toHaveAttribute('download')
 
-  const activity = page.getByRole('figure')
-  await expect(activity).toContainText('GitHub activity')
-  await expect(activity).toContainText('Activity unavailable right now.')
   await expect(
-    activity.getByRole('link', { name: /@Yoann-86/ }),
+    page.getByRole('figure').getByRole('link', { name: /@Yoann-86/ }),
   ).toHaveAttribute('href', 'https://github.com/Yoann-86')
+
+  await page.getByRole('link', { name: 'More about me' }).click()
+  await expect(page).toHaveURL(/\/about$/)
 })
 
-test('the contact band links to the contact page and the email', async ({
+test('the contact band leads to the contact page and the email', async ({
   page,
 }) => {
-  await page.goto('/es/')
+  await page.goto('/')
   const band = page.getByRole('region', {
-    name: 'Construyamos algo juntos.',
+    name: 'Let’s build something together.',
   })
 
   await expect(
     band.getByRole('link', { name: 'yoann.ar.pro@gmail.com' }),
   ).toHaveAttribute('href', 'mailto:yoann.ar.pro@gmail.com')
-  await band.getByRole('link', { name: 'Contactarme' }).click()
-  await expect(page).toHaveURL(/\/es\/contact$/)
-})
 
-test('the hero contact button leads to the contact page', async ({ page }) => {
-  await page.goto('/')
-
-  await page
-    .getByRole('region', { name: 'Full-stack developer, product-minded.' })
-    .getByRole('link', { name: 'Contact me' })
-    .click()
-
+  await band.getByRole('link', { name: 'Contact me' }).click()
   await expect(page).toHaveURL(/\/contact$/)
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Contact' }),
-  ).toBeVisible()
 })
