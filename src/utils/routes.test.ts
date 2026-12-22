@@ -23,6 +23,15 @@ describe('pagePaths', () => {
     ).toEqual(['/'])
   })
 
+  it('leaves out dynamic routes and trailing slashes', () => {
+    expect(
+      pagePaths([
+        { fullPath: '/projects/', options: { component: page } },
+        { fullPath: '/projects/$slug', options: { component: page } },
+      ]),
+    ).toEqual(['/projects'])
+  })
+
   it('returns an empty list without routes', () => {
     expect(pagePaths([])).toEqual([])
   })

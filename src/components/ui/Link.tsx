@@ -21,6 +21,7 @@ export const linkStyles = tv({
         'text-accent underline decoration-accent/40 underline-offset-4 data-hovered:decoration-accent',
       subtle:
         'text-muted-foreground data-current:text-foreground data-hovered:text-foreground',
+      plain: '',
     },
   },
   defaultVariants: {

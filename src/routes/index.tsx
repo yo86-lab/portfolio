@@ -1,4 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomePage } from '#/pages/HomePage'
 
-export const Route = createFileRoute('/')({ component: HomePage })
+import { contributionsQueryOptions } from '#/integrations/github/get-contributions'
+import { HomePage } from '#/pages/home'
+
+export const Route = createFileRoute('/')({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(contributionsQueryOptions)
+  },
+  component: HomePage,
+})

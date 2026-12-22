@@ -7,6 +7,7 @@ export const env = createEnv({
     SENTRY_ORG: z.string().min(1).optional(),
     SENTRY_PROJECT: z.string().min(1).optional(),
     SENTRY_AUTH_TOKEN: z.string().min(1).optional(),
+    GITHUB_TOKEN: z.string().min(1).optional(),
   },
 
   clientPrefix: 'VITE_',

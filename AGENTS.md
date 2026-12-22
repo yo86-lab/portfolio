@@ -52,12 +52,17 @@ locales/             Paraglide messages, one file per concern and locale
 project.inlang/      inlang project settings and Paraglide compiler options
 src/
   routes/            file-based routes (TanStack Router): thin, only wiring
-  pages/             page components rendered by the routes
-  components/        React components
+  pages/             one folder per page rendered by the routes
+    <page>/
+      index.tsx      the page component, imported by its route
+      private/       components used only by that page
+        <part>/      a part with its own parts: index.tsx + private/
+  components/        React components used by more than one page
     ui/              base UI components
     layout/          app shell rendered by the root route
-    <feature>/       a feature's components
-      private/       parts used only inside that feature folder
+    error/           error boundaries and screens
+    shared/          composed components reused across pages
+    <folder>/private/  parts used only inside that folder
   content/           site content as TS, validated by zod
   integrations/      providers and devtools for third-party libs
   utils/             shared helpers

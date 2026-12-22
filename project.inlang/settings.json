@@ -10,6 +10,7 @@
       "./locales/experience.{locale}.json",
       "./locales/home.{locale}.json",
       "./locales/layout.{locale}.json",
+      "./locales/placeholder.{locale}.json",
       "./locales/project.{locale}.json",
       "./locales/theme.{locale}.json"
     ]

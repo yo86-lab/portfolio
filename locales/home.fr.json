@@ -23,5 +23,50 @@
   "home_method_review_description": "Je teste le parcours réel, je relis chaque ligne, et une petite PR part en revue. J’en réponds.",
   "home_method_tool_tests": "Tests unitaires et d’intégration",
   "home_method_tool_e2e": "Tests e2e",
-  "home_method_tool_review": "revue"
+  "home_method_tool_review": "revue",
+  "home_hero_cta_projects": "Voir les projets",
+  "home_hero_cta_contact": "Me contacter",
+  "home_mcp_title": "Ce portfolio parle aussi aux IA",
+  "home_mcp_description_lead": "Un serveur MCP expose le site sur",
+  "home_mcp_description_end": "Branchez-le à votre assistant et posez-lui vos questions sur mon parcours.",
+  "home_mcp_clients_label": "Clients MCP",
+  "home_mcp_copy": "Copier",
+  "home_mcp_copied": "Copié",
+  "home_mcp_copy_label": "Copier la commande",
+  "home_mcp_copied_label": "Commande copiée",
+  "home_mcp_note": "Fonctionne avec tout client MCP : Claude, Cursor, VS Code…",
+  "home_projects_title": "Projets à la une",
+  "home_projects_main_label": "projet phare",
+  "home_projects_view": "Voir le projet",
+  "home_projects_code": "Code",
+  "home_projects_all": "Voir tous mes projets",
+  "home_approach_title": "Ma façon de travailler",
+  "home_method_title": "L’IA écrit vite. Je décide de ce qui part en prod.",
+  "home_method_intro": "Les outils changent tous les six mois. Ce qui reste : cadrer, vérifier, assumer. Voici comment je travaille avec un agent de code.",
+  "home_path_title": "En bref",
+  "home_path_present": "aujourd’hui",
+  "home_path_cv": "Télécharger mon CV",
+  "home_path_about": "En savoir plus sur moi",
+  "home_github_title": "Activité sur GitHub",
+  "home_github_chart_label": "Contributions des 6 derniers mois, dépôts privés compris",
+  "home_github_less": "moins",
+  "home_github_more": "plus",
+  "home_github_last": "Dernière contribution",
+  "home_github_unavailable": "Activité indisponible pour le moment.",
+  "home_contact_title": "Construisons quelque chose ensemble.",
+  "home_contact_description": "Parlez-moi de votre équipe et de vos projets, je vous réponds rapidement.",
+  "home_github_total": [
+    {
+      "declarations": [
+        "input count",
+        "input months",
+        "local countPlural = count: plural"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} contribution en {months} mois",
+        "countPlural=other": "{count} contributions en {months} mois"
+      }
+    }
+  ]
 }
