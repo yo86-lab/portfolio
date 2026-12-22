@@ -1,4 +1,3 @@
-import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Badge } from '#/components/ui/Badge'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
@@ -12,9 +11,9 @@ export function Method() {
       className="flex flex-col gap-10 pb-20 sm:pb-28"
     >
       <div className="flex flex-col gap-3">
-        <SectionHeading id="method-title">
+        <Heading.H2 id="method-title" size="xl" className="leading-tight">
           {m.home_method_title()}
-        </SectionHeading>
+        </Heading.H2>
         <Text tone="muted" size="lg" className="max-w-[62ch]">
           {m.home_method_intro()}
         </Text>

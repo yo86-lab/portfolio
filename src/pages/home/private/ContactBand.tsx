@@ -1,7 +1,7 @@
 import { ArrowRight, Mail } from 'lucide-react'
 
-import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Button } from '#/components/ui/Button'
+import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
 import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
@@ -11,9 +11,9 @@ export function ContactBand() {
     <section aria-labelledby="contact-title" className="pb-20 sm:pb-28">
       <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-card border border-border bg-surface p-6 sm:p-12">
         <div className="flex min-w-0 flex-[1_1_26rem] flex-col gap-2.5">
-          <SectionHeading id="contact-title">
+          <Heading.H2 id="contact-title" size="xl" className="leading-tight">
             {m.home_contact_title()}
-          </SectionHeading>
+          </Heading.H2>
           <Text tone="muted" size="lg">
             {m.home_contact_description()}
           </Text>

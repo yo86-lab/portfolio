@@ -1,4 +1,3 @@
-import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
 import { approach } from '#/content/approach'
@@ -10,9 +9,9 @@ export function Approach() {
       aria-labelledby="approach-title"
       className="flex flex-col gap-8 pb-20 sm:pb-28"
     >
-      <SectionHeading id="approach-title">
+      <Heading.H2 id="approach-title" size="xl" className="leading-tight">
         {m.home_approach_title()}
-      </SectionHeading>
+      </Heading.H2>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-10 gap-y-6">
         {approach.map(({ id, icon: Icon, title, description }) => (
           <li

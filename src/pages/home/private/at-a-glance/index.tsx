@@ -1,8 +1,8 @@
 import { ArrowRight, Download } from 'lucide-react'
 
 import { GitHubActivity } from '#/pages/home/private/at-a-glance/private/GitHubActivity'
-import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Button } from '#/components/ui/Button'
+import { Heading } from '#/components/ui/Heading'
 import { Link } from '#/components/ui/Link'
 import { experience } from '#/content/experience'
 import type { ExperienceEntry } from '#/content/experience'
@@ -22,7 +22,9 @@ export function AtAGlance() {
       className="grid gap-x-16 gap-y-7 pb-20 sm:pb-28 lg:grid-cols-2 lg:items-start"
     >
       <div className="flex min-w-0 flex-col gap-7">
-        <SectionHeading id="path-title">{m.home_path_title()}</SectionHeading>
+        <Heading.H2 id="path-title" size="xl" className="leading-tight">
+          {m.home_path_title()}
+        </Heading.H2>
         <ol className="flex flex-col gap-6 border-l border-border">
           {experience.map((entry, index) => {
             const current = index === 0

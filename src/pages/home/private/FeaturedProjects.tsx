@@ -1,6 +1,5 @@
 import { ArrowRight, ArrowUpRight, FolderGit2 } from 'lucide-react'
 
-import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Button, buttonStyles } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
 import { Link } from '#/components/ui/Link'
@@ -114,9 +113,9 @@ export function FeaturedProjects() {
       aria-labelledby="projects-title"
       className="flex flex-col gap-8 pb-20 sm:pb-28"
     >
-      <SectionHeading id="projects-title">
+      <Heading.H2 id="projects-title" size="xl" className="leading-tight">
         {m.home_projects_title()}
-      </SectionHeading>
+      </Heading.H2>
       <div className="flex flex-col gap-6">
         {main && <MainProject project={main} />}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18.75rem),1fr))] gap-6">
