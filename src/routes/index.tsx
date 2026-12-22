@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { contributionsQueryOptions } from '#/integrations/github/get-contributions'
-import { HomePage } from '#/pages/HomePage'
+import { HomePage } from '#/pages/home'
 
 export const Route = createFileRoute('/')({
   loader: async ({ context }) => {

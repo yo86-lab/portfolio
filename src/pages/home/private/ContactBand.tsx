@@ -1,6 +1,6 @@
 import { ArrowRight, Mail } from 'lucide-react'
 
-import { SectionHeading } from '#/components/home/private/SectionHeading'
+import { SectionHeading } from '#/pages/home/private/SectionHeading'
 import { Button } from '#/components/ui/Button'
 import { Text } from '#/components/ui/Text'
 import { site } from '#/content/site'

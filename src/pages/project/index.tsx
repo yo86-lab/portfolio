@@ -1,4 +1,4 @@
-import { PlaceholderPage } from '#/pages/PlaceholderPage'
+import { PlaceholderPage } from '#/components/shared/PlaceholderPage'
 import type { Project } from '#/content/projects'
 
 interface ProjectPageProps {

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 
-import { McpCard } from '#/components/home/private/McpCard'
+import { McpCard } from '#/pages/home/private/McpCard'
 import { Button } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { findProject } from '#/content/projects'
-import { ProjectPage } from '#/pages/ProjectPage'
+import { ProjectPage } from '#/pages/project'
 
 export const Route = createFileRoute('/projects/$slug')({
   loader: ({ params }) => {

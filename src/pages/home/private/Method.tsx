@@ -1,4 +1,4 @@
-import { SectionHeading } from '#/components/home/private/SectionHeading'
+import { SectionHeading } from '#/pages/home/private/SectionHeading'
 import { Badge } from '#/components/ui/Badge'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'

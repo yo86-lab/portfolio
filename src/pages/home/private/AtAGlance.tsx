@@ -1,7 +1,7 @@
 import { ArrowRight, Download } from 'lucide-react'
 
-import { GitHubActivity } from '#/components/home/private/GitHubActivity'
-import { SectionHeading } from '#/components/home/private/SectionHeading'
+import { GitHubActivity } from '#/pages/home/private/GitHubActivity'
+import { SectionHeading } from '#/pages/home/private/SectionHeading'
 import { Button } from '#/components/ui/Button'
 import { Link } from '#/components/ui/Link'
 import { experience } from '#/content/experience'

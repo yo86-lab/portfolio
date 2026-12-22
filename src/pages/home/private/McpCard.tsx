@@ -2,7 +2,7 @@ import { Plug } from 'lucide-react'
 import { useState } from 'react'
 import type { Key } from 'react-aria-components'
 
-import { CopyButton } from '#/components/home/private/CopyButton'
+import { CopyButton } from '#/pages/home/private/CopyButton'
 import { Heading } from '#/components/ui/Heading'
 import { Tab, TabList, TabPanel, Tabs } from '#/components/ui/Tabs'
 import { Text } from '#/components/ui/Text'

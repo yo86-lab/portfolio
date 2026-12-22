@@ -6,7 +6,7 @@ import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query
 
 import { getContext } from './integrations/tanstack-query/root-provider'
 import { initSentryClient } from './integrations/sentry/init-client'
-import { NotFoundPage } from '#/pages/NotFoundPage'
+import { NotFoundPage } from '#/pages/not-found'
 import { RouteError } from '#/components/error/RouteError'
 
 export function getRouter() {

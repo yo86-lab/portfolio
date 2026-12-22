@@ -1,6 +1,6 @@
 import { GraduationCap, Layers, ShieldCheck, Users } from 'lucide-react'
 
-import { SectionHeading } from '#/components/home/private/SectionHeading'
+import { SectionHeading } from '#/pages/home/private/SectionHeading'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
 import { m } from '#/paraglide/messages'
