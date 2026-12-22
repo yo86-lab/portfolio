@@ -1,8 +1,8 @@
-import { Plug } from 'lucide-react'
-import { useState } from 'react'
+import { Check, Copy, Plug } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import type { Key } from 'react-aria-components'
 
-import { CopyButton } from '#/pages/home/private/CopyButton'
+import { Button } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
 import { Tab, TabList, TabPanel, Tabs } from '#/components/ui/Tabs'
 import { Text } from '#/components/ui/Text'
@@ -78,5 +78,53 @@ export function McpCard() {
         {m.home_mcp_note()}
       </Text>
     </section>
+  )
+}
+
+const resetDelayMs = 2000
+
+interface CopyButtonProps {
+  text: string
+}
+
+function CopyButton({ text }: CopyButtonProps) {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return undefined
+
+    const timeout = setTimeout(() => setCopied(false), resetDelayMs)
+    return () => clearTimeout(timeout)
+  }, [copied])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const Icon = copied ? Check : Copy
+
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="sm"
+        onPress={() => void copy()}
+        aria-label={
+          copied ? m.home_mcp_copied_label() : m.home_mcp_copy_label()
+        }
+        className="h-9 gap-1.5 px-2.5 font-sans text-xs font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
+      >
+        <Icon aria-hidden className="size-3.5" />
+        {copied ? m.home_mcp_copied() : m.home_mcp_copy()}
+      </Button>
+      <span role="status" className="sr-only">
+        {copied ? m.home_mcp_copied_label() : ''}
+      </span>
+    </>
   )
 }

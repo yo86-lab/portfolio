@@ -26,5 +26,4 @@ export const getContributions = createServerFn({ method: 'GET' }).handler(() =>
 export const contributionsQueryOptions = queryOptions({
   queryKey: ['github', 'contributions'],
   queryFn: () => getContributions(),
-  staleTime: cacheTtlMs,
 })

@@ -1,36 +1,8 @@
-import { GraduationCap, Layers, ShieldCheck, Users } from 'lucide-react'
-
-import { SectionHeading } from '#/pages/home/private/SectionHeading'
+import { SectionHeading } from '#/pages/home/shared/SectionHeading'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
+import { approach } from '#/content/approach'
 import { m } from '#/paraglide/messages'
-
-const principles = [
-  {
-    id: 'users',
-    Icon: Users,
-    title: m.home_approach_users_title,
-    description: m.home_approach_users_description,
-  },
-  {
-    id: 'overview',
-    Icon: Layers,
-    title: m.home_approach_overview_title,
-    description: m.home_approach_overview_description,
-  },
-  {
-    id: 'quality',
-    Icon: ShieldCheck,
-    title: m.home_approach_quality_title,
-    description: m.home_approach_quality_description,
-  },
-  {
-    id: 'learning',
-    Icon: GraduationCap,
-    title: m.home_approach_learning_title,
-    description: m.home_approach_learning_description,
-  },
-]
 
 export function Approach() {
   return (
@@ -42,7 +14,7 @@ export function Approach() {
         {m.home_approach_title()}
       </SectionHeading>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-10 gap-y-6">
-        {principles.map(({ id, Icon, title, description }) => (
+        {approach.map(({ id, icon: Icon, title, description }) => (
           <li
             key={id}
             className="flex flex-col gap-3 border-t border-border pt-5"

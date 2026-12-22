@@ -5,7 +5,7 @@ export const activityMonths = 6
 export const recentActivityWeeks = 17
 export const recentActivityMonths = 4
 
-const endpoint = 'https://api.github.com/graphql'
+const githubApi = 'https://api.github.com/graphql'
 const requestTimeoutMs = 5000
 const dayMs = 24 * 60 * 60 * 1000
 
@@ -121,7 +121,7 @@ export async function fetchContributions(
   token: string,
   { fetch = globalThis.fetch, now = new Date() } = {},
 ) {
-  const response = await fetch(endpoint, {
+  const response = await fetch(githubApi, {
     method: 'POST',
     headers: {
       authorization: `Bearer ${token}`,
