@@ -14,13 +14,33 @@ import {
   yearMonth,
 } from '#/utils/fields'
 
+export const featureIcons = [
+  'calendar',
+  'clock',
+  'layers',
+  'monitor',
+  'radio',
+  'sheet',
+  'smartphone',
+  'trophy',
+  'users',
+] as const
+
+const screenshotSchema = z.strictObject({
+  src: text,
+  alt: message,
+  caption: message,
+})
+
 export const projectSchema = z
   .strictObject({
     slug,
     title: text,
+    kind: z.enum(['personal', 'client', 'school']),
     summary: message,
+    role: message.optional(),
     stack: z.array(text).min(1),
-    status: z.enum(['in-progress', 'completed']),
+    status: z.enum(['in-development', 'live']),
     start: yearMonth,
     end: yearMonth.optional(),
     links: z.strictObject({
@@ -32,6 +52,26 @@ export const projectSchema = z
       alt: message,
     }),
     featured: z.enum(['main', 'secondary']).optional(),
+    context: z.array(message).min(1).max(3).optional(),
+    features: z
+      .array(
+        z.strictObject({
+          icon: z.enum(featureIcons),
+          title: message,
+          description: message,
+        }),
+      )
+      .min(2)
+      .max(6)
+      .optional(),
+    choices: z
+      .array(z.strictObject({ name: text, reason: message }))
+      .min(1)
+      .max(6)
+      .optional(),
+    screenshots: z.array(screenshotSchema).min(1).max(4).optional(),
+    takeaway: message.optional(),
+    next: z.array(message).min(1).max(4).optional(),
   })
   .refine(
     (project) => project.end === undefined || project.end >= project.start,
@@ -41,10 +81,9 @@ export const projectSchema = z
     },
   )
   .refine(
-    (project) =>
-      (project.status === 'completed') === (project.end !== undefined),
+    (project) => (project.status === 'live') === (project.end !== undefined),
     {
-      message: 'Only a completed project has an end date',
+      message: 'Only a live project has an end date',
       path: ['end'],
     },
   )
@@ -75,9 +114,11 @@ export const projects = projectsSchema.parse([
   {
     slug: 'unbusted',
     title: 'Unbusted',
+    kind: 'personal',
     summary: m.project_unbusted_summary,
+    role: m.project_unbusted_role,
     stack: ['React', 'Go', 'PostgreSQL'],
-    status: 'in-progress',
+    status: 'in-development',
     start: '2026-11',
     links: {},
     image: {
@@ -85,13 +126,49 @@ export const projects = projectsSchema.parse([
       alt: m.project_unbusted_image_alt,
     },
     featured: 'main',
+    context: [m.project_unbusted_context_1, m.project_unbusted_context_2],
+    features: [
+      {
+        icon: 'radio',
+        title: m.project_unbusted_feature_live_title,
+        description: m.project_unbusted_feature_live_description,
+      },
+      {
+        icon: 'trophy',
+        title: m.project_unbusted_feature_prize_title,
+        description: m.project_unbusted_feature_prize_description,
+      },
+      {
+        icon: 'users',
+        title: m.project_unbusted_feature_clubs_title,
+        description: m.project_unbusted_feature_clubs_description,
+      },
+      {
+        icon: 'monitor',
+        title: m.project_unbusted_feature_screens_title,
+        description: m.project_unbusted_feature_screens_description,
+      },
+    ],
+    choices: [
+      { name: 'Go · Huma', reason: m.project_unbusted_choice_go },
+      {
+        name: 'PostgreSQL · sqlc · pgx',
+        reason: m.project_unbusted_choice_sql,
+      },
+      { name: 'OpenAPI', reason: m.project_unbusted_choice_openapi },
+      { name: 'React · Vite', reason: m.project_unbusted_choice_react },
+      { name: 'SSE', reason: m.project_unbusted_choice_sse },
+    ],
+    takeaway: m.project_unbusted_takeaway,
+    next: [m.project_unbusted_next_social, m.project_unbusted_next_seasons],
   },
   {
     slug: 'secretoprivado',
     title: 'Secretoprivado',
+    kind: 'client',
     summary: m.project_secretoprivado_summary,
     stack: ['Astro', 'Google Sheets'],
-    status: 'completed',
+    status: 'live',
     start: '2026-07',
     end: '2026-07',
     links: {
@@ -107,9 +184,10 @@ export const projects = projectsSchema.parse([
   {
     slug: 'the-tilted-director',
     title: 'The Tilted Director',
+    kind: 'personal',
     summary: m.project_the_tilted_director_summary,
     stack: ['React', 'Zustand'],
-    status: 'completed',
+    status: 'live',
     start: '2026-04',
     end: '2026-04',
     links: {
@@ -125,4 +203,16 @@ export const projects = projectsSchema.parse([
 
 export function findProject(projectSlug: string) {
   return projects.find((project) => project.slug === projectSlug)
+}
+
+function projectIndex(projectSlug: string) {
+  return projects.findIndex((project) => project.slug === projectSlug)
+}
+
+export function projectNumber(projectSlug: string) {
+  return String(projectIndex(projectSlug) + 1).padStart(2, '0')
+}
+
+export function nextProject(projectSlug: string) {
+  return projects[(projectIndex(projectSlug) + 1) % projects.length]
 }

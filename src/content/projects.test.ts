@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import {
   findProject,
+  nextProject,
+  projectNumber,
   projectSchema,
   projects,
   projectsSchema,
@@ -10,9 +12,10 @@ import {
 const project = {
   slug: 'my-project',
   title: 'My project',
+  kind: 'personal',
   summary: () => 'Summary',
   stack: ['React'],
-  status: 'completed',
+  status: 'live',
   start: '2026-01',
   end: '2026-03',
   links: { repository: 'https://github.com/jane/my-project' },
@@ -44,26 +47,44 @@ describe('findProject', () => {
   })
 })
 
+describe('projectNumber', () => {
+  it('numbers a project by its position, on two digits', () => {
+    expect(projectNumber('unbusted')).toBe('01')
+  })
+})
+
+describe('nextProject', () => {
+  it('returns the project that follows', () => {
+    expect(nextProject('unbusted').slug).toBe(projects[1].slug)
+  })
+
+  it('goes back to the first project after the last one', () => {
+    expect(nextProject(projects[projects.length - 1].slug).slug).toBe(
+      'unbusted',
+    )
+  })
+})
+
 describe('projectSchema', () => {
-  it('accepts a completed project', () => {
+  it('accepts a live project', () => {
     expect(projectSchema.safeParse(project).success).toBe(true)
   })
 
-  it('accepts a project in progress without an end date', () => {
+  it('accepts a project in development without an end date', () => {
     const { end: _end, ...ongoing } = project
 
     expect(
-      projectSchema.safeParse({ ...ongoing, status: 'in-progress' }).success,
+      projectSchema.safeParse({ ...ongoing, status: 'in-development' }).success,
     ).toBe(true)
   })
 
-  it('rejects a project in progress with an end date', () => {
+  it('rejects a project in development with an end date', () => {
     expect(
-      projectSchema.safeParse({ ...project, status: 'in-progress' }).success,
+      projectSchema.safeParse({ ...project, status: 'in-development' }).success,
     ).toBe(false)
   })
 
-  it('rejects a completed project without an end date', () => {
+  it('rejects a live project without an end date', () => {
     const { end: _end, ...open } = project
 
     expect(projectSchema.safeParse(open).success).toBe(false)
