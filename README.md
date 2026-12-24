@@ -29,7 +29,7 @@ server.
 | [Tailwind CSS 4](https://tailwindcss.com)                                                | Utility-first styling through the Vite plugin.                                                 |
 | [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                    | Accessible primitives (button, menu, tooltip…) behind the base UI components.                  |
 | [Lucide](https://lucide.dev) + country-flag-icons                                        | Tree-shaken SVG icons and flags.                                                               |
-| [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                           | Linting (TanStack config) and consistent formatting.                                           |
+| [oxlint](https://oxc.rs/docs/guide/usage/linter) + [Prettier](https://prettier.io)       | Type-aware linting and consistent formatting.                                                  |
 
 ## Getting started
 
@@ -70,8 +70,8 @@ see `lefthook.yml`).
 | `pnpm e2e`             | Run the Playwright end-to-end tests against the production build (first run: `pnpm exec playwright install chromium`). |
 | `pnpm preview`         | Preview the production build with Vite.                                                                                |
 | `pnpm generate-routes` | Regenerate `src/routeTree.gen.ts` (runs a Vite build).                                                                 |
-| `pnpm lint`            | Lint the code with ESLint.                                                                                             |
-| `pnpm format`          | Format with Prettier and auto-fix ESLint issues.                                                                       |
+| `pnpm lint`            | Lint the code with oxlint.                                                                                             |
+| `pnpm format`          | Format with Prettier and auto-fix oxlint issues.                                                                       |
 | `pnpm check`           | Check formatting with Prettier.                                                                                        |
 | `pnpm typecheck`       | Type-check with `tsc --noEmit` (generates `src/paraglide/` first).                                                     |
 

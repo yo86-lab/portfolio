@@ -1,5 +1,5 @@
 const DIRECTIVE_PATTERNS = [
-  /^\s*eslint(-disable|-enable|-env)?\b/,
+  /^\s*(eslint|oxlint)(-disable|-enable|-env)?\b/,
   /^\s*globals?\s/,
   /^\s*@ts-(expect-error|ignore|nocheck|check)\b/,
   /^\s*prettier-ignore\b/,
@@ -20,7 +20,7 @@ export const noComments = {
     schema: [],
     messages: {
       unexpected:
-        'Unexpected comment. Make the code self-explanatory; only tooling directives (eslint-disable, @ts-expect-error, prettier-ignore, /// <reference>) are allowed.',
+        'Unexpected comment. Make the code self-explanatory; only tooling directives (oxlint-disable, @ts-expect-error, prettier-ignore, /// <reference>) are allowed.',
     },
   },
   create(context) {
@@ -34,5 +34,3 @@ export const noComments = {
     }
   },
 }
-
-export default { rules: { 'no-comments': noComments } }

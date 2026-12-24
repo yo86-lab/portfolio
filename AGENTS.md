@@ -6,7 +6,7 @@ Guidance for AI coding agents (Claude Code, Cursor, Codex, …) working in this 
 
 Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR React framework).
 
-- React 19 (with the React Compiler), Vite 8, TypeScript (strict)
+- React 19 (with the React Compiler), Vite 8, TypeScript 7 (strict)
 - TanStack Router (file-based routes), TanStack Query, TanStack Form
 - Tailwind CSS 4, tailwind-variants, React Aria Components
 - Paraglide JS (inlang) for i18n
@@ -27,8 +27,8 @@ pnpm build         # production build into .output/
 pnpm start         # run the production build
 pnpm test          # Vitest unit tests, single run
 pnpm coverage      # Vitest with coverage, fails below 100%
-pnpm lint          # ESLint
-pnpm format        # Prettier --write + ESLint --fix
+pnpm lint          # oxlint (type-aware)
+pnpm format        # Prettier --write + oxlint --fix
 pnpm check         # Prettier --check
 pnpm typecheck     # generate src/paraglide, then tsc --noEmit
 ```
@@ -47,7 +47,7 @@ Never bypass the hooks with `--no-verify`: fix what they report. `LEFTHOOK=0` di
 .claude/             Claude Code project settings
 .github/             GitHub Actions workflows and shared actions (CI)
 e2e/                 Playwright end-to-end tests
-eslint-rules/        local ESLint rules
+lint-rules/          local lint rules (oxlint JS plugin)
 locales/             Paraglide messages, one file per concern and locale
 project.inlang/      inlang project settings and Paraglide compiler options
 src/
@@ -82,15 +82,15 @@ Never edit by hand:
 
 ### Comments
 
-No comments in code, JSDoc included: make the code self-explanatory (naming, small functions, types). Enforced by the local ESLint rule `local/no-comments` (`eslint-rules/no-comments.js`).
+No comments in code, JSDoc included: make the code self-explanatory (naming, small functions, types). Enforced by the local lint rule `local/no-comments` (`lint-rules/no-comments.js`).
 
 Allowed:
 
-- Files that need them: `src/routes/**` and generated files. Exceptions are listed in `eslint.config.js`.
+- Files that need them: `src/routes/**` and generated files. Exceptions are listed in `oxlint.config.ts`.
 
 ### Unit tests
 
-Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `eslint.config.js` and `vitest.config.ts`.
+Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `oxlint.config.ts` and `vitest.config.ts`.
 
 ### i18n
 

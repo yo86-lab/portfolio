@@ -3,9 +3,9 @@ pre-commit:
     - name: prettier
       run: pnpm exec prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
-    - name: eslint
-      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,yaml}'
-      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+    - name: oxlint
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
 
 commit-msg:

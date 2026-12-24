@@ -11,6 +11,7 @@ export function SiteFooter() {
       <Container className="flex flex-col-reverse gap-x-8 gap-y-1 py-4 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between md:py-6">
         <p>
           {m.layout_footer_copyright({
+            // oxlint-disable-next-line react/purity
             year: new Date().getFullYear(),
             owner: site.owner,
           })}
