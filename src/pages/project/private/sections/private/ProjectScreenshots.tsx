@@ -11,7 +11,6 @@ export function ProjectScreenshots({
     <>
       <SectionHeading
         id="screenshots"
-        label={m.project_page_screenshots_label()}
         title={m.project_page_screenshots_title()}
       />
       <div className="grid gap-6 sm:grid-cols-2 sm:gap-5">

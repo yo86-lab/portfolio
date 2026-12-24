@@ -39,11 +39,7 @@ export function ProjectFeatures({
 }) {
   return (
     <>
-      <SectionHeading
-        id="features"
-        label={m.project_page_features_label()}
-        title={m.project_page_features_title()}
-      />
+      <SectionHeading id="features" title={m.project_page_features_title()} />
       <ul className="grid gap-6 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8">
         {features.map((feature) => {
           const Icon = icons[feature.icon]

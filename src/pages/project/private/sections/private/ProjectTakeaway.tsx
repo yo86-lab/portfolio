@@ -12,11 +12,7 @@ interface ProjectTakeawayProps {
 export function ProjectTakeaway({ takeaway, next }: ProjectTakeawayProps) {
   return (
     <>
-      <SectionHeading
-        id="takeaway"
-        label={m.project_page_takeaway_label()}
-        title={m.project_page_takeaway_title()}
-      />
+      <SectionHeading id="takeaway" title={m.project_page_takeaway_title()} />
       <Text tone="muted" className="text-[17px] leading-relaxed">
         {takeaway()}
       </Text>

@@ -35,7 +35,7 @@
   "project_page_next_steps": "What’s next",
   "project_page_other": "Other projects",
   "project_page_next": "next project",
-  "project_unbusted_role": "Specs, mock-ups, development and deployment to production",
+  "project_unbusted_role": "Solo, from specs to production",
   "project_unbusted_context_1": "Unbusted is a multi-club web app to plan and run live poker tournaments. It replaces the patchwork amateur clubs rely on today: clock software on a single PC, spreadsheets, paper and WhatsApp groups. It targets clubs of 10 to 60 players, on 1 to 6 tables, and also covers games with friends, with no club to create and a simpler setup.",
   "project_unbusted_context_2": "The MVP covers the whole course of a tournament, from the blind structure to the results history. The tournament director runs it from any device, players follow on their phones and the room watches a big public screen. Two requirements drive the design: the clock keeps running if the Wi-Fi drops, and every live action stays traceable and correctable.",
   "project_unbusted_feature_live_title": "The live tournament",

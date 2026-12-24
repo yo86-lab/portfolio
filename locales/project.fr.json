@@ -35,7 +35,7 @@
   "project_page_next_steps": "Et ensuite",
   "project_page_other": "Autres projets",
   "project_page_next": "projet suivant",
-  "project_unbusted_role": "Specs, maquettes, développement et mise en production",
+  "project_unbusted_role": "Seul, des specs à la mise en production",
   "project_unbusted_context_1": "Unbusted est une application web multi-clubs pour planifier et animer des tournois de poker live. Elle remplace le bricolage des clubs amateurs : un logiciel d’horloge sur un seul PC, des tableurs, du papier et des groupes WhatsApp. Elle vise d’abord les clubs de 10 à 60 joueurs, sur 1 à 6 tables, et couvre aussi les parties entre amis, sans club à créer et avec une configuration simplifiée.",
   "project_unbusted_context_2": "Le MVP couvre tout le déroulé d’un tournoi, de la structure de blinds à l’historique des résultats. Le directeur de tournoi pilote depuis n’importe quel appareil, les joueurs suivent sur leur téléphone et la salle regarde un grand écran public. Deux exigences guident la conception : l’horloge continue de tourner si le Wi-Fi tombe, et chaque action live reste traçable et corrigeable.",
   "project_unbusted_feature_live_title": "Le tournoi en direct",

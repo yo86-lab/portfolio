@@ -9,11 +9,7 @@ export function ProjectChoices({
 }) {
   return (
     <>
-      <SectionHeading
-        id="choices"
-        label={m.project_page_choices_label()}
-        title={m.project_page_choices_title()}
-      />
+      <SectionHeading id="choices" title={m.project_page_choices_title()} />
       <dl className="flex flex-col border-t border-border">
         {choices.map((choice) => (
           <div
