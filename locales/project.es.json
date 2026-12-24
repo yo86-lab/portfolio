@@ -1,6 +1,6 @@
 {
   "project_unbusted_summary": "Una app para crear y dinamizar tu club de póker: miembros, torneos y seguimiento en directo. Base de mi proyecto de fin de máster, con una dimensión social en camino.",
-  "project_unbusted_image_alt": "Captura de Unbusted próximamente: el nombre de la app sobre fondo gris, con una pica.",
+  "project_unbusted_image_alt": "Consola del director de torneo de Unbusted, sobre fondo oscuro: reloj en 12:34 en el nivel 7 (ciegas 400/800), acciones rápidas (eliminación, rebuy, add-on), contadores del torneo, sugerencias de asientos, prize pool y últimas acciones corregibles.",
   "project_secretoprivado_summary": "Un catálogo en línea para un comerciante de vinos, que él mismo actualiza desde una hoja de Google Sheets.",
   "project_secretoprivado_image_alt": "Página de inicio del catálogo La Cave Secretoprivado: título elegante sobre fondo crema, pestañas de vinos, licores, servicios y selección, un filtro del catálogo y los vinos de España ordenados por región.",
   "project_the_tilted_director_summary": "Un gestor de torneos de póker para partidas entre amigos, sin registro ni configuración: todo funciona en el navegador, sin servidor ni base de datos.",
@@ -53,5 +53,13 @@
   "project_unbusted_choice_sse": "Las pantallas solo reciben, así que un WebSocket sería superfluo. El servidor envía la hora de fin del nivel en lugar de una cuenta atrás: el reloj se calcula en el dispositivo y sigue sin red.",
   "project_unbusted_takeaway": "Este proyecto, todavía en curso, me permite profundizar en la clean architecture. También me lleva a supervisar de cerca agentes de IA para construir una app sólida en un lenguaje que estoy descubriendo: Go.",
   "project_unbusted_next_social": "Una dimensión social: clubes y jugadores publican noticias, se suscriben a publicaciones e interactúan",
-  "project_unbusted_next_seasons": "Las clasificaciones de temporada y el cash game"
+  "project_unbusted_next_seasons": "Las clasificaciones de temporada y el cash game",
+  "project_unbusted_screenshot_public_alt": "Gran pantalla pública: reloj gigante en 12:34, nivel 7, ciegas 400/800, jugadores restantes, prize pool de 750 € y premios de los cuatro primeros puestos.",
+  "project_unbusted_screenshot_public_caption": "La gran pantalla que mira la sala.",
+  "project_unbusted_screenshot_tables_alt": "Vista de las mesas: tres mesas de nueve asientos, un cambio de jugador propuesto para reequilibrarlas y la lista de jugadores por mesa.",
+  "project_unbusted_screenshot_tables_caption": "El reparto y el reequilibrio de las mesas.",
+  "project_unbusted_screenshot_players_alt": "Inscripciones y entradas: lista de jugadores con su estado, asiento y compras, menú de acciones (rebuy, add-on, mover, corrección) y lista de espera.",
+  "project_unbusted_screenshot_players_caption": "Las inscripciones, rebuys y add-ons, corregibles.",
+  "project_unbusted_screenshot_setup_alt": "Creación de un torneo a partir de una plantilla: puntos que corregir antes de publicar, datos generales y compras de fichas (buy-in, rebuy, add-on).",
+  "project_unbusted_screenshot_setup_caption": "La creación de un torneo desde una plantilla."
 }

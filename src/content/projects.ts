@@ -2,7 +2,11 @@ import { z } from 'zod'
 
 import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
 import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.webp'
-import unbustedImage from '#/assets/projects/unbusted-placeholder.svg'
+import unbustedConsoleImage from '#/assets/projects/unbusted-console.webp'
+import unbustedPlayersImage from '#/assets/projects/unbusted-players.webp'
+import unbustedPublicScreenImage from '#/assets/projects/unbusted-public-screen.webp'
+import unbustedSetupImage from '#/assets/projects/unbusted-setup.webp'
+import unbustedTablesImage from '#/assets/projects/unbusted-tables.webp'
 
 import { m } from '#/paraglide/messages'
 import {
@@ -122,7 +126,7 @@ export const projects = projectsSchema.parse([
     start: '2026-11',
     links: {},
     image: {
-      src: unbustedImage,
+      src: unbustedConsoleImage,
       alt: m.project_unbusted_image_alt,
     },
     featured: 'main',
@@ -158,6 +162,28 @@ export const projects = projectsSchema.parse([
       { name: 'OpenAPI', reason: m.project_unbusted_choice_openapi },
       { name: 'React · Vite', reason: m.project_unbusted_choice_react },
       { name: 'SSE', reason: m.project_unbusted_choice_sse },
+    ],
+    screenshots: [
+      {
+        src: unbustedPublicScreenImage,
+        alt: m.project_unbusted_screenshot_public_alt,
+        caption: m.project_unbusted_screenshot_public_caption,
+      },
+      {
+        src: unbustedTablesImage,
+        alt: m.project_unbusted_screenshot_tables_alt,
+        caption: m.project_unbusted_screenshot_tables_caption,
+      },
+      {
+        src: unbustedPlayersImage,
+        alt: m.project_unbusted_screenshot_players_alt,
+        caption: m.project_unbusted_screenshot_players_caption,
+      },
+      {
+        src: unbustedSetupImage,
+        alt: m.project_unbusted_screenshot_setup_alt,
+        caption: m.project_unbusted_screenshot_setup_caption,
+      },
     ],
     takeaway: m.project_unbusted_takeaway,
     next: [m.project_unbusted_next_social, m.project_unbusted_next_seasons],

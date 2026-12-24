@@ -21,7 +21,7 @@ export function ProjectScreenshots({
               src={screenshot.src}
               alt={screenshot.alt()}
               loading="lazy"
-              className="aspect-4/3 w-full rounded-card border border-border bg-foreground/4 object-cover object-top"
+              className="aspect-4/3 w-full rounded-card border border-border bg-foreground/4 object-cover object-top-left"
             />
             <figcaption className="text-sm text-muted-foreground">
               {screenshot.caption()}
