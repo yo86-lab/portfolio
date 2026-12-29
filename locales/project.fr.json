@@ -61,5 +61,22 @@
   "project_unbusted_screenshot_players_alt": "Inscriptions et entrées : liste des joueurs avec leur statut, leur place et leurs achats, menu d’actions (rebuy, add-on, déplacer, correction) et liste d’attente.",
   "project_unbusted_screenshot_players_caption": "Les inscriptions, rebuys et add-ons, corrigeables.",
   "project_unbusted_screenshot_setup_alt": "Création d’un tournoi à partir d’un modèle : points à corriger avant publication, informations générales et achats de jetons (buy-in, rebuy, add-on).",
-  "project_unbusted_screenshot_setup_caption": "La création d’un tournoi depuis un modèle."
+  "project_unbusted_screenshot_setup_caption": "La création d’un tournoi depuis un modèle.",
+  "project_secretoprivado_role": "Specs avec le client, développement et mise en production",
+  "project_secretoprivado_context_1": "Un marchand de vin basé en Espagne voulait montrer ses références et son stock à ses clients, sans changer sa façon de travailler : il gère tout dans une feuille Google Sheets. J’ai conçu avec lui un catalogue en ligne synchronisé avec cette feuille. Ses clients y composent une sélection et s’en servent pour lui envoyer un e-mail de commande déjà rédigé.",
+  "project_secretoprivado_feature_sync_title": "Un stock toujours à jour",
+  "project_secretoprivado_feature_sync_description": "Le marchand modifie ses références et son stock dans sa feuille Google Sheets, le catalogue suit sans toucher au code.",
+  "project_secretoprivado_feature_filters_title": "Une recherche avancée",
+  "project_secretoprivado_feature_filters_description": "Des filtres combinables pour trouver un vin parmi toutes les références, classées par pays et par région.",
+  "project_secretoprivado_feature_selection_title": "Une sélection personnelle",
+  "project_secretoprivado_feature_selection_description": "Chaque client compose sa sélection, gardée dans son navigateur : pas de compte à créer.",
+  "project_secretoprivado_feature_order_title": "Une commande en un clic",
+  "project_secretoprivado_feature_order_description": "La sélection devient un e-mail de commande pré-rédigé, prêt à envoyer au marchand.",
+  "project_secretoprivado_choice_astro": "Une application simple et légère, publiée comme une page statique : rien à héberger ni à maintenir côté serveur. React n’est chargé que là où le catalogue devient interactif.",
+  "project_secretoprivado_choice_sheets": "La feuille du marchand sert de back-office : il garde l’outil qu’il connaît, et le catalogue la lit via l’API Google.",
+  "project_secretoprivado_screenshot_spain_alt": "Vins d’Espagne classés par région (Ribera del Duero, Rioja) : pour chaque cuvée, le domaine, le millésime, le type, l’appellation, les cépages, la note Parker, le stock et un bouton pour l’ajouter à la sélection.",
+  "project_secretoprivado_screenshot_spain_caption": "Les références, classées par région.",
+  "project_secretoprivado_screenshot_services_alt": "Onglet « Moi et mes services » du catalogue : titre élégant sur fond crème, adresse e-mail de commande et photo de grappes de raisin noir.",
+  "project_secretoprivado_screenshot_services_caption": "La page où le marchand présente ses services.",
+  "project_secretoprivado_takeaway": "Travailler pour un vrai client m’a appris à partir de ses habitudes plutôt que de mes envies techniques. Garder sa feuille Google Sheets comme back-office a rendu l’outil adopté dès le premier jour, sans formation. J’en retiens qu’une solution simple, bien cadrée avec le client, vaut mieux qu’un back-office sur mesure qu’il faudrait apprendre et maintenir."
 }

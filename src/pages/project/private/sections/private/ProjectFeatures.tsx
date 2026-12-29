@@ -1,7 +1,10 @@
 import {
   Calendar,
   Clock,
+  Filter,
   Layers,
+  List,
+  Mail,
   Monitor,
   Radio,
   Sheet,
@@ -23,7 +26,10 @@ const icons: Record<
 > = {
   calendar: Calendar,
   clock: Clock,
+  filter: Filter,
   layers: Layers,
+  list: List,
+  mail: Mail,
   monitor: Monitor,
   radio: Radio,
   sheet: Sheet,

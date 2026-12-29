@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import secretoprivadoServicesImage from '#/assets/projects/secretoprivado-me-and-services.webp'
+import secretoprivadoSpainImage from '#/assets/projects/secretoprivado-spain.webp'
 import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
 import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.webp'
 import unbustedConsoleImage from '#/assets/projects/unbusted-console.webp'
@@ -21,7 +23,10 @@ import {
 export const featureIcons = [
   'calendar',
   'clock',
+  'filter',
   'layers',
+  'list',
+  'mail',
   'monitor',
   'radio',
   'sheet',
@@ -193,6 +198,7 @@ export const projects = projectsSchema.parse([
     title: 'Secretoprivado',
     kind: 'client',
     summary: m.project_secretoprivado_summary,
+    role: m.project_secretoprivado_role,
     stack: ['Astro', 'Google Sheets'],
     status: 'live',
     start: '2026-07',
@@ -206,6 +212,49 @@ export const projects = projectsSchema.parse([
       alt: m.project_secretoprivado_image_alt,
     },
     featured: 'secondary',
+    context: [m.project_secretoprivado_context_1],
+    features: [
+      {
+        icon: 'sheet',
+        title: m.project_secretoprivado_feature_sync_title,
+        description: m.project_secretoprivado_feature_sync_description,
+      },
+      {
+        icon: 'filter',
+        title: m.project_secretoprivado_feature_filters_title,
+        description: m.project_secretoprivado_feature_filters_description,
+      },
+      {
+        icon: 'list',
+        title: m.project_secretoprivado_feature_selection_title,
+        description: m.project_secretoprivado_feature_selection_description,
+      },
+      {
+        icon: 'mail',
+        title: m.project_secretoprivado_feature_order_title,
+        description: m.project_secretoprivado_feature_order_description,
+      },
+    ],
+    choices: [
+      { name: 'Astro · React', reason: m.project_secretoprivado_choice_astro },
+      {
+        name: 'Google Sheets API',
+        reason: m.project_secretoprivado_choice_sheets,
+      },
+    ],
+    screenshots: [
+      {
+        src: secretoprivadoSpainImage,
+        alt: m.project_secretoprivado_screenshot_spain_alt,
+        caption: m.project_secretoprivado_screenshot_spain_caption,
+      },
+      {
+        src: secretoprivadoServicesImage,
+        alt: m.project_secretoprivado_screenshot_services_alt,
+        caption: m.project_secretoprivado_screenshot_services_caption,
+      },
+    ],
+    takeaway: m.project_secretoprivado_takeaway,
   },
   {
     slug: 'the-tilted-director',

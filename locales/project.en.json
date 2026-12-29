@@ -61,5 +61,22 @@
   "project_unbusted_screenshot_players_alt": "Registrations and entries: the player list with each status, seat and purchases, an actions menu (rebuy, add-on, move, correction) and a waiting list.",
   "project_unbusted_screenshot_players_caption": "Registrations, rebuys and add-ons, all correctable.",
   "project_unbusted_screenshot_setup_alt": "Creating a tournament from a template: issues to fix before publishing, general details and chip purchases (buy-in, rebuy, add-on).",
-  "project_unbusted_screenshot_setup_caption": "Setting up a tournament from a template."
+  "project_unbusted_screenshot_setup_caption": "Setting up a tournament from a template.",
+  "project_secretoprivado_role": "Specs with the client, development and deployment to production",
+  "project_secretoprivado_context_1": "A Spain-based wine merchant wanted to show his references and stock to his customers without changing the way he works: he manages everything in a Google Sheets spreadsheet. Together we designed an online catalogue synced with that sheet. His customers build a selection in it and use it to send him a ready-written order email.",
+  "project_secretoprivado_feature_sync_title": "Stock always up to date",
+  "project_secretoprivado_feature_sync_description": "The merchant edits his references and stock in his Google Sheets spreadsheet, and the catalogue follows without touching the code.",
+  "project_secretoprivado_feature_filters_title": "Advanced search",
+  "project_secretoprivado_feature_filters_description": "Combinable filters to find a wine among all the references, sorted by country and region.",
+  "project_secretoprivado_feature_selection_title": "A personal selection",
+  "project_secretoprivado_feature_selection_description": "Each customer builds their own selection, stored in their browser: no account needed.",
+  "project_secretoprivado_feature_order_title": "Ordering in one click",
+  "project_secretoprivado_feature_order_description": "The selection turns into a pre-written order email, ready to send to the merchant.",
+  "project_secretoprivado_choice_astro": "A simple, lightweight app published as a static page: nothing to host or maintain on a server. React is only loaded where the catalogue becomes interactive.",
+  "project_secretoprivado_choice_sheets": "The merchant’s spreadsheet acts as the back office: he keeps the tool he knows, and the catalogue reads it through the Google API.",
+  "project_secretoprivado_screenshot_spain_alt": "Spanish wines sorted by region (Ribera del Duero, Rioja): for each wine, the estate, vintage, type, appellation, grape varieties, Parker score, stock and a button to add it to the selection.",
+  "project_secretoprivado_screenshot_spain_caption": "The references, sorted by region.",
+  "project_secretoprivado_screenshot_services_alt": "The catalogue’s “Me and my services” tab: an elegant title on a cream background, the order email address and a photo of black grape bunches.",
+  "project_secretoprivado_screenshot_services_caption": "The page where the merchant presents his services.",
+  "project_secretoprivado_takeaway": "Working for a real client taught me to start from their habits rather than my technical wishes. Keeping his Google Sheets spreadsheet as the back office meant the tool was adopted from day one, with no training. My takeaway: a simple solution, well scoped with the client, beats a custom back office that would have to be learned and maintained."
 }
