@@ -1,0 +1,49 @@
+import { z } from 'zod'
+
+import { m } from '#/paraglide/messages'
+import { message, text } from '#/utils/fields'
+
+export const skillLevels = ['daily', 'comfortable', 'learning'] as const
+
+export type SkillLevel = (typeof skillLevels)[number]
+
+export const skillSchema = z.strictObject({
+  name: z.union([text, message]),
+  level: z.enum(skillLevels),
+})
+
+export type Skill = z.infer<typeof skillSchema>
+
+export const skillsSchema = z
+  .array(skillSchema)
+  .refine(
+    (skills) => new Set(skills.map(({ name }) => name)).size === skills.length,
+    { message: 'Each skill is listed once' },
+  )
+  .refine(
+    (skills) =>
+      skillLevels.every((level) =>
+        skills.some((skill) => skill.level === level),
+      ),
+    { message: 'Each level needs at least one skill' },
+  )
+
+export function skillsAt(skills: readonly Skill[], level: SkillLevel) {
+  return skills.filter((skill) => skill.level === level)
+}
+
+export const skills = skillsSchema.parse([
+  { name: 'Ruby on Rails', level: 'daily' },
+  { name: 'React', level: 'daily' },
+  { name: 'TypeScript', level: 'daily' },
+  { name: 'Sidekiq', level: 'daily' },
+  { name: 'Claude Code', level: 'daily' },
+  { name: 'PostgreSQL', level: 'daily' },
+  { name: 'TanStack', level: 'comfortable' },
+  { name: 'Vitest', level: 'comfortable' },
+  { name: 'Playwright', level: 'comfortable' },
+  { name: 'Sentry', level: 'comfortable' },
+  { name: 'RSpec', level: 'comfortable' },
+  { name: m.about_skills_mcp, level: 'learning' },
+  { name: 'Go', level: 'learning' },
+])
