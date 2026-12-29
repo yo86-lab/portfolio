@@ -1,4 +1,4 @@
-import { Bike, BookOpen, Rocket } from 'lucide-react'
+import { Bike, Gamepad2, Rocket } from 'lucide-react'
 
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
@@ -6,9 +6,9 @@ import { m } from '#/paraglide/messages'
 
 const interests = [
   {
-    icon: BookOpen,
-    title: m.about_offscreen_reading_title,
-    description: m.about_offscreen_reading_description,
+    icon: Gamepad2,
+    title: m.about_offscreen_game_title,
+    description: m.about_offscreen_game_description,
   },
   {
     icon: Bike,
