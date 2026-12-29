@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import {
   findProject,
+  nextProject,
+  projectNumber,
+  projectsByYear,
   projectSchema,
   projects,
   projectsSchema,
@@ -10,9 +13,10 @@ import {
 const project = {
   slug: 'my-project',
   title: 'My project',
+  kind: 'personal',
   summary: () => 'Summary',
   stack: ['React'],
-  status: 'completed',
+  status: 'live',
   start: '2026-01',
   end: '2026-03',
   links: { repository: 'https://github.com/jane/my-project' },
@@ -20,6 +24,14 @@ const project = {
     src: '/src/assets/projects/my-project.png',
     alt: () => 'Screenshot',
   },
+  role: () => 'Solo',
+  context: [() => 'Context'],
+  features: [
+    { icon: 'users', title: () => 'One', description: () => 'First' },
+    { icon: 'clock', title: () => 'Two', description: () => 'Second' },
+  ],
+  choices: [{ name: 'React', reason: () => 'Because' }],
+  takeaway: () => 'Takeaway',
 }
 
 function withSlug(slug: string, featured?: 'main' | 'secondary') {
@@ -44,26 +56,72 @@ describe('findProject', () => {
   })
 })
 
+describe('projectNumber', () => {
+  it('numbers a project by its position, on two digits', () => {
+    expect(projectNumber('unbusted')).toBe('01')
+  })
+})
+
+describe('nextProject', () => {
+  it('returns the project that follows', () => {
+    expect(nextProject('unbusted').slug).toBe(projects[1].slug)
+  })
+
+  it('goes back to the first project after the last one', () => {
+    expect(nextProject(projects[projects.length - 1].slug).slug).toBe(
+      'unbusted',
+    )
+  })
+})
+
+describe('projectsByYear', () => {
+  it('groups the projects by the year they started, most recent first', () => {
+    const list = [
+      ['a', '2026-11'],
+      ['b', '2026-03'],
+      ['c', '2025-09'],
+    ].map(([slug, month]) =>
+      projectSchema.parse({ ...withSlug(slug), start: month, end: month }),
+    )
+
+    expect(
+      projectsByYear(list).map(({ year, projects: group }) => [
+        year,
+        group.map(({ slug }) => slug),
+      ]),
+    ).toEqual([
+      ['2026', ['a', 'b']],
+      ['2025', ['c']],
+    ])
+  })
+
+  it('groups the site projects by default', () => {
+    expect(projectsByYear().flatMap((group) => group.projects)).toEqual(
+      projects,
+    )
+  })
+})
+
 describe('projectSchema', () => {
-  it('accepts a completed project', () => {
+  it('accepts a live project', () => {
     expect(projectSchema.safeParse(project).success).toBe(true)
   })
 
-  it('accepts a project in progress without an end date', () => {
+  it('accepts a project in development without an end date', () => {
     const { end: _end, ...ongoing } = project
 
     expect(
-      projectSchema.safeParse({ ...ongoing, status: 'in-progress' }).success,
+      projectSchema.safeParse({ ...ongoing, status: 'in-development' }).success,
     ).toBe(true)
   })
 
-  it('rejects a project in progress with an end date', () => {
+  it('rejects a project in development with an end date', () => {
     expect(
-      projectSchema.safeParse({ ...project, status: 'in-progress' }).success,
+      projectSchema.safeParse({ ...project, status: 'in-development' }).success,
     ).toBe(false)
   })
 
-  it('rejects a completed project without an end date', () => {
+  it('rejects a live project without an end date', () => {
     const { end: _end, ...open } = project
 
     expect(projectSchema.safeParse(open).success).toBe(false)
@@ -86,6 +144,15 @@ describe('projectsSchema', () => {
         withSlug('d'),
       ]).success,
     ).toBe(true)
+  })
+
+  it('rejects projects listed from the oldest', () => {
+    expect(
+      projectsSchema.safeParse([
+        { ...withSlug('a', 'main'), start: '2025-01', end: '2025-01' },
+        { ...withSlug('b'), start: '2026-01', end: '2026-01' },
+      ]).success,
+    ).toBe(false)
   })
 
   it('rejects two projects with the same slug', () => {
