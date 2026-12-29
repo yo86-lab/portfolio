@@ -112,6 +112,14 @@ export const projectsSchema = z
       message: 'Each project needs a unique slug',
     },
   )
+  .refine(
+    (projects) =>
+      projects.every(
+        (project, index) =>
+          index === 0 || projects[index - 1].start >= project.start,
+      ),
+    { message: 'Projects go from the most recent to the oldest' },
+  )
   .refine((projects) => countFeatured(projects, 'main') === 1, {
     message: 'Exactly one project is the main featured project',
   })
@@ -343,4 +351,18 @@ export function projectNumber(projectSlug: string) {
 
 export function nextProject(projectSlug: string) {
   return projects[(projectIndex(projectSlug) + 1) % projects.length]
+}
+
+export function projectsByYear(list: Project[] = projects) {
+  const groups: { year: string; projects: Project[] }[] = []
+
+  for (const project of list) {
+    const year = project.start.slice(0, 4)
+    const group = groups.at(-1)
+
+    if (group?.year === year) group.projects.push(project)
+    else groups.push({ year, projects: [project] })
+  }
+
+  return groups
 }

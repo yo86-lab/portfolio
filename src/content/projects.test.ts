@@ -4,6 +4,7 @@ import {
   findProject,
   nextProject,
   projectNumber,
+  projectsByYear,
   projectSchema,
   projects,
   projectsSchema,
@@ -73,6 +74,34 @@ describe('nextProject', () => {
   })
 })
 
+describe('projectsByYear', () => {
+  it('groups the projects by the year they started, most recent first', () => {
+    const list = [
+      ['a', '2026-11'],
+      ['b', '2026-03'],
+      ['c', '2025-09'],
+    ].map(([slug, month]) =>
+      projectSchema.parse({ ...withSlug(slug), start: month, end: month }),
+    )
+
+    expect(
+      projectsByYear(list).map(({ year, projects: group }) => [
+        year,
+        group.map(({ slug }) => slug),
+      ]),
+    ).toEqual([
+      ['2026', ['a', 'b']],
+      ['2025', ['c']],
+    ])
+  })
+
+  it('groups the site projects by default', () => {
+    expect(projectsByYear().flatMap((group) => group.projects)).toEqual(
+      projects,
+    )
+  })
+})
+
 describe('projectSchema', () => {
   it('accepts a live project', () => {
     expect(projectSchema.safeParse(project).success).toBe(true)
@@ -115,6 +144,15 @@ describe('projectsSchema', () => {
         withSlug('d'),
       ]).success,
     ).toBe(true)
+  })
+
+  it('rejects projects listed from the oldest', () => {
+    expect(
+      projectsSchema.safeParse([
+        { ...withSlug('a', 'main'), start: '2025-01', end: '2025-01' },
+        { ...withSlug('b'), start: '2026-01', end: '2026-01' },
+      ]).success,
+    ).toBe(false)
   })
 
   it('rejects two projects with the same slug', () => {

@@ -1,17 +1,17 @@
+import { ProjectsHeader } from '#/pages/projects/private/ProjectsHeader'
+import { YearGroup } from '#/pages/projects/private/YearGroup'
 import { Container } from '#/components/ui/Container'
-import { Heading } from '#/components/ui/Heading'
-import { Text } from '#/components/ui/Text'
-import { m } from '#/paraglide/messages'
+import { projectsByYear } from '#/content/projects'
 
 export function ProjectsPage() {
   return (
-    <Container className="flex flex-col items-start gap-4 py-16 sm:py-24">
-      <Heading.H1 size="display" className="leading-tight">
-        {m.placeholder_projects_title()}
-      </Heading.H1>
-      <Text tone="muted" size="lg">
-        {m.placeholder_description()}
-      </Text>
+    <Container>
+      <ProjectsHeader />
+      <div className="flex flex-col gap-16 pb-16 md:gap-24 md:pb-28">
+        {projectsByYear().map((group) => (
+          <YearGroup key={group.year} {...group} />
+        ))}
+      </div>
     </Container>
   )
 }
