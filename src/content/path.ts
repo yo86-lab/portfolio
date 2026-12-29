@@ -50,7 +50,7 @@ export const path = pathSchema.parse({
     },
   ],
   goal: {
-    horizonYears: 3,
+    horizonYears: 1,
     title: m.about_path_goal_title,
     reason: m.about_path_goal_reason,
   },

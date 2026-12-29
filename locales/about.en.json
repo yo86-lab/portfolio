@@ -31,7 +31,16 @@
   "about_path_ai_description": "Frame the task, let the agent propose, have machines check, review.",
   "about_path_product_mind_title": "A product-minded eye",
   "about_path_product_mind_description": "Ten years working with customers taught me to start from the real need before writing a single line.",
-  "about_path_horizon": "within {years} years",
+  "about_path_horizon": [
+    {
+      "declarations": ["input years", "local yearsPlural = years: plural"],
+      "selectors": ["yearsPlural"],
+      "match": {
+        "yearsPlural=one": "within {years} year",
+        "yearsPlural=*": "within {years} years"
+      }
+    }
+  ],
   "about_path_goal_heading": "My goal",
   "about_path_goal_title": "Become a software architect in a team building a complex product.",
   "about_path_goal_reason": "What I enjoy most is design: finding the best way to build a feature and structuring a project so it holds up over time.",

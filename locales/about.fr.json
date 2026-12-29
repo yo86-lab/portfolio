@@ -31,7 +31,16 @@
   "about_path_ai_description": "Cadrer, laisser l’agent proposer, faire vérifier par les machines, relire.",
   "about_path_product_mind_title": "Un regard orienté produit",
   "about_path_product_mind_description": "Dix ans au contact des clients m’ont appris à partir du besoin réel avant d’écrire la moindre ligne.",
-  "about_path_horizon": "d’ici {years} ans",
+  "about_path_horizon": [
+    {
+      "declarations": ["input years", "local yearsPlural = years: plural"],
+      "selectors": ["yearsPlural"],
+      "match": {
+        "yearsPlural=one": "d’ici {years} an",
+        "yearsPlural=*": "d’ici {years} ans"
+      }
+    }
+  ],
   "about_path_goal_heading": "Mon objectif",
   "about_path_goal_title": "Devenir architecte logiciel dans une équipe qui développe un produit complexe.",
   "about_path_goal_reason": "Ce qui me plaît le plus, c’est la conception : chercher la meilleure façon de construire une fonctionnalité et structurer un projet pour qu’il tienne dans la durée.",

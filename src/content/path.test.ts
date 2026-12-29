@@ -11,14 +11,14 @@ const valid = {
 }
 
 describe('path', () => {
-  it('goes from four assets to a goal within three years', () => {
+  it('goes from four assets to a goal within one year', () => {
     expect(path.assets.map(({ id }) => id)).toEqual([
       'production',
       'products',
       'ai',
       'product-mind',
     ])
-    expect(path.goal.horizonYears).toBe(3)
+    expect(path.goal.horizonYears).toBe(1)
     expect(path.nextSteps).toHaveLength(3)
   })
 })

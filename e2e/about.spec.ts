@@ -17,6 +17,7 @@ const pages = [
       'Shall we talk?',
     ],
     firstAnswer: /I wanted a job I enjoy/,
+    horizon: 'within 1 year',
   },
   {
     locale: 'fr',
@@ -30,6 +31,7 @@ const pages = [
       'On en parle ?',
     ],
     firstAnswer: /J’ai voulu faire un métier qui me plaît/,
+    horizon: 'd’ici 1 an',
   },
   {
     locale: 'es',
@@ -43,10 +45,11 @@ const pages = [
       '¿Hablamos?',
     ],
     firstAnswer: /Quería un trabajo que me gustara/,
+    horizon: 'en 1 año',
   },
 ]
 
-for (const { locale, path, title, sections, firstAnswer } of pages) {
+for (const { locale, path, title, sections, firstAnswer, horizon } of pages) {
   test(`the about page shows every section in ${locale}`, async ({ page }) => {
     await page.goto(path)
 
@@ -62,6 +65,8 @@ for (const { locale, path, title, sections, firstAnswer } of pages) {
     }
 
     await expect(page.getByText(firstAnswer)).toBeVisible()
+    await expect(page.getByText(horizon, { exact: true })).toBeVisible()
+    await expect(page).toHaveTitle('Yoann Auroy')
   })
 }
 
