@@ -16,18 +16,18 @@ export interface PageSection {
 }
 
 function pageSections(project: Project): PageSection[] {
-  const sections: (PageSection | false | undefined)[] = [
-    project.context && {
+  const sections: (PageSection | undefined)[] = [
+    {
       id: 'context',
       label: m.project_page_context_label(),
       content: <ProjectContext paragraphs={project.context} />,
     },
-    project.features && {
+    {
       id: 'features',
       label: m.project_page_features_label(),
       content: <ProjectFeatures features={project.features} />,
     },
-    project.choices && {
+    {
       id: 'choices',
       label: m.project_page_choices_label(),
       content: <ProjectChoices choices={project.choices} />,
@@ -37,7 +37,7 @@ function pageSections(project: Project): PageSection[] {
       label: m.project_page_screenshots_label(),
       content: <ProjectScreenshots screenshots={project.screenshots} />,
     },
-    project.takeaway && {
+    {
       id: 'takeaway',
       label: m.project_page_takeaway_label(),
       content: (
@@ -46,15 +46,11 @@ function pageSections(project: Project): PageSection[] {
     },
   ]
 
-  return sections.filter(
-    (section) => section !== false && section !== undefined,
-  )
+  return sections.filter((section) => section !== undefined)
 }
 
 export function ProjectSections({ project }: { project: Project }) {
   const sections = pageSections(project)
-
-  if (sections.length === 0) return null
 
   return (
     <div className="flex flex-wrap items-start gap-x-20 gap-y-12 pt-16 pb-18 sm:pt-24 sm:pb-28">

@@ -2,11 +2,7 @@ import { SectionHeading } from '#/pages/project/private/sections/private/Section
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
 
-export function ProjectChoices({
-  choices,
-}: {
-  choices: NonNullable<Project['choices']>
-}) {
+export function ProjectChoices({ choices }: { choices: Project['choices'] }) {
   return (
     <>
       <SectionHeading id="choices" title={m.project_page_choices_title()} />

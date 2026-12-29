@@ -1,5 +1,6 @@
 import {
   Calendar,
+  ChartColumn,
   Clock,
   Filter,
   Layers,
@@ -20,11 +21,9 @@ import { Text } from '#/components/ui/Text'
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
 
-const icons: Record<
-  NonNullable<Project['features']>[number]['icon'],
-  LucideIcon
-> = {
+const icons: Record<Project['features'][number]['icon'], LucideIcon> = {
   calendar: Calendar,
+  chart: ChartColumn,
   clock: Clock,
   filter: Filter,
   layers: Layers,
@@ -41,7 +40,7 @@ const icons: Record<
 export function ProjectFeatures({
   features,
 }: {
-  features: NonNullable<Project['features']>
+  features: Project['features']
 }) {
   return (
     <>

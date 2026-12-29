@@ -4,6 +4,7 @@ import secretoprivadoServicesImage from '#/assets/projects/secretoprivado-me-and
 import secretoprivadoSpainImage from '#/assets/projects/secretoprivado-spain.webp'
 import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
 import tiltedDirectorImage from '#/assets/projects/tilted-director-dashboard.webp'
+import tiltedDirectorSettingsImage from '#/assets/projects/tilted-director-director.webp'
 import unbustedConsoleImage from '#/assets/projects/unbusted-console.webp'
 import unbustedPlayersImage from '#/assets/projects/unbusted-players.webp'
 import unbustedPublicScreenImage from '#/assets/projects/unbusted-public-screen.webp'
@@ -22,6 +23,7 @@ import {
 
 export const featureIcons = [
   'calendar',
+  'chart',
   'clock',
   'filter',
   'layers',
@@ -47,7 +49,7 @@ export const projectSchema = z
     title: text,
     kind: z.enum(['personal', 'client', 'school']),
     summary: message,
-    role: message.optional(),
+    role: message,
     stack: z.array(text).min(1),
     status: z.enum(['in-development', 'live']),
     start: yearMonth,
@@ -61,7 +63,7 @@ export const projectSchema = z
       alt: message,
     }),
     featured: z.enum(['main', 'secondary']).optional(),
-    context: z.array(message).min(1).max(3).optional(),
+    context: z.array(message).min(1).max(3),
     features: z
       .array(
         z.strictObject({
@@ -71,15 +73,13 @@ export const projectSchema = z
         }),
       )
       .min(2)
-      .max(6)
-      .optional(),
+      .max(6),
     choices: z
       .array(z.strictObject({ name: text, reason: message }))
       .min(1)
-      .max(6)
-      .optional(),
+      .max(6),
     screenshots: z.array(screenshotSchema).min(1).max(4).optional(),
-    takeaway: message.optional(),
+    takeaway: message,
     next: z.array(message).min(1).max(4).optional(),
   })
   .refine(
@@ -261,7 +261,8 @@ export const projects = projectsSchema.parse([
     title: 'The Tilted Director',
     kind: 'personal',
     summary: m.project_the_tilted_director_summary,
-    stack: ['React', 'Zustand'],
+    role: m.project_the_tilted_director_role,
+    stack: ['React', 'Zustand', 'Vite', 'WebSocket'],
     status: 'live',
     start: '2026-04',
     end: '2026-04',
@@ -273,6 +274,58 @@ export const projects = projectsSchema.parse([
       alt: m.project_the_tilted_director_image_alt,
     },
     featured: 'secondary',
+    context: [m.project_the_tilted_director_context_1],
+    features: [
+      {
+        icon: 'users',
+        title: m.project_the_tilted_director_feature_players_title,
+        description: m.project_the_tilted_director_feature_players_description,
+      },
+      {
+        icon: 'trophy',
+        title: m.project_the_tilted_director_feature_payouts_title,
+        description: m.project_the_tilted_director_feature_payouts_description,
+      },
+      {
+        icon: 'clock',
+        title: m.project_the_tilted_director_feature_clock_title,
+        description: m.project_the_tilted_director_feature_clock_description,
+      },
+      {
+        icon: 'chart',
+        title: m.project_the_tilted_director_feature_stats_title,
+        description: m.project_the_tilted_director_feature_stats_description,
+      },
+      {
+        icon: 'monitor',
+        title: m.project_the_tilted_director_feature_board_title,
+        description: m.project_the_tilted_director_feature_board_description,
+      },
+    ],
+    choices: [
+      {
+        name: 'Monorepo',
+        reason: m.project_the_tilted_director_choice_monorepo,
+      },
+      {
+        name: 'React 19 · Zustand',
+        reason: m.project_the_tilted_director_choice_react,
+      },
+      {
+        name: 'Vite · ES5',
+        reason: m.project_the_tilted_director_choice_board,
+      },
+      { name: 'ws', reason: m.project_the_tilted_director_choice_ws },
+    ],
+    screenshots: [
+      {
+        src: tiltedDirectorSettingsImage,
+        alt: m.project_the_tilted_director_screenshot_settings_alt,
+        caption: m.project_the_tilted_director_screenshot_settings_caption,
+      },
+    ],
+    takeaway: m.project_the_tilted_director_takeaway,
+    next: [m.project_the_tilted_director_next_unbusted],
   },
 ])
 

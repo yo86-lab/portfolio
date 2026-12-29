@@ -45,9 +45,7 @@ export function ProjectFacts({ project, className }: ProjectFactsProps) {
         {m.project_page_facts()}
       </Heading.H2>
       <dl className="flex flex-col gap-2.5 sm:gap-3">
-        {project.role && (
-          <Fact label={m.project_page_role()}>{project.role()}</Fact>
-        )}
+        <Fact label={m.project_page_role()}>{project.role()}</Fact>
         <Fact label={m.project_page_period()}>
           {formatPeriod(
             project.start,

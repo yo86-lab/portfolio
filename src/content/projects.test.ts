@@ -23,6 +23,14 @@ const project = {
     src: '/src/assets/projects/my-project.png',
     alt: () => 'Screenshot',
   },
+  role: () => 'Solo',
+  context: [() => 'Context'],
+  features: [
+    { icon: 'users', title: () => 'One', description: () => 'First' },
+    { icon: 'clock', title: () => 'Two', description: () => 'Second' },
+  ],
+  choices: [{ name: 'React', reason: () => 'Because' }],
+  takeaway: () => 'Takeaway',
 }
 
 function withSlug(slug: string, featured?: 'main' | 'secondary') {
