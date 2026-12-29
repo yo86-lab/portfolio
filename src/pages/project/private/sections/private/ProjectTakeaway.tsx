@@ -1,4 +1,3 @@
-import { SectionHeading } from '#/pages/project/private/sections/private/SectionHeading'
 import { Card } from '#/components/ui/Card'
 import { Text } from '#/components/ui/Text'
 import { m } from '#/paraglide/messages'
@@ -12,7 +11,6 @@ interface ProjectTakeawayProps {
 export function ProjectTakeaway({ takeaway, next }: ProjectTakeawayProps) {
   return (
     <>
-      <SectionHeading id="takeaway" title={m.project_page_takeaway_title()} />
       <Text tone="muted" className="text-[17px] leading-relaxed">
         {takeaway()}
       </Text>

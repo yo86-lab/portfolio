@@ -6,12 +6,14 @@ import { ProjectFeatures } from '#/pages/project/private/sections/private/Projec
 import { ProjectScreenshots } from '#/pages/project/private/sections/private/ProjectScreenshots'
 import { ProjectTakeaway } from '#/pages/project/private/sections/private/ProjectTakeaway'
 import { TableOfContents } from '#/pages/project/private/sections/private/TableOfContents'
+import { Heading } from '#/components/ui/Heading'
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
 
 export interface PageSection {
   id: string
   label: string
+  title: string
   content: ReactNode
 }
 
@@ -20,26 +22,31 @@ function pageSections(project: Project): PageSection[] {
     {
       id: 'context',
       label: m.project_page_context_label(),
+      title: m.project_page_context_title(),
       content: <ProjectContext paragraphs={project.context} />,
     },
     {
       id: 'features',
       label: m.project_page_features_label(),
+      title: m.project_page_features_title(),
       content: <ProjectFeatures features={project.features} />,
     },
     {
       id: 'choices',
       label: m.project_page_choices_label(),
+      title: m.project_page_choices_title(),
       content: <ProjectChoices choices={project.choices} />,
     },
     project.screenshots && {
       id: 'screenshots',
       label: m.project_page_screenshots_label(),
+      title: m.project_page_screenshots_title(),
       content: <ProjectScreenshots screenshots={project.screenshots} />,
     },
     {
       id: 'takeaway',
       label: m.project_page_takeaway_label(),
+      title: m.project_page_takeaway_title(),
       content: (
         <ProjectTakeaway takeaway={project.takeaway} next={project.next} />
       ),
@@ -63,6 +70,12 @@ export function ProjectSections({ project }: { project: Project }) {
             aria-labelledby={`${section.id}-title`}
             className="flex scroll-mt-6 flex-col gap-6 sm:gap-7"
           >
+            <Heading.H2
+              id={`${section.id}-title`}
+              className="text-[26px] leading-tight tracking-heading sm:text-[32px]"
+            >
+              {section.title}
+            </Heading.H2>
             {section.content}
           </section>
         ))}
