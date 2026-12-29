@@ -49,7 +49,10 @@ export function Faq() {
               </Button>
             </Heading.H3>
             <DisclosurePanel>
-              <Text tone="muted" className="pr-12 pb-6 leading-relaxed">
+              <Text
+                tone="muted"
+                className="pr-12 pb-6 leading-relaxed whitespace-pre-line"
+              >
                 {answer()}
               </Text>
             </DisclosurePanel>

@@ -25,14 +25,14 @@ export const faq = faqSchema.parse([
     answer: m.about_faq_career_change_answer,
   },
   {
-    id: 'availability',
-    question: m.about_faq_availability_question,
-    answer: m.about_faq_availability_answer,
+    id: 'projects',
+    question: m.about_faq_projects_question,
+    answer: m.about_faq_projects_answer,
   },
   {
-    id: 'remote',
-    question: m.about_faq_remote_question,
-    answer: m.about_faq_remote_answer,
+    id: 'architecture',
+    question: m.about_faq_architecture_question,
+    answer: m.about_faq_architecture_answer,
   },
   {
     id: 'ai',

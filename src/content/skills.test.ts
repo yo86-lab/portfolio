@@ -21,11 +21,13 @@ describe('skills', () => {
       'PostgreSQL',
     ])
     expect(skillsAt(skills, 'comfortable').map(({ name }) => name)).toEqual([
+      'SQL',
+      'Node.js',
       'TanStack',
       'Vitest',
       'Playwright',
       'Sentry',
-      'RSpec',
+      'WebSocket',
     ])
     expect(skillsAt(skills, 'learning')).toHaveLength(2)
   })

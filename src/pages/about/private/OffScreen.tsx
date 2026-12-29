@@ -1,4 +1,4 @@
-import { Bike, Gamepad2 } from 'lucide-react'
+import { Bike, Gamepad2, Spade } from 'lucide-react'
 
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
@@ -15,6 +15,11 @@ const interests = [
     title: m.about_offscreen_sport_title,
     description: m.about_offscreen_sport_description,
   },
+  {
+    icon: Spade,
+    title: m.about_offscreen_poker_title,
+    description: m.about_offscreen_poker_description,
+  },
 ]
 
 export function OffScreen() {
@@ -26,7 +31,7 @@ export function OffScreen() {
       <Heading.H2 id="offscreen-title" size="xl" className="leading-tight">
         {m.about_offscreen_title()}
       </Heading.H2>
-      <ul className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <ul className="grid gap-x-10 gap-y-8 md:grid-cols-3">
         {interests.map(({ icon: Icon, title, description }) => (
           <li
             key={title()}

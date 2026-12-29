@@ -8,8 +8,8 @@ describe('faq', () => {
   it('lists the frequently asked questions', () => {
     expect(faq.map(({ id }) => id)).toEqual([
       'career-change',
-      'availability',
-      'remote',
+      'projects',
+      'architecture',
       'ai',
     ])
   })

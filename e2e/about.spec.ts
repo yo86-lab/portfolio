@@ -103,7 +103,7 @@ test('skills are grouped by level of use', async ({ page }) => {
   ])
   await expect(
     page.getByRole('list', { name: 'Learning' }).getByRole('listitem'),
-  ).toContainText(['MCP protocol', 'Go'])
+  ).toContainText(['Go', 'MCP protocol'])
 })
 
 test('the FAQ opens one answer at a time with the keyboard', async ({
@@ -111,11 +111,13 @@ test('the FAQ opens one answer at a time with the keyboard', async ({
 }) => {
   await page.goto('/about')
   const first = page.getByRole('button', { name: 'Why this career change?' })
-  const second = page.getByRole('button', { name: 'When are you available?' })
+  const second = page.getByRole('button', {
+    name: 'What kind of projects do you prefer to work on?',
+  })
 
   await expect(first).toHaveAttribute('aria-expanded', 'true')
   await expect(second).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByText(/October 2027/)).toBeHidden()
+  await expect(page.getByText(/complex business products/)).toBeHidden()
 
   await first.focus()
   await page.keyboard.press('Tab')
@@ -123,7 +125,7 @@ test('the FAQ opens one answer at a time with the keyboard', async ({
 
   await page.keyboard.press('Enter')
   await expect(second).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByText(/October 2027/)).toBeVisible()
+  await expect(page.getByText(/complex business products/)).toBeVisible()
   await expect(first).toHaveAttribute('aria-expanded', 'false')
 
   await page.keyboard.press('Space')
