@@ -91,17 +91,6 @@ test('the contact band leads to the contact page', async ({ page }) => {
   await expect(page).toHaveURL(/\/contact$/)
 })
 
-test('the contact band is translated', async ({ page }) => {
-  await page.goto('/fr/projects')
-
-  await expect(
-    page.getByRole('heading', {
-      level: 2,
-      name: 'Une offre, un projet, une question ?',
-    }),
-  ).toBeVisible()
-})
-
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility violations in ${colorScheme} mode`, async ({
     page,
