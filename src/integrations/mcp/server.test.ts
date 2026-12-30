@@ -20,11 +20,25 @@ describe('createMcpServer', () => {
     expect(client.getServerVersion()).toEqual(mcpServerInfo)
   })
 
-  it('declares the tools capability before any tool is registered', async () => {
+  it('declares the tools capability and lists the project tools', async () => {
     const client = await connectClient()
 
     expect(client.getServerCapabilities()).toHaveProperty('tools')
-    expect(await client.listTools()).toEqual({ tools: [] })
+    const { tools } = await client.listTools()
+    expect(tools.map(({ name }) => name)).toEqual(
+      expect.arrayContaining(['list_projects', 'get_project']),
+    )
+  })
+
+  it('answers a tool call', async () => {
+    const client = await connectClient()
+
+    expect(
+      await client.callTool({
+        name: 'get_project',
+        arguments: { slug: 'unbusted' },
+      }),
+    ).toMatchObject({ structuredContent: { title: 'Unbusted' } })
   })
 
   it('builds a new server on each call', () => {

@@ -63,7 +63,7 @@ describe('createMcpRequestHandler', () => {
     })
   })
 
-  it('lists no tools yet', async () => {
+  it('lists its tools', async () => {
     const { handle } = createHandler()
 
     const response = await handle(
@@ -73,7 +73,11 @@ describe('createMcpRequestHandler', () => {
     expect(await response.json()).toEqual({
       jsonrpc: '2.0',
       id: 2,
-      result: { tools: [] },
+      result: {
+        tools: expect.arrayContaining([
+          expect.objectContaining({ name: 'list_projects' }),
+        ]),
+      },
     })
   })
 
@@ -107,7 +111,7 @@ describe('createMcpRequestHandler', () => {
 
     expect(await response.json()).toEqual([
       { jsonrpc: '2.0', id: 4, result: {} },
-      { jsonrpc: '2.0', id: 5, result: { tools: [] } },
+      { jsonrpc: '2.0', id: 5, result: { tools: expect.any(Array) } },
     ])
   })
 
