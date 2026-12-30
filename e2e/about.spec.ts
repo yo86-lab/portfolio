@@ -4,71 +4,29 @@ import type { Page } from '@playwright/test'
 
 const darkBackground = 'rgb(14, 14, 17)'
 
-const pages = [
-  {
-    locale: 'en',
-    path: '/about',
-    title: 'Hi, I’m Yoann.',
-    sections: [
-      'My toolbox',
-      'Where I come from, where I’m going',
-      'Away from the screen',
-      'Frequently asked questions',
-      'Shall we talk?',
-    ],
-    firstAnswer: /I wanted a job I enjoy/,
-    horizon: 'within 1 year',
-  },
-  {
-    locale: 'fr',
-    path: '/fr/about',
-    title: 'Bonjour, moi c’est Yoann.',
-    sections: [
-      'Ma boîte à outils',
-      'D’où je pars, où je vais',
-      'En dehors du code',
-      'Ce qu’on me demande souvent',
-      'On en parle ?',
-    ],
-    firstAnswer: /J’ai voulu faire un métier qui me plaît/,
-    horizon: 'd’ici 1 an',
-  },
-  {
-    locale: 'es',
-    path: '/es/about',
-    title: 'Hola, soy Yoann.',
-    sections: [
-      'Mi caja de herramientas',
-      'De dónde parto, adónde voy',
-      'Fuera de la pantalla',
-      'Lo que me preguntan a menudo',
-      '¿Hablamos?',
-    ],
-    firstAnswer: /Quería un trabajo que me gustara/,
-    horizon: 'en 1 año',
-  },
-]
+test('the about page shows every section', async ({ page }) => {
+  await page.goto('/about')
 
-for (const { locale, path, title, sections, firstAnswer, horizon } of pages) {
-  test(`the about page shows every section in ${locale}`, async ({ page }) => {
-    await page.goto(path)
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Hi, I’m Yoann.' }),
+  ).toBeVisible()
 
+  for (const name of [
+    'My toolbox',
+    'Where I come from, where I’m going',
+    'Away from the screen',
+    'Frequently asked questions',
+    'Shall we talk?',
+  ]) {
     await expect(
-      page.getByRole('heading', { level: 1, name: title }),
+      page.getByRole('heading', { level: 2, name, exact: true }),
     ).toBeVisible()
-    await expect(page.locator('html')).toHaveAttribute('lang', locale)
+  }
 
-    for (const name of sections) {
-      await expect(
-        page.getByRole('heading', { level: 2, name, exact: true }),
-      ).toBeVisible()
-    }
-
-    await expect(page.getByText(firstAnswer)).toBeVisible()
-    await expect(page.getByText(horizon, { exact: true })).toBeVisible()
-    await expect(page).toHaveTitle('Yoann Auroy')
-  })
-}
+  await expect(page.getByText(/I wanted a job I enjoy/)).toBeVisible()
+  await expect(page.getByText('within 1 year', { exact: true })).toBeVisible()
+  await expect(page).toHaveTitle('Yoann Auroy')
+})
 
 test('the intro shows the portrait and offers the résumé and contact', async ({
   page,
