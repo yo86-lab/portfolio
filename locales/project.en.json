@@ -114,5 +114,7 @@
   "project_list_in_development_count": "{count} in development",
   "project_list_live_count": "{count} live",
   "project_list_website": "Site",
-  "project_list_code": "Code"
+  "project_list_code": "Code",
+  "project_contact_title": "A job offer, a project, a question?",
+  "project_contact_description": "Let’s talk about your team and what you’re building."
 }

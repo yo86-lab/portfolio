@@ -114,5 +114,7 @@
   "project_list_in_development_count": "{count} en desarrollo",
   "project_list_live_count": "{count} en línea",
   "project_list_website": "Sitio",
-  "project_list_code": "Código"
+  "project_list_code": "Código",
+  "project_contact_title": "¿Una oferta, un proyecto, una pregunta?",
+  "project_contact_description": "Hablemos de tu equipo y de lo que estás construyendo."
 }

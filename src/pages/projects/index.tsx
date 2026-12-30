@@ -1,7 +1,9 @@
 import { ProjectsHeader } from '#/pages/projects/private/ProjectsHeader'
 import { YearGroup } from '#/pages/projects/private/YearGroup'
+import { ContactBand } from '#/components/shared/ContactBand'
 import { Container } from '#/components/ui/Container'
 import { projectsByYear } from '#/content/projects'
+import { m } from '#/paraglide/messages'
 
 export function ProjectsPage() {
   return (
@@ -12,6 +14,11 @@ export function ProjectsPage() {
           <YearGroup key={group.year} {...group} />
         ))}
       </div>
+      <ContactBand
+        title={m.project_contact_title()}
+        description={m.project_contact_description()}
+        secondary="email"
+      />
     </Container>
   )
 }
