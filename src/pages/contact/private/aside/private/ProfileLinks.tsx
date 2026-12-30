@@ -1,26 +1,56 @@
-import { BriefcaseBusiness, Download, FileText, FolderGit2 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Download, FileText } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import githubBlack from '#/assets/brands/GitHub_Invertocat_Black.svg'
+import githubWhite from '#/assets/brands/GitHub_Invertocat_White.svg'
+import linkedinBlack from '#/assets/brands/InBug-Black.png'
+import linkedinWhite from '#/assets/brands/InBug-White.png'
 import { Link } from '#/components/ui/Link'
 import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
+import { tv } from '#/utils/tv'
+
+const iconTile = tv({
+  base: 'inline-flex size-9 flex-none items-center justify-center rounded-control',
+  variants: {
+    tone: {
+      accent: 'bg-accent/12 text-accent',
+      neutral: 'bg-foreground/6',
+    },
+  },
+})
+
+interface BrandLogoProps {
+  light: string
+  dark: string
+}
+
+function BrandLogo({ light, dark }: BrandLogoProps) {
+  return (
+    <>
+      <img src={light} alt="" className="size-4.5 object-contain dark:hidden" />
+      <img
+        src={dark}
+        alt=""
+        className="hidden size-4.5 object-contain dark:block"
+      />
+    </>
+  )
+}
 
 interface RowContentProps {
-  icon: LucideIcon
+  icon: ReactNode
+  tone: 'accent' | 'neutral'
   label: string
   detail: string
   trailing?: ReactNode
 }
 
-function RowContent({ icon: Icon, label, detail, trailing }: RowContentProps) {
+function RowContent({ icon, tone, label, detail, trailing }: RowContentProps) {
   return (
     <>
-      <span
-        aria-hidden
-        className="inline-flex size-9 flex-none items-center justify-center rounded-control bg-accent/12 text-accent"
-      >
-        <Icon className="size-4.5" />
+      <span aria-hidden className={iconTile({ tone })}>
+        {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-medium text-foreground">{label}</span>
@@ -45,7 +75,8 @@ export function ProfileLinks() {
       <li>
         <Link href={site.linkedin} variant="plain" className={rowClassName}>
           <RowContent
-            icon={BriefcaseBusiness}
+            icon={<BrandLogo light={linkedinBlack} dark={linkedinWhite} />}
+            tone="neutral"
             label={m.contact_link_linkedin()}
             detail={linkedinHandle}
           />
@@ -54,7 +85,8 @@ export function ProfileLinks() {
       <li>
         <Link href={site.github} variant="plain" className={rowClassName}>
           <RowContent
-            icon={FolderGit2}
+            icon={<BrandLogo light={githubBlack} dark={githubWhite} />}
+            tone="neutral"
             label={m.contact_link_github()}
             detail={githubHandle}
           />
@@ -69,7 +101,8 @@ export function ProfileLinks() {
             className={rowClassName}
           >
             <RowContent
-              icon={FileText}
+              icon={<FileText className="size-4.5" />}
+              tone="accent"
               label={m.contact_link_resume()}
               detail={m.contact_link_resume_meta({
                 size: site.resumeSizeKb ?? 0,

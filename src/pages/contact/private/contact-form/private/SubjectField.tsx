@@ -1,13 +1,12 @@
-import { Check } from 'lucide-react'
-import { Label, Radio, RadioGroup } from 'react-aria-components'
+import { Check, CircleAlert } from 'lucide-react'
+import { FieldError, Label, Radio, RadioGroup } from 'react-aria-components'
 
-import { ErrorMessage } from '#/pages/contact/private/contact-form/private/ErrorMessage'
 import { fieldStyles } from '#/pages/contact/private/contact-form/private/fieldStyles'
 import { m } from '#/paraglide/messages'
 import { contactSubjects } from '#/utils/contact-form'
 import type { ContactSubject } from '#/utils/contact-form'
 
-const { root, label } = fieldStyles()
+const { root, label, error: errorStyles } = fieldStyles()
 
 const subjectLabels: Record<ContactSubject, () => string> = {
   job: m.contact_subject_job,
@@ -55,7 +54,10 @@ export function SubjectField({
           </Radio>
         ))}
       </div>
-      <ErrorMessage>{error}</ErrorMessage>
+      <FieldError className={errorStyles()}>
+        <CircleAlert aria-hidden className="mt-0.75 size-3.5 flex-none" />
+        {error}
+      </FieldError>
     </RadioGroup>
   )
 }
