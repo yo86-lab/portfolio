@@ -5,6 +5,7 @@
   "modules": ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
   "plugin.inlang.messageFormat": {
     "pathPattern": [
+      "./locales/about.{locale}.json",
       "./locales/common.{locale}.json",
       "./locales/error.{locale}.json",
       "./locales/experience.{locale}.json",
