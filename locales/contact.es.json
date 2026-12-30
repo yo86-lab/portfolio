@@ -43,5 +43,5 @@
   "contact_link_resume": "Mi CV",
   "contact_link_resume_meta": "PDF · {size} KB",
   "contact_ai_title": "¿Usas un asistente de IA?",
-  "contact_ai_description": "Tu asistente encuentra mis datos de contacto con la herramienta {tool} del servidor MCP."
+  "contact_ai_description": "Tu asistente encuentra mis datos de contacto con la herramienta {contactTool} del servidor MCP, y también puede enviar un correo directamente con {emailTool}."
 }

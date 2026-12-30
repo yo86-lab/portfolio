@@ -338,6 +338,7 @@ test('the side column links to every other way to reach me', async ({
   await expect(resume).toHaveAttribute('download')
   await expect(resume).toContainText('PDF · 173 KB')
   await expect(aside.getByText('get_contact')).toBeVisible()
+  await expect(aside.getByText('send_email')).toBeVisible()
   await expect(aside.getByText('https://yoannauroy.fr/mcp')).toBeVisible()
 })
 

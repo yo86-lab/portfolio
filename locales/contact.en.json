@@ -43,5 +43,5 @@
   "contact_link_resume": "My résumé",
   "contact_link_resume_meta": "PDF · {size} KB",
   "contact_ai_title": "Using an AI assistant?",
-  "contact_ai_description": "Your assistant can find my contact details with the {tool} tool on the MCP server."
+  "contact_ai_description": "Your assistant can find my contact details with the {contactTool} tool on the MCP server, and can also send an email directly with {emailTool}."
 }
