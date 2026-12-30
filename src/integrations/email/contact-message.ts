@@ -1,8 +1,5 @@
-import { isSpam } from '#/pages/contact/private/contact-form/private/schema'
-import type {
-  ContactFormOutput,
-  ContactSubject,
-} from '#/pages/contact/private/contact-form/private/schema'
+import { isSpam } from '#/utils/contact-form'
+import type { ContactFormOutput, ContactSubject } from '#/utils/contact-form'
 import type { Email, EmailTransport } from '#/integrations/email/send-email'
 import type { RateLimiter } from '#/utils/rate-limit'
 

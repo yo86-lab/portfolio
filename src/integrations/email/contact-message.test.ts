@@ -6,8 +6,8 @@ import {
   createMessageSender,
   defaultContactSender,
   sendMessageStatuses,
-} from './send-message'
-import type { ContactFormOutput } from './schema'
+} from './contact-message'
+import type { ContactFormOutput } from '#/utils/contact-form'
 import type { EmailTransport } from '#/integrations/email/send-email'
 import type { RateLimiter } from '#/utils/rate-limit'
 

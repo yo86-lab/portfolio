@@ -6,8 +6,8 @@ import { Form } from 'react-aria-components'
 import { SendError } from '#/pages/contact/private/contact-form/private/SendError'
 import type { SendErrorReason } from '#/pages/contact/private/contact-form/private/SendError'
 import { SentPanel } from '#/pages/contact/private/contact-form/private/SentPanel'
-import { sendContactMessage } from '#/pages/contact/private/contact-form/private/send-contact-message'
-import type { SendMessageStatus } from '#/pages/contact/private/contact-form/private/send-message'
+import { submitContactForm } from '#/pages/contact/private/contact-form/private/submit-contact-form'
+import type { SendMessageStatus } from '#/integrations/email/contact-message'
 import { MessageField } from '#/pages/contact/private/contact-form/private/MessageField'
 import { SubjectField } from '#/pages/contact/private/contact-form/private/SubjectField'
 import { TextInputField } from '#/pages/contact/private/contact-form/private/TextInputField'
@@ -20,11 +20,8 @@ import {
   contactLimits,
   emptyContactForm,
   firstContactError,
-} from '#/pages/contact/private/contact-form/private/schema'
-import type {
-  ContactError,
-  ContactFormInput,
-} from '#/pages/contact/private/contact-form/private/schema'
+} from '#/utils/contact-form'
+import type { ContactError, ContactFormInput } from '#/utils/contact-form'
 
 const errorMessages: Record<ContactError, () => string> = {
   name_required: m.contact_name_error_required,
@@ -46,7 +43,7 @@ const fieldOrder = ['name', 'email', 'subject', 'message'] as const
 
 const sendStatus = async (value: ContactFormInput) => {
   try {
-    const { status } = await sendContactMessage({ data: value })
+    const { status } = await submitContactForm({ data: value })
     return status
   } catch {
     return 'failed' satisfies SendMessageStatus
