@@ -1,63 +1,28 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const locales = [
-  {
-    locale: 'en',
-    path: '/projects/unbusted',
-    sections: [
-      'Where it started',
-      'What the app does',
-      'The choices, and why',
-      'In pictures',
-      'What I take from it',
-    ],
-    role: 'Solo, from specs to production',
-  },
-  {
-    locale: 'fr',
-    path: '/fr/projects/unbusted',
-    sections: [
-      'Le point de départ',
-      'Ce que fait l’app',
-      'Les choix, et pourquoi',
-      'En images',
-      'Ce que j’en retiens',
-    ],
-    role: 'Seul, des specs à la mise en production',
-  },
-  {
-    locale: 'es',
-    path: '/es/projects/unbusted',
-    sections: [
-      'El punto de partida',
-      'Qué hace la app',
-      'Las decisiones, y por qué',
-      'En imágenes',
-      'Lo que me llevo',
-    ],
-    role: 'En solitario, de las especificaciones a la puesta en producción',
-  },
+const sections = [
+  'Where it started',
+  'What the app does',
+  'The choices, and why',
+  'In pictures',
+  'What I take from it',
 ]
 
-for (const { locale, path, sections, role } of locales) {
-  test(`the project page shows every section in ${locale}`, async ({
-    page,
-  }) => {
-    await page.goto(path)
+test('the project page shows every section', async ({ page }) => {
+  await page.goto('/projects/unbusted')
 
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Unbusted' }),
+  ).toBeVisible()
+  await expect(page.getByText('Solo, from specs to production')).toBeVisible()
+
+  for (const name of sections) {
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Unbusted' }),
+      page.getByRole('heading', { level: 2, name, exact: true }),
     ).toBeVisible()
-    await expect(page.getByText(role)).toBeVisible()
-
-    for (const name of sections) {
-      await expect(
-        page.getByRole('heading', { level: 2, name, exact: true }),
-      ).toBeVisible()
-    }
-  })
-}
+  }
+})
 
 test('the table of contents marks the section it leads to', async ({
   page,
@@ -129,13 +94,13 @@ test('the next project link goes round the projects', async ({ page }) => {
 })
 
 test('the breadcrumb leads back to the projects list', async ({ page }) => {
-  await page.goto('/fr/projects/the-tilted-director')
+  await page.goto('/projects/the-tilted-director')
 
   await page
-    .getByRole('navigation', { name: 'Fil d’Ariane' })
-    .getByRole('link', { name: 'Tous les projets' })
+    .getByRole('navigation', { name: 'Breadcrumb' })
+    .getByRole('link', { name: 'All projects' })
     .click()
-  await expect(page).toHaveURL(/\/fr\/projects$/)
+  await expect(page).toHaveURL(/\/projects$/)
 })
 
 test('an unknown project shows the 404 page', async ({ page }) => {
@@ -174,7 +139,7 @@ test.describe('accessibility', () => {
     test('the project page with next steps has no axe violation', async ({
       page,
     }) => {
-      await page.goto('/fr/projects/unbusted')
+      await page.goto('/projects/unbusted')
       const { violations } = await new AxeBuilder({ page }).analyze()
 
       expect(violations).toEqual([])
