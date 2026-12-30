@@ -27,7 +27,9 @@ for (const { path, title, summary } of locales) {
     for (const count of summary) {
       await expect(page.getByText(count, { exact: true }).first()).toBeVisible()
     }
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['2026'])
+    await expect(
+      page.getByRole('heading', { level: 2 }).filter({ hasText: /^\d{4}$/ }),
+    ).toHaveText(['2026'])
     await expect(page.getByRole('heading', { level: 3 })).toHaveText([
       'Unbusted',
       'Secretoprivado',
@@ -70,6 +72,23 @@ test('entries link to the website and the code when they exist', async ({
   await expect(
     secretoprivado.getByRole('link', { name: 'Code Secretoprivado' }),
   ).toHaveAttribute('href', 'https://github.com/secretoprivado/wines_catalog')
+})
+
+test('the contact band leads to the contact page', async ({ page }) => {
+  await page.goto('/projects')
+  const band = page.getByRole('region', {
+    name: 'A job offer, a project, a question?',
+  })
+
+  await expect(
+    band.getByText('Let’s talk about your team and what you’re building.'),
+  ).toBeVisible()
+  await expect(
+    band.getByRole('link', { name: 'yoann.ar.pro@gmail.com' }),
+  ).toHaveAttribute('href', 'mailto:yoann.ar.pro@gmail.com')
+
+  await band.getByRole('link', { name: 'Contact me' }).click()
+  await expect(page).toHaveURL(/\/contact$/)
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
