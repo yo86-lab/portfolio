@@ -13,6 +13,7 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import { SiteFooter } from '#/components/layout/SiteFooter'
 import { SiteHeader } from '#/components/layout/SiteHeader'
 import { SkipLink } from '#/components/layout/SkipLink'
+import { site } from '#/content/site'
 
 import { getLocale } from '#/paraglide/runtime'
 import {
@@ -55,7 +56,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Portfolio',
+        title: site.owner,
       },
     ],
     links: [
