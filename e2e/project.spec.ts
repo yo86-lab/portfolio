@@ -79,6 +79,27 @@ test('the table of contents marks the section it leads to', async ({
   ).toBeInViewport()
 })
 
+test('the takeaway leads into the next steps', async ({ page }) => {
+  await page.goto('/projects/unbusted')
+  const takeaway = page.locator('#takeaway')
+
+  await expect(takeaway.getByText('What’s next', { exact: true })).toBeVisible()
+  await expect(
+    takeaway.getByRole('list', { name: 'What’s next' }).getByRole('listitem'),
+  ).toHaveText([
+    '›A social side: clubs and players post news, follow each other’s posts and interact',
+    '›Season rankings and cash games',
+  ])
+})
+
+test('the takeaway stands alone without next steps', async ({ page }) => {
+  await page.goto('/projects/secretoprivado')
+  const takeaway = page.locator('#takeaway')
+
+  await expect(takeaway.getByRole('paragraph')).toHaveCount(1)
+  await expect(takeaway.getByRole('list')).toHaveCount(0)
+})
+
 test('a project page hides the sections it has no content for', async ({
   page,
 }) => {
@@ -145,6 +166,15 @@ test.describe('accessibility', () => {
 
     test('the project page has no axe violation', async ({ page }) => {
       await page.goto('/projects/secretoprivado')
+      const { violations } = await new AxeBuilder({ page }).analyze()
+
+      expect(violations).toEqual([])
+    })
+
+    test('the project page with next steps has no axe violation', async ({
+      page,
+    }) => {
+      await page.goto('/fr/projects/unbusted')
       const { violations } = await new AxeBuilder({ page }).analyze()
 
       expect(violations).toEqual([])
