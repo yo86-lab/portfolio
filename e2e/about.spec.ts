@@ -46,6 +46,26 @@ test('the intro shows the portrait and offers the résumé and contact', async (
   await expect(page).toHaveURL(/\/contact$/)
 })
 
+test('the facts and the interests are listed', async ({ page }) => {
+  await page.goto('/about')
+
+  for (const fact of [
+    'Paris, France',
+    'Work-study student at Matera',
+    'French (native), English B2, Spanish B2',
+  ]) {
+    await expect(
+      page.getByRole('definition').filter({ hasText: fact }),
+    ).toHaveText(fact)
+  }
+
+  await expect(
+    page
+      .getByRole('region', { name: 'Away from the screen' })
+      .getByRole('heading', { level: 3 }),
+  ).toHaveText(['Game of the moment: Silksong', 'Cycling and running', 'Poker'])
+})
+
 test('skills are grouped by level of use', async ({ page }) => {
   await page.goto('/about')
 

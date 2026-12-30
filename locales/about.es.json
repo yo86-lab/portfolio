@@ -10,7 +10,7 @@
   "about_facts_today_label": "hoy",
   "about_facts_today": "Estudiante en alternancia en Matera",
   "about_facts_languages_label": "idiomas",
-  "about_facts_languages": "Francés nativo, inglés B2, español B2",
+  "about_facts_language_native": "{name} nativo",
   "about_skills_title": "Mi caja de herramientas",
   "about_skills_intro": "Nada de barras al 80 %. Solo lo que uso a diario, lo que domino y lo que estoy aprendiendo.",
   "about_skills_level_daily_title": "A diario",

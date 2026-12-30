@@ -1,26 +1,17 @@
 import { Bike, Gamepad2, Spade } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
+import { interests } from '#/content/interests'
+import type { InterestId } from '#/content/interests'
 import { m } from '#/paraglide/messages'
 
-const interests = [
-  {
-    icon: Gamepad2,
-    title: m.about_offscreen_game_title,
-    description: m.about_offscreen_game_description,
-  },
-  {
-    icon: Bike,
-    title: m.about_offscreen_sport_title,
-    description: m.about_offscreen_sport_description,
-  },
-  {
-    icon: Spade,
-    title: m.about_offscreen_poker_title,
-    description: m.about_offscreen_poker_description,
-  },
-]
+const icons: Record<InterestId, LucideIcon> = {
+  game: Gamepad2,
+  sport: Bike,
+  poker: Spade,
+}
 
 export function OffScreen() {
   return (
@@ -32,25 +23,29 @@ export function OffScreen() {
         {m.about_offscreen_title()}
       </Heading.H2>
       <ul className="grid gap-x-10 gap-y-8 md:grid-cols-3">
-        {interests.map(({ icon: Icon, title, description }) => (
-          <li
-            key={title()}
-            className="flex flex-col gap-2.5 border-t border-border pt-5"
-          >
-            <span
-              aria-hidden
-              className="inline-flex size-10 items-center justify-center rounded-control bg-accent/12 text-accent"
+        {interests.map(({ id, title, description }) => {
+          const Icon = icons[id]
+
+          return (
+            <li
+              key={id}
+              className="flex flex-col gap-2.5 border-t border-border pt-5"
             >
-              <Icon className="size-5" />
-            </span>
-            <Heading.H3 size="md" className="leading-snug tracking-[-0.01em]">
-              {title()}
-            </Heading.H3>
-            <Text tone="muted" className="text-[15px]">
-              {description()}
-            </Text>
-          </li>
-        ))}
+              <span
+                aria-hidden
+                className="inline-flex size-10 items-center justify-center rounded-control bg-accent/12 text-accent"
+              >
+                <Icon className="size-5" />
+              </span>
+              <Heading.H3 size="md" className="leading-snug tracking-[-0.01em]">
+                {title()}
+              </Heading.H3>
+              <Text tone="muted" className="text-[15px]">
+                {description()}
+              </Text>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

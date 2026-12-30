@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { localeName } from './locale'
+import { capitalize, localeName } from './locale'
+
+describe('capitalize', () => {
+  it('raises only the first letter', () => {
+    expect(capitalize('français natif, anglais B2', 'fr')).toBe(
+      'Français natif, anglais B2',
+    )
+  })
+})
 
 describe('localeName', () => {
   it('names each locale in its own language', () => {

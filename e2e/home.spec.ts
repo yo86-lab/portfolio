@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
-const endpoint = 'https://yoannauroy.fr/mcp'
+import { absoluteUrl } from '#/utils/site-url'
+
+const endpoint = absoluteUrl('/mcp')
 
 test('every section shows its title', async ({ page }) => {
   await page.goto('/')

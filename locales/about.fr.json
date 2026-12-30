@@ -10,7 +10,7 @@
   "about_facts_today_label": "aujourd’hui",
   "about_facts_today": "Alternant chez Matera",
   "about_facts_languages_label": "langues",
-  "about_facts_languages": "Français natif, anglais B2, espagnol B2",
+  "about_facts_language_native": "{name} natif",
   "about_skills_title": "Ma boîte à outils",
   "about_skills_intro": "Pas de barres à 80 %. Juste ce que j’utilise tous les jours, ce que je maîtrise et ce que j’apprends.",
   "about_skills_level_daily_title": "Au quotidien",
