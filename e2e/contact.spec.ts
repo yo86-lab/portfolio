@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
+import { absoluteUrl } from '#/utils/site-url'
+
 const email = 'yoann.ar.pro@gmail.com'
 const darkBackground = 'rgb(14, 14, 17)'
 
@@ -197,7 +199,7 @@ test('the side column links to every other way to reach me', async ({
   await expect(resume).toHaveAttribute('download')
   await expect(resume).toContainText('PDF · 173 KB')
   await expect(aside.getByText('get_contact')).toBeVisible()
-  await expect(aside.getByText('https://yoannauroy.fr/mcp')).toBeVisible()
+  await expect(aside.getByText(absoluteUrl('/mcp'))).toBeVisible()
 })
 
 async function expectNoAxeViolations(page: Page) {

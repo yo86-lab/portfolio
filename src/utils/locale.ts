@@ -1,3 +1,7 @@
+export function capitalize(text: string, locale: string) {
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1)
+}
+
 export function localeName(locale: string) {
   const name = new Intl.DisplayNames([locale], {
     type: 'language',
@@ -8,5 +12,5 @@ export function localeName(locale: string) {
     return locale
   }
 
-  return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
+  return capitalize(name, locale)
 }

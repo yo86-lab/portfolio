@@ -10,7 +10,7 @@
   "about_facts_today_label": "today",
   "about_facts_today": "Work-study student at Matera",
   "about_facts_languages_label": "languages",
-  "about_facts_languages": "French (native), English B2, Spanish B2",
+  "about_facts_language_native": "{name} (native)",
   "about_skills_title": "My toolbox",
   "about_skills_intro": "No 80% bars. Just what I use every day, what I’m comfortable with and what I’m learning.",
   "about_skills_level_daily_title": "Every day",

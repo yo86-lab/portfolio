@@ -1,20 +1,37 @@
+import { profile } from '#/content/profile'
+import type { SpokenLanguage } from '#/content/profile'
 import { m } from '#/paraglide/messages'
+import { getLocale } from '#/paraglide/runtime'
 import { cn } from '#/utils/cn'
+import { capitalize } from '#/utils/locale'
+
+function describeLanguage({ name, level }: SpokenLanguage) {
+  return level === 'native'
+    ? m.about_facts_language_native({ name: name() })
+    : `${name()} ${level}`
+}
+
+function describeLanguages() {
+  return capitalize(
+    profile.languages.map(describeLanguage).join(', '),
+    getLocale(),
+  )
+}
 
 const facts = [
   {
     label: m.about_facts_location_label,
-    value: m.about_facts_location,
+    value: profile.location,
     className: '',
   },
   {
     label: m.about_facts_today_label,
-    value: m.about_facts_today,
+    value: profile.today,
     className: 'border-l',
   },
   {
     label: m.about_facts_languages_label,
-    value: m.about_facts_languages,
+    value: describeLanguages,
     className: 'col-span-2 border-t sm:col-span-1 sm:border-t-0 sm:border-l',
   },
 ]

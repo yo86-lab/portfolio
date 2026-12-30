@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { hasDuplicates, httpsUrl, slug, text } from '#/utils/fields'
+import { absoluteUrl } from '#/utils/site-url'
 
 export const mcpSchema = z.strictObject({
   endpoint: httpsUrl,
@@ -21,7 +22,7 @@ export const mcpSchema = z.strictObject({
 
 export type Mcp = z.infer<typeof mcpSchema>
 
-const endpoint = 'https://yoannauroy.fr/mcp'
+const endpoint = absoluteUrl('/mcp')
 
 export const mcp = mcpSchema.parse({
   endpoint,
