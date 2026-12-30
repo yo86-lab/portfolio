@@ -9,12 +9,14 @@ import { TableOfContents } from '#/pages/project/private/sections/private/TableO
 import { Heading } from '#/components/ui/Heading'
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
+import { cn } from '#/utils/cn'
 
 export interface PageSection {
   id: string
   label: string
   title: string
   content: ReactNode
+  className?: string
 }
 
 function pageSections(project: Project): PageSection[] {
@@ -47,6 +49,7 @@ function pageSections(project: Project): PageSection[] {
       id: 'takeaway',
       label: m.project_page_takeaway_label(),
       title: m.project_page_takeaway_title(),
+      className: 'gap-4 sm:gap-6',
       content: (
         <ProjectTakeaway takeaway={project.takeaway} next={project.next} />
       ),
@@ -68,7 +71,10 @@ export function ProjectSections({ project }: { project: Project }) {
             key={section.id}
             id={section.id}
             aria-labelledby={`${section.id}-title`}
-            className="flex scroll-mt-6 flex-col gap-6 sm:gap-7"
+            className={cn(
+              'flex scroll-mt-6 flex-col gap-6 sm:gap-7',
+              section.className,
+            )}
           >
             <Heading.H2
               id={`${section.id}-title`}

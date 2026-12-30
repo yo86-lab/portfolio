@@ -35,7 +35,7 @@ function NextSteps({ next }: { next: Message[] }) {
 
 export function ProjectTakeaway({ takeaway, next }: ProjectTakeawayProps) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       <Text className="text-lg leading-[1.55] tracking-[-0.005em] sm:text-xl">
         {takeaway()}
       </Text>
