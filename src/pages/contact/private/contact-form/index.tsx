@@ -1,8 +1,13 @@
 import { revalidateLogic, useForm } from '@tanstack/react-form'
 import { Send } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Form } from 'react-aria-components'
 
+import { SendError } from '#/pages/contact/private/contact-form/private/SendError'
+import type { SendErrorReason } from '#/pages/contact/private/contact-form/private/SendError'
+import { SentPanel } from '#/pages/contact/private/contact-form/private/SentPanel'
+import { sendContactMessage } from '#/pages/contact/private/contact-form/private/send-contact-message'
+import type { SendMessageStatus } from '#/pages/contact/private/contact-form/private/send-message'
 import { MessageField } from '#/pages/contact/private/contact-form/private/MessageField'
 import { SubjectField } from '#/pages/contact/private/contact-form/private/SubjectField'
 import { TextInputField } from '#/pages/contact/private/contact-form/private/TextInputField'
@@ -39,8 +44,18 @@ const errorText = (issues: readonly unknown[]) => {
 
 const fieldOrder = ['name', 'email', 'subject', 'message'] as const
 
+const sendStatus = async (value: ContactFormInput) => {
+  try {
+    const { status } = await sendContactMessage({ data: value })
+    return status
+  } catch {
+    return 'failed' satisfies SendMessageStatus
+  }
+}
+
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null)
+  const [status, setStatus] = useState<SendMessageStatus>()
 
   const form = useForm({
     defaultValues: emptyContactForm satisfies ContactFormInput,
@@ -49,6 +64,10 @@ export function ContactForm() {
       modeAfterSubmission: 'change',
     }),
     validators: { onDynamic: contactFormSchema },
+    onSubmit: async ({ value }) => {
+      setStatus(undefined)
+      setStatus(await sendStatus(value))
+    },
     onSubmitInvalid: ({ formApi }) => {
       const invalidField = fieldOrder.find(
         (name) => formApi.getFieldMeta(name)?.errors.length,
@@ -72,101 +91,123 @@ export function ContactForm() {
         >
           {m.contact_form_title()}
         </Heading.H2>
-        <Text tone="muted" size="sm">
-          {m.contact_form_required()}
-        </Text>
-      </div>
-      <Form
-        ref={formRef}
-        aria-labelledby="contact-form-title"
-        validationBehavior="aria"
-        onSubmit={(event) => {
-          event.preventDefault()
-          void form.handleSubmit()
-        }}
-        className="relative flex flex-col gap-5 sm:gap-6"
-      >
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-          <form.Field name="name">
-            {(field) => (
-              <TextInputField
-                name={field.name}
-                type="text"
-                autoComplete="name"
-                maxLength={contactLimits.nameMax}
-                label={m.contact_name_label()}
-                placeholder={m.contact_name_placeholder()}
-                value={field.state.value}
-                error={errorText(field.state.meta.errors)}
-                onChange={field.handleChange}
-                onBlur={field.handleBlur}
-              />
-            )}
-          </form.Field>
-          <form.Field name="email">
-            {(field) => (
-              <TextInputField
-                name={field.name}
-                type="email"
-                autoComplete="email"
-                label={m.contact_email_label()}
-                placeholder={m.contact_email_placeholder()}
-                value={field.state.value}
-                error={errorText(field.state.meta.errors)}
-                onChange={field.handleChange}
-                onBlur={field.handleBlur}
-              />
-            )}
-          </form.Field>
-        </div>
-        <form.Field name="subject">
-          {(field) => (
-            <SubjectField
-              value={field.state.value}
-              error={errorText(field.state.meta.errors)}
-              onChange={field.handleChange}
-              onBlur={field.handleBlur}
-            />
-          )}
-        </form.Field>
-        <form.Field name="message">
-          {(field) => (
-            <MessageField
-              value={field.state.value}
-              error={errorText(field.state.meta.errors)}
-              onChange={field.handleChange}
-              onBlur={field.handleBlur}
-            />
-          )}
-        </form.Field>
-        <form.Field name="website">
-          {(field) => (
-            <div aria-hidden className="sr-only">
-              <label htmlFor="contact-website">
-                {m.contact_honeypot_label()}
-              </label>
-              <input
-                id="contact-website"
-                name={field.name}
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={field.state.value}
-                onChange={(event) => field.handleChange(event.target.value)}
-              />
-            </div>
-          )}
-        </form.Field>
-        <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-2">
-          <Text tone="muted" size="sm" className="max-w-[40ch]">
-            {m.contact_privacy()}
+        {status !== 'sent' && (
+          <Text tone="muted" size="sm">
+            {m.contact_form_required()}
           </Text>
-          <Button type="submit" className="h-12 min-w-54 gap-2.5 px-5.5">
-            {m.contact_submit()}
-            <Send aria-hidden className="size-4" />
-          </Button>
-        </div>
-      </Form>
+        )}
+      </div>
+      {status === 'sent' ? (
+        <SentPanel
+          onSendAnother={() => {
+            form.reset()
+            setStatus(undefined)
+          }}
+        />
+      ) : (
+        <Form
+          ref={formRef}
+          aria-labelledby="contact-form-title"
+          validationBehavior="aria"
+          onSubmit={(event) => {
+            event.preventDefault()
+            void form.handleSubmit()
+          }}
+          className="relative flex flex-col gap-5 sm:gap-6"
+        >
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <form.Field name="name">
+              {(field) => (
+                <TextInputField
+                  name={field.name}
+                  type="text"
+                  autoComplete="name"
+                  maxLength={contactLimits.nameMax}
+                  label={m.contact_name_label()}
+                  placeholder={m.contact_name_placeholder()}
+                  value={field.state.value}
+                  error={errorText(field.state.meta.errors)}
+                  onChange={field.handleChange}
+                  onBlur={field.handleBlur}
+                />
+              )}
+            </form.Field>
+            <form.Field name="email">
+              {(field) => (
+                <TextInputField
+                  name={field.name}
+                  type="email"
+                  autoComplete="email"
+                  label={m.contact_email_label()}
+                  placeholder={m.contact_email_placeholder()}
+                  value={field.state.value}
+                  error={errorText(field.state.meta.errors)}
+                  onChange={field.handleChange}
+                  onBlur={field.handleBlur}
+                />
+              )}
+            </form.Field>
+          </div>
+          <form.Field name="subject">
+            {(field) => (
+              <SubjectField
+                value={field.state.value}
+                error={errorText(field.state.meta.errors)}
+                onChange={field.handleChange}
+                onBlur={field.handleBlur}
+              />
+            )}
+          </form.Field>
+          <form.Field name="message">
+            {(field) => (
+              <MessageField
+                value={field.state.value}
+                error={errorText(field.state.meta.errors)}
+                onChange={field.handleChange}
+                onBlur={field.handleBlur}
+              />
+            )}
+          </form.Field>
+          <form.Field name="website">
+            {(field) => (
+              <div aria-hidden className="sr-only">
+                <label htmlFor="contact-website">
+                  {m.contact_honeypot_label()}
+                </label>
+                <input
+                  id="contact-website"
+                  name={field.name}
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={field.state.value}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                />
+              </div>
+            )}
+          </form.Field>
+          {status && <SendError reason={status satisfies SendErrorReason} />}
+          <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-2">
+            <Text tone="muted" size="sm" className="max-w-[40ch]">
+              {m.contact_privacy()}
+            </Text>
+            <form.Subscribe selector={(state) => state.isSubmitting}>
+              {(isSubmitting) => (
+                <Button
+                  type="submit"
+                  isPending={isSubmitting}
+                  className="h-12 min-w-54 gap-2.5 px-5.5 data-pending:cursor-wait data-pending:opacity-70"
+                >
+                  {isSubmitting
+                    ? m.contact_submit_pending()
+                    : m.contact_submit()}
+                  <Send aria-hidden className="size-4" />
+                </Button>
+              )}
+            </form.Subscribe>
+          </div>
+        </Form>
+      )}
     </section>
   )
 }

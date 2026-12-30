@@ -117,6 +117,147 @@ test('validation errors show on submit, then update as the visitor types', async
   await expect(page).toHaveURL(/\/contact$/)
 })
 
+const serverFunctions = '**/_serverFn/**'
+
+const sendResult = (status: 'sent' | 'rate_limited') => ({
+  contentType: 'application/json',
+  headers: { 'x-tss-serialized': 'true' },
+  body: JSON.stringify({
+    t: 10,
+    i: 0,
+    p: {
+      k: ['result'],
+      v: [
+        { t: 10, i: 1, p: { k: ['status'], v: [{ t: 1, s: status }] }, o: 0 },
+      ],
+    },
+    o: 0,
+  }),
+})
+
+const visitorMessage = 'Hello Yoann, shall we talk about your project?'
+
+async function fillValidForm(page: Page) {
+  const fields = contactForm(page)
+
+  await fields.name.fill('Camille Martin')
+  await fields.email.fill('camille@example.com')
+  await fields.subjects.getByText('A project').click()
+  await fields.message.fill(visitorMessage)
+
+  return fields
+}
+
+function successPanel(page: Page) {
+  return page.getByRole('region', { name: 'Send a message' })
+}
+
+test('sending shows a pending state, then promises a reply', async ({
+  page,
+}) => {
+  let release = () => {}
+  const released = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(serverFunctions, async (route) => {
+    await released
+    await route.fulfill(sendResult('sent'))
+  })
+  await page.goto('/contact')
+  const { form, submit } = await fillValidForm(page)
+
+  await submit.click()
+
+  const pending = form.getByRole('button', { name: 'Sending…' })
+  await expect(pending).toBeVisible()
+  await expect(pending).toHaveAttribute('aria-disabled', 'true')
+
+  release()
+
+  const panel = successPanel(page)
+  await expect(
+    panel.getByRole('heading', { name: 'Message sent. Thank you!' }),
+  ).toBeFocused()
+  await expect(
+    panel.getByText(
+      'I’ll get back to you within 48 business hours, at the address you gave.',
+    ),
+  ).toBeVisible()
+  await expect(form).toHaveCount(0)
+
+  await panel.getByRole('button', { name: 'Send another message' }).click()
+  const fields = contactForm(page)
+  await expect(fields.name).toHaveValue('')
+  await expect(fields.message).toHaveValue('')
+})
+
+test('the server sends the message and confirms it', async ({ page }) => {
+  await page.goto('/contact')
+  const { submit } = await fillValidForm(page)
+
+  await submit.click()
+
+  await expect(
+    successPanel(page).getByRole('heading', {
+      name: 'Message sent. Thank you!',
+    }),
+  ).toBeVisible()
+})
+
+test('a failed send keeps the text and explains what to do', async ({
+  page,
+}) => {
+  await page.route(serverFunctions, (route) =>
+    route.fulfill({ status: 500, body: 'Internal Server Error' }),
+  )
+  await page.goto('/contact')
+  const { form, name, message, submit } = await fillValidForm(page)
+
+  await submit.click()
+
+  const alert = form.getByRole('alert')
+  await expect(alert).toContainText('Your message wasn’t sent')
+  await expect(alert).toContainText(
+    'Something went wrong on my side. Your text is still here',
+  )
+  await expect(name).toHaveValue('Camille Martin')
+  await expect(message).toHaveValue(visitorMessage)
+  await expect(form.getByRole('button', { name: 'Send message' })).toBeEnabled()
+})
+
+test('too many messages keeps the text and asks to wait', async ({ page }) => {
+  await page.route(serverFunctions, (route) =>
+    route.fulfill(sendResult('rate_limited')),
+  )
+  await page.goto('/contact')
+  const { form, message, submit } = await fillValidForm(page)
+
+  await submit.click()
+
+  await expect(form.getByRole('alert')).toContainText(
+    'Too many messages in a short time.',
+  )
+  await expect(message).toHaveValue(visitorMessage)
+})
+
+test('a filled honeypot looks sent to the bot', async ({ page }) => {
+  await page.goto('/contact')
+  await fillValidForm(page)
+  await page.locator('#contact-website').fill('https://spam.example', {
+    force: true,
+  })
+
+  const response = page.waitForResponse(serverFunctions)
+  await contactForm(page).submit.click()
+
+  expect((await response).status()).toBe(200)
+  await expect(
+    successPanel(page).getByRole('heading', {
+      name: 'Message sent. Thank you!',
+    }),
+  ).toBeVisible()
+})
+
 test('the form is usable with the keyboard alone', async ({ page }) => {
   await page.goto('/contact')
   const {
@@ -200,8 +341,15 @@ test('the side column links to every other way to reach me', async ({
   await expect(aside.getByText('https://yoannauroy.fr/mcp')).toBeVisible()
 })
 
-async function expectNoAxeViolations(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).analyze()
+const reactAriaPendingAnnouncement = '[data-live-announcer]'
+
+async function expectNoAxeViolations(
+  page: Page,
+  { exclude = [] }: { exclude?: string[] } = {},
+) {
+  const builder = new AxeBuilder({ page })
+  for (const selector of exclude) builder.exclude(selector)
+  const { violations } = await builder.analyze()
 
   expect(violations).toEqual([])
 }
@@ -231,6 +379,30 @@ test.describe('accessibility', () => {
     await expectNoAxeViolations(page)
     await showErrors(page)
     await expectNoAxeViolations(page)
+  })
+
+  test('has no axe violations in the send states', async ({ page }) => {
+    await page.route(serverFunctions, (route) =>
+      route.fulfill({ status: 500, body: 'Internal Server Error' }),
+    )
+    await page.goto('/contact')
+    const { submit } = await fillValidForm(page)
+
+    await submit.click()
+    await expect(page.getByRole('alert')).toBeVisible()
+    await expectNoAxeViolations(page)
+
+    await page.unroute(serverFunctions)
+    await page.route(serverFunctions, (route) =>
+      route.fulfill(sendResult('sent')),
+    )
+    await submit.click()
+    await expect(
+      page.getByRole('heading', { name: 'Message sent. Thank you!' }),
+    ).toBeVisible()
+    await expectNoAxeViolations(page, {
+      exclude: [reactAriaPendingAnnouncement],
+    })
   })
 
   test.describe('on a phone', () => {

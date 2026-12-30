@@ -128,6 +128,7 @@ export default [
       'src/server.ts',
       'src/start.ts',
       'src/integrations/github/get-contributions.ts',
+      'src/pages/contact/private/contact-form/private/send-contact-message.ts',
     ],
     plugins: { local },
     rules: { 'local/require-unit-test': 'error' },
