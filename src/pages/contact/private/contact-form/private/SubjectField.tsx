@@ -3,8 +3,8 @@ import { FieldError, Label, Radio, RadioGroup } from 'react-aria-components'
 
 import { fieldStyles } from '#/pages/contact/private/contact-form/private/fieldStyles'
 import { m } from '#/paraglide/messages'
-import { contactSubjects } from '#/utils/contact-form'
-import type { ContactSubject } from '#/utils/contact-form'
+import { contactSubjects } from '#/pages/contact/private/contact-form/private/schema'
+import type { ContactSubject } from '#/pages/contact/private/contact-form/private/schema'
 
 const { root, label, error: errorStyles } = fieldStyles()
 

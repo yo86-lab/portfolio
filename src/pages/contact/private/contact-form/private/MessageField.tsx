@@ -9,7 +9,7 @@ import {
 
 import { fieldStyles } from '#/pages/contact/private/contact-form/private/fieldStyles'
 import { m } from '#/paraglide/messages'
-import { contactLimits } from '#/utils/contact-form'
+import { contactLimits } from '#/pages/contact/private/contact-form/private/schema'
 
 const { root, label, control, error: errorStyles } = fieldStyles()
 

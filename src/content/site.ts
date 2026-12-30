@@ -20,5 +20,5 @@ export const site = siteSchema.parse({
   linkedin: 'https://www.linkedin.com/in/yoann-auroy',
   email: 'yoann.ar.pro@gmail.com',
   resume,
-  resumeSizeKb: 169,
+  resumeSizeKb: 173,
 })

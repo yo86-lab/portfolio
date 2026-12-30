@@ -15,8 +15,11 @@ import {
   contactLimits,
   emptyContactForm,
   firstContactError,
-} from '#/utils/contact-form'
-import type { ContactError, ContactFormInput } from '#/utils/contact-form'
+} from '#/pages/contact/private/contact-form/private/schema'
+import type {
+  ContactError,
+  ContactFormInput,
+} from '#/pages/contact/private/contact-form/private/schema'
 
 const errorMessages: Record<ContactError, () => string> = {
   name_required: m.contact_name_error_required,

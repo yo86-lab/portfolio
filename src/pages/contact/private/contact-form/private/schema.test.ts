@@ -7,7 +7,7 @@ import {
   firstContactError,
   isContactError,
   isSpam,
-} from './contact-form'
+} from './schema'
 
 const valid = {
   name: 'Camille Martin',

@@ -195,7 +195,7 @@ test('the side column links to every other way to reach me', async ({
   const resume = aside.getByRole('link', { name: /My résumé/ })
   await expect(resume).toHaveAttribute('href', /\.pdf$/)
   await expect(resume).toHaveAttribute('download')
-  await expect(resume).toContainText('PDF · 169 KB')
+  await expect(resume).toContainText('PDF · 173 KB')
   await expect(aside.getByText('get_contact')).toBeVisible()
   await expect(aside.getByText('https://yoannauroy.fr/mcp')).toBeVisible()
 })

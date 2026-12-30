@@ -12,14 +12,14 @@ describe('site', () => {
       linkedin: 'https://www.linkedin.com/in/yoann-auroy',
       email: 'yoann.ar.pro@gmail.com',
       resume: expect.stringMatching(/\.pdf$/),
-      resumeSizeKb: 169,
+      resumeSizeKb: 173,
     })
   })
 
   it('gives the size of the résumé file in kilobytes', () => {
     const { size } = statSync('src/assets/resume/CV_Auroy_Yoann_2025.pdf')
 
-    expect(site.resumeSizeKb).toBe(Math.round(size / 1024))
+    expect(site.resumeSizeKb).toBe(Math.round(size / 1000))
   })
 })
 
