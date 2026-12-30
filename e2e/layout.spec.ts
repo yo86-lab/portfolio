@@ -141,7 +141,7 @@ test('the main navigation leads to every page', async ({ page }) => {
   for (const [name, path, title] of [
     ['Projects', /\/projects$/, 'Projects'],
     ['About', /\/about$/, 'Hi, I’m Yoann.'],
-    ['Contact', /\/contact$/, 'Contact'],
+    ['Contact', /\/contact$/, 'Get in touch.'],
   ] as const) {
     await nav.getByRole('link', { name }).click()
     await expect(page).toHaveURL(path)

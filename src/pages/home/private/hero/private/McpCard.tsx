@@ -1,8 +1,8 @@
-import { Check, Copy, Plug } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Plug } from 'lucide-react'
+import { useState } from 'react'
 import type { Key } from 'react-aria-components'
 
-import { Button } from '#/components/ui/Button'
+import { CopyButton } from '#/components/shared/CopyButton'
 import { Heading } from '#/components/ui/Heading'
 import { Tab } from '#/components/ui/Tabs'
 import { Text } from '#/components/ui/Text'
@@ -48,7 +48,18 @@ export function McpCard() {
               </Tab.Item>
             )}
           </Tab.List>
-          <CopyButton key={selected.id} text={selected.snippet} />
+          <CopyButton
+            key={selected.id}
+            text={selected.snippet}
+            labels={{
+              copy: m.home_mcp_copy(),
+              copied: m.home_mcp_copied(),
+              copyLabel: m.home_mcp_copy_label(),
+              copiedLabel: m.home_mcp_copied_label(),
+            }}
+            className="h-9 gap-1.5 px-2.5 font-sans text-xs font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
+            iconClassName="size-3.5"
+          />
         </div>
         {mcp.clients.map((client) => (
           <Tab.Panel
@@ -78,53 +89,5 @@ export function McpCard() {
         {m.home_mcp_note()}
       </Text>
     </section>
-  )
-}
-
-const resetDelayMs = 2000
-
-interface CopyButtonProps {
-  text: string
-}
-
-function CopyButton({ text }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!copied) return undefined
-
-    const timeout = setTimeout(() => setCopied(false), resetDelayMs)
-    return () => clearTimeout(timeout)
-  }, [copied])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  const Icon = copied ? Check : Copy
-
-  return (
-    <>
-      <Button
-        variant="ghost"
-        size="sm"
-        onPress={() => void copy()}
-        aria-label={
-          copied ? m.home_mcp_copied_label() : m.home_mcp_copy_label()
-        }
-        className="h-9 gap-1.5 px-2.5 font-sans text-xs font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
-      >
-        <Icon aria-hidden className="size-3.5" />
-        {copied ? m.home_mcp_copied() : m.home_mcp_copy()}
-      </Button>
-      <span role="status" className="sr-only">
-        {copied ? m.home_mcp_copied_label() : ''}
-      </span>
-    </>
   )
 }
