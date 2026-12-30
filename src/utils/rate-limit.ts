@@ -7,7 +7,7 @@ export interface RateLimitOptions {
   now?: () => number
 }
 
-export type RateLimiter = (key: string) => RateLimitResult
+export type RateLimiter = (key: string, cost?: number) => RateLimitResult
 
 export function createRateLimiter({
   limit,
@@ -24,19 +24,22 @@ export function createRateLimiter({
     }
   }
 
-  return (key) => {
+  return (key, cost = 1) => {
     const time = now()
     forgetExpired(time)
     const recent = hits.get(key) ?? []
 
-    if (recent.length >= limit) {
+    const excess = recent.length + cost - limit
+
+    if (excess > 0) {
+      const lastBlockingHit = recent.at(excess - 1) ?? time
       return {
         allowed: false,
-        retryAfterMs: windowMs - (time - Math.min(...recent)),
+        retryAfterMs: windowMs - (time - lastBlockingHit),
       }
     }
 
-    hits.set(key, [...recent, time])
+    hits.set(key, [...recent, ...Array<number>(cost).fill(time)])
     return { allowed: true }
   }
 }

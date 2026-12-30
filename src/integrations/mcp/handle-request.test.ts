@@ -2,7 +2,11 @@ import { LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js'
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
-import { createMcpRequestHandler } from './handle-request'
+import {
+  createMcpRequestHandler,
+  maxBodyBytes,
+  mcpRateLimit,
+} from './handle-request'
 import { createMcpServer } from './server'
 
 const initializeMessage = {
@@ -29,7 +33,11 @@ function post(body: unknown) {
 
 function createHandler(createServer = createMcpServer) {
   const report = vi.fn()
-  return { handle: createMcpRequestHandler({ createServer, report }), report }
+  const handleFor = createMcpRequestHandler({ createServer, report })
+  return {
+    handle: (request: Request) => handleFor(request, '203.0.113.7'),
+    report,
+  }
 }
 
 function createServerWithSlowTool() {
@@ -152,7 +160,7 @@ describe('createMcpRequestHandler', () => {
       )
 
       expect(response.status).toBe(405)
-      expect(response.headers.get('Allow')).toBe('POST')
+      expect(response.headers.get('Allow')).toBe('POST, OPTIONS')
       expect(await response.json()).toEqual({
         jsonrpc: '2.0',
         error: { code: -32000, message: 'Method not allowed' },
@@ -178,5 +186,172 @@ describe('createMcpRequestHandler', () => {
     })
     expect(body).not.toContain('hunter2')
     expect(report).toHaveBeenCalledWith(error)
+  })
+})
+
+const ping = { jsonrpc: '2.0', id: 1, method: 'ping' }
+
+function createLimitedHandler(limit: number) {
+  let time = 0
+  const report = vi.fn()
+  const createServer = vi.fn(createMcpServer)
+  const handle = createMcpRequestHandler({
+    createServer,
+    report,
+    rateLimit: { limit, windowMs: 60_000, now: () => time },
+  })
+  const advance = (ms: number) => {
+    time += ms
+  }
+  return { handle, report, createServer, advance }
+}
+
+describe('MCP rate limit', () => {
+  it('leaves room for several connections and tool calls per minute', () => {
+    expect(mcpRateLimit).toEqual({ limit: 60, windowMs: 60_000 })
+  })
+
+  it('refuses requests over the limit until the window has passed', async () => {
+    const { handle, report, createServer, advance } = createLimitedHandler(2)
+
+    expect((await handle(post(ping), 'a')).status).toBe(200)
+    advance(10_500)
+    expect((await handle(post(ping), 'a')).status).toBe(200)
+    const refused = await handle(post(ping), 'a')
+
+    expect(refused.status).toBe(429)
+    expect(refused.headers.get('Retry-After')).toBe('50')
+    expect(await refused.json()).toEqual({
+      jsonrpc: '2.0',
+      error: { code: -32000, message: 'Too many requests' },
+      id: null,
+    })
+    expect(report).not.toHaveBeenCalled()
+    expect(createServer).toHaveBeenCalledTimes(2)
+
+    advance(49_500)
+    expect((await handle(post(ping), 'a')).status).toBe(200)
+  })
+
+  it('counts each client separately', async () => {
+    const { handle } = createLimitedHandler(1)
+
+    expect((await handle(post(ping), 'a')).status).toBe(200)
+    expect((await handle(post(ping), 'b')).status).toBe(200)
+    expect((await handle(post(ping), 'a')).status).toBe(429)
+  })
+
+  it('counts every message of a batch', async () => {
+    const { handle } = createLimitedHandler(3)
+
+    expect((await handle(post([ping, ping]), 'a')).status).toBe(200)
+    expect((await handle(post([ping, ping]), 'a')).status).toBe(429)
+    expect((await handle(post(ping), 'a')).status).toBe(200)
+    expect((await handle(post(ping), 'a')).status).toBe(429)
+  })
+
+  it('refuses for good a batch that could never fit in the limit', async () => {
+    const { handle, createServer } = createLimitedHandler(2)
+
+    const response = await handle(post([ping, ping, ping]), 'a')
+
+    expect(response.status).toBe(400)
+    expect(response.headers.has('Retry-After')).toBe(false)
+    expect(await response.json()).toMatchObject({
+      error: { code: -32600, message: 'Batch must not exceed 2 messages' },
+      id: null,
+    })
+    expect(createServer).not.toHaveBeenCalled()
+  })
+
+  it('counts refused bodies but neither preflights nor other methods', async () => {
+    const { handle } = createLimitedHandler(1)
+    const send = (method: string) =>
+      handle(new Request('http://localhost/mcp', { method }), 'a')
+
+    expect((await send('OPTIONS')).status).toBe(204)
+    expect((await send('GET')).status).toBe(405)
+    expect((await handle(post('not json'), 'a')).status).toBe(400)
+    expect((await handle(post(ping), 'a')).status).toBe(429)
+  })
+})
+
+describe('MCP body size', () => {
+  const oversizedBody = 'x'.repeat(maxBodyBytes + 1)
+
+  it.each([
+    ['with', { 'Content-Length': String(oversizedBody.length) }],
+    ['without', undefined],
+  ])('refuses a body over 64 KB %s Content-Length', async (_, headers) => {
+    const { handle, report } = createHandler()
+
+    const response = await handle(
+      new Request('http://localhost/mcp', {
+        method: 'POST',
+        headers,
+        body: oversizedBody,
+      }),
+    )
+
+    expect(response.status).toBe(413)
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      error: {
+        code: -32000,
+        message: 'Request body must not exceed 65536 bytes',
+      },
+      id: null,
+    })
+    expect(report).not.toHaveBeenCalled()
+  })
+})
+
+describe('MCP CORS', () => {
+  it('answers a preflight', async () => {
+    const { handle } = createHandler()
+
+    const response = await handle(
+      new Request('http://localhost/mcp', { method: 'OPTIONS' }),
+    )
+
+    expect(response.status).toBe(204)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
+    expect(response.headers.get('Access-Control-Allow-Methods')).toContain(
+      'POST',
+    )
+  })
+
+  it.each([
+    [200, post(ping), createMcpServer],
+    [400, post('not json'), createMcpServer],
+    [405, new Request('http://localhost/mcp'), createMcpServer],
+    [413, post('x'.repeat(maxBodyBytes + 1)), createMcpServer],
+    [
+      500,
+      post(ping),
+      () => {
+        throw new Error('broken')
+      },
+    ],
+  ])('opens a %i answer to every origin', async (status, request, server) => {
+    const { handle } = createHandler(server)
+
+    const response = await handle(request)
+
+    expect(response.status).toBe(status)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
+  })
+
+  it('lets browsers read when to retry after a 429', async () => {
+    const { handle } = createLimitedHandler(1)
+    await handle(post(ping), 'a')
+
+    const response = await handle(post(ping), 'a')
+
+    expect(response.status).toBe(429)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
+    expect(response.headers.get('Access-Control-Expose-Headers')).toContain(
+      'Retry-After',
+    )
   })
 })
