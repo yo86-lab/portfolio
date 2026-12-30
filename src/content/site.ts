@@ -9,6 +9,7 @@ export const siteSchema = z.object({
   linkedin: httpsUrl,
   email: z.email(),
   resume: text.optional(),
+  resumeSizeKb: z.number().int().positive().optional(),
 })
 
 export type Site = z.infer<typeof siteSchema>
@@ -19,4 +20,5 @@ export const site = siteSchema.parse({
   linkedin: 'https://www.linkedin.com/in/yoann-auroy',
   email: 'yoann.ar.pro@gmail.com',
   resume,
+  resumeSizeKb: 173,
 })

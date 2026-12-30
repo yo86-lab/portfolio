@@ -7,11 +7,11 @@
     "pathPattern": [
       "./locales/about.{locale}.json",
       "./locales/common.{locale}.json",
+      "./locales/contact.{locale}.json",
       "./locales/error.{locale}.json",
       "./locales/experience.{locale}.json",
       "./locales/home.{locale}.json",
       "./locales/layout.{locale}.json",
-      "./locales/placeholder.{locale}.json",
       "./locales/project.{locale}.json",
       "./locales/theme.{locale}.json"
     ]
