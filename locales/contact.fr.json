@@ -24,6 +24,13 @@
   "contact_message_count": "{count} / {max}",
   "contact_privacy": "Vos coordonnées servent uniquement à vous répondre. Rien n’est revendu ni ajouté à une liste.",
   "contact_submit": "Envoyer le message",
+  "contact_submit_pending": "Envoi…",
+  "contact_error_title": "Votre message n’est pas parti",
+  "contact_error_failed": "Un problème est survenu de mon côté. Votre texte est conservé : réessayez dans un instant, ou écrivez-moi directement par e-mail.",
+  "contact_error_rate_limited": "Trop de messages en peu de temps. Votre texte est conservé : réessayez dans quelques minutes.",
+  "contact_success_title": "Message envoyé. Merci !",
+  "contact_success_body": "Je vous réponds sous 48 h ouvrées, à l’adresse indiquée.",
+  "contact_success_again": "Envoyer un autre message",
   "contact_honeypot_label": "Ne pas remplir ce champ",
   "contact_aside_label": "Autres moyens de me joindre",
   "contact_email_copy": "Copier",
@@ -36,5 +43,5 @@
   "contact_link_resume": "Mon CV",
   "contact_link_resume_meta": "PDF · {size} Ko",
   "contact_ai_title": "Vous passez par une IA ?",
-  "contact_ai_description": "Votre assistant trouve mes coordonnées avec l’outil {tool} du serveur MCP."
+  "contact_ai_description": "Votre assistant trouve mes coordonnées avec l’outil {contactTool} du serveur MCP, il peut également envoyer un e-mail directement avec {emailTool}."
 }

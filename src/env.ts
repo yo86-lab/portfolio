@@ -8,6 +8,10 @@ export const env = createEnv({
     SENTRY_PROJECT: z.string().min(1).optional(),
     SENTRY_AUTH_TOKEN: z.string().min(1).optional(),
     GITHUB_TOKEN: z.string().min(1).optional(),
+    RESEND_API_KEY: z.string().min(1).optional(),
+    CONTACT_FROM: z.string().min(1).optional(),
+    CONTACT_TO: z.email().optional(),
+    TRUST_PROXY_HEADER: z.string().trim().toLowerCase().min(1).optional(),
   },
 
   clientPrefix: 'VITE_',

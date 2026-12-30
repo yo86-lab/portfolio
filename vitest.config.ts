@@ -20,6 +20,8 @@ export default defineConfig({
         'src/env.ts',
         'src/server.ts',
         'src/integrations/github/get-contributions.ts',
+        'src/integrations/email/send-contact-message.ts',
+        'src/pages/contact/private/contact-form/private/submit-contact-form.ts',
         'src/start.ts',
       ],
       thresholds: { 100: true },

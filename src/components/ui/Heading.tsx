@@ -1,5 +1,6 @@
 import { Heading as AriaHeading } from 'react-aria-components'
 import type { HeadingProps as AriaHeadingProps } from 'react-aria-components'
+import type { Ref } from 'react'
 import type { VariantProps } from 'tailwind-variants'
 
 import { tv } from '#/utils/tv'
@@ -32,6 +33,7 @@ const sizeByLevel: Record<HeadingLevel, HeadingSize> = {
 
 export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
   size?: HeadingSize
+  ref?: Ref<HTMLHeadingElement>
 }
 
 function createHeading(level: HeadingLevel) {
