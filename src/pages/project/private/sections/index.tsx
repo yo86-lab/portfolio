@@ -9,15 +9,28 @@ import { TableOfContents } from '#/pages/project/private/sections/private/TableO
 import { Heading } from '#/components/ui/Heading'
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
-import { cn } from '#/utils/cn'
+import { tv } from '#/utils/tv'
 
 export interface PageSection {
   id: string
   label: string
   title: string
   content: ReactNode
-  className?: string
+  spacing?: 'tight'
 }
+
+const sectionStyles = tv({
+  base: 'flex scroll-mt-6 flex-col',
+  variants: {
+    spacing: {
+      default: 'gap-6 sm:gap-7',
+      tight: 'gap-4 sm:gap-6',
+    },
+  },
+  defaultVariants: {
+    spacing: 'default',
+  },
+})
 
 function pageSections(project: Project): PageSection[] {
   const sections: (PageSection | undefined)[] = [
@@ -49,7 +62,7 @@ function pageSections(project: Project): PageSection[] {
       id: 'takeaway',
       label: m.project_page_takeaway_label(),
       title: m.project_page_takeaway_title(),
-      className: 'gap-4 sm:gap-6',
+      spacing: 'tight',
       content: (
         <ProjectTakeaway takeaway={project.takeaway} next={project.next} />
       ),
@@ -71,10 +84,7 @@ export function ProjectSections({ project }: { project: Project }) {
             key={section.id}
             id={section.id}
             aria-labelledby={`${section.id}-title`}
-            className={cn(
-              'flex scroll-mt-6 flex-col gap-6 sm:gap-7',
-              section.className,
-            )}
+            className={sectionStyles({ spacing: section.spacing })}
           >
             <Heading.H2
               id={`${section.id}-title`}
