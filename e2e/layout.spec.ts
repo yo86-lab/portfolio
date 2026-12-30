@@ -138,15 +138,15 @@ test('the main navigation leads to every page', async ({ page }) => {
   const banner = page.getByRole('banner')
   const nav = banner.getByRole('navigation', { name: 'Main navigation' })
 
-  for (const [name, path] of [
-    ['Projects', /\/projects$/],
-    ['About', /\/about$/],
-    ['Contact', /\/contact$/],
+  for (const [name, path, title] of [
+    ['Projects', /\/projects$/, 'Projects'],
+    ['About', /\/about$/, 'Hi, I’m Yoann.'],
+    ['Contact', /\/contact$/, 'Contact'],
   ] as const) {
     await nav.getByRole('link', { name }).click()
     await expect(page).toHaveURL(path)
     await expect(
-      page.getByRole('heading', { level: 1, name, exact: true }),
+      page.getByRole('heading', { level: 1, name: title, exact: true }),
     ).toBeVisible()
   }
 
@@ -182,7 +182,7 @@ test('switches the language and keeps the current page', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/fr\/about$/)
   await expect(
-    page.getByRole('heading', { level: 1, name: 'À propos' }),
+    page.getByRole('heading', { level: 1, name: 'Bonjour, moi c’est Yoann.' }),
   ).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 })

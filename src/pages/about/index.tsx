@@ -1,17 +1,27 @@
+import { Facts } from '#/pages/about/private/Facts'
+import { Faq } from '#/pages/about/private/Faq'
+import { Intro } from '#/pages/about/private/Intro'
+import { OffScreen } from '#/pages/about/private/OffScreen'
+import { Path } from '#/pages/about/private/Path'
+import { Skills } from '#/pages/about/private/Skills'
+import { ContactBand } from '#/components/shared/ContactBand'
 import { Container } from '#/components/ui/Container'
-import { Heading } from '#/components/ui/Heading'
-import { Text } from '#/components/ui/Text'
 import { m } from '#/paraglide/messages'
 
 export function AboutPage() {
   return (
-    <Container className="flex flex-col items-start gap-4 py-16 sm:py-24">
-      <Heading.H1 size="display" className="leading-tight">
-        {m.placeholder_about_title()}
-      </Heading.H1>
-      <Text tone="muted" size="lg">
-        {m.placeholder_description()}
-      </Text>
+    <Container>
+      <Intro />
+      <Facts />
+      <Skills />
+      <Path />
+      <OffScreen />
+      <Faq />
+      <ContactBand
+        title={m.about_contact_title()}
+        description={m.about_contact_description()}
+        secondary="linkedin"
+      />
     </Container>
   )
 }
