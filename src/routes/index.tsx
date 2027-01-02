@@ -5,16 +5,20 @@ import { contributionsQueryOptions } from '#/integrations/github/get-contributio
 import { HomePage } from '#/pages/home'
 import { getLocale } from '#/paraglide/runtime'
 import { pageHead } from '#/utils/page-head'
+import { homeStructuredData } from '#/utils/structured-data'
 
 export const Route = createFileRoute('/')({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(contributionsQueryOptions)
   },
-  head: ({ match }) =>
-    pageHead({
+  head: ({ match }) => {
+    const options = { locale: getLocale(), siteUrl: match.context.siteUrl }
+
+    return pageHead({
       ...homeSeo(),
-      locale: getLocale(),
-      siteUrl: match.context.siteUrl,
-    }),
+      ...options,
+      structuredData: homeStructuredData(options),
+    })
+  },
   component: HomePage,
 })

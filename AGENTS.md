@@ -108,7 +108,7 @@ export function Hero() {
 
 ### SEO
 
-Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts`) from its entry in `src/content/seo.ts`. Absolute URLs come from `siteUrl` in the route context, localized ones from `src/utils/localized-url.ts`.
+Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts`) from its entry in `src/content/seo.ts`. Absolute URLs come from `siteUrl` in the route context, localized ones from `src/utils/localized-url.ts`. Structured data (JSON-LD) is built in `src/utils/structured-data.ts` and passed to `pageHead()`.
 
 ### Environment variables
 
