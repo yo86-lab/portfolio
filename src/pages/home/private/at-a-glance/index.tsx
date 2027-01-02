@@ -69,7 +69,7 @@ export function AtAGlance() {
           {site.resume && (
             <Button
               href={site.resume}
-              download
+              download={site.resumeFileName}
               variant="secondary"
               className="h-11 px-4.5"
             >

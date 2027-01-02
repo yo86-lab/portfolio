@@ -2,39 +2,22 @@ import { useId } from 'react'
 
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
-import { skills, skillsAt } from '#/content/skills'
+import {
+  skillLevels,
+  skillLevelTexts,
+  skills,
+  skillsAt,
+} from '#/content/skills'
 import type { Skill, SkillLevel } from '#/content/skills'
 import { m } from '#/paraglide/messages'
 import { cn } from '#/utils/cn'
 import { tv } from '#/utils/tv'
 
-interface Level {
-  level: SkillLevel
-  title: () => string
-  description: () => string
-  bars: number
+const filledBars: Record<SkillLevel, number> = {
+  daily: 3,
+  comfortable: 2,
+  learning: 1,
 }
-
-const levels: readonly Level[] = [
-  {
-    level: 'daily',
-    title: m.about_skills_level_daily_title,
-    description: m.about_skills_level_daily_description,
-    bars: 3,
-  },
-  {
-    level: 'comfortable',
-    title: m.about_skills_level_comfortable_title,
-    description: m.about_skills_level_comfortable_description,
-    bars: 2,
-  },
-  {
-    level: 'learning',
-    title: m.about_skills_level_learning_title,
-    description: m.about_skills_level_learning_description,
-    bars: 1,
-  },
-]
 
 const cardStyles = tv({
   base: 'flex flex-col gap-4 rounded-card p-5 sm:p-6',
@@ -82,8 +65,9 @@ function skillName({ name }: Skill) {
   return typeof name === 'string' ? name : name()
 }
 
-function LevelCard({ level, title, description, bars }: Level) {
+function LevelCard({ level }: { level: SkillLevel }) {
   const titleId = useId()
+  const { title, description } = skillLevelTexts[level]
 
   return (
     <div className={cardStyles({ level })}>
@@ -91,7 +75,7 @@ function LevelCard({ level, title, description, bars }: Level) {
         <Heading.H3 id={titleId} size="sm" className="font-semibold">
           {title()}
         </Heading.H3>
-        <LevelBars filled={bars} />
+        <LevelBars filled={filledBars[level]} />
       </div>
       <ul aria-labelledby={titleId} className="flex flex-wrap gap-2">
         {skillsAt(skills, level).map((skill) => (
@@ -126,8 +110,8 @@ export function Skills() {
         </Text>
       </div>
       <div className="grid gap-3 sm:gap-5 md:grid-cols-3">
-        {levels.map((level) => (
-          <LevelCard key={level.level} {...level} />
+        {skillLevels.map((level) => (
+          <LevelCard key={level} level={level} />
         ))}
       </div>
     </section>

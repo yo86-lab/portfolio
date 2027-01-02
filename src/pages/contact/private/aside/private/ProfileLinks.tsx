@@ -96,7 +96,7 @@ export function ProfileLinks() {
         <li>
           <Link
             href={site.resume}
-            download
+            download={site.resumeFileName}
             variant="plain"
             className={rowClassName}
           >

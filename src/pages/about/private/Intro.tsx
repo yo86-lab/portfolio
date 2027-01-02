@@ -42,7 +42,11 @@ export function Intro() {
       </figure>
       <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3 lg:self-start lg:pt-2">
         {site.resume && (
-          <Button href={site.resume} download className="h-11 px-5">
+          <Button
+            href={site.resume}
+            download={site.resumeFileName}
+            className="h-11 px-5"
+          >
             <Download aria-hidden className="size-4" />
             {m.home_path_cv()}
           </Button>

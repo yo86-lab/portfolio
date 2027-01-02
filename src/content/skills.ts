@@ -2,10 +2,29 @@ import { z } from 'zod'
 
 import { m } from '#/paraglide/messages'
 import { message, text } from '#/utils/fields'
+import type { Message } from '#/utils/fields'
 
 export const skillLevels = ['daily', 'comfortable', 'learning'] as const
 
 export type SkillLevel = (typeof skillLevels)[number]
+
+export const skillLevelTexts: Record<
+  SkillLevel,
+  { title: Message; description: Message }
+> = {
+  daily: {
+    title: m.about_skills_level_daily_title,
+    description: m.about_skills_level_daily_description,
+  },
+  comfortable: {
+    title: m.about_skills_level_comfortable_title,
+    description: m.about_skills_level_comfortable_description,
+  },
+  learning: {
+    title: m.about_skills_level_learning_title,
+    description: m.about_skills_level_learning_description,
+  },
+}
 
 export const skillSchema = z.strictObject({
   name: z.union([text, message]),
