@@ -1,0 +1,150 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "PORT=3200 SERVER_URL=https://yoannauroy.fr GITHUB_TOKEN= RESEND_API_KEY= pnpm start",
+      "url": [
+        "http://localhost:3200/",
+        "http://localhost:3200/projects",
+        "http://localhost:3200/projects/unbusted",
+        "http://localhost:3200/about",
+        "http://localhost:3200/contact"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--disable-features=Translate,OptimizationHints,MediaRouter,DialMediaRouteProvider,CalculateNativeWinOcclusion,InterestFeedContentSuggestions,CertificateTransparencyComponentUpdater,AutofillServerCommunication,PrivacySandboxSettings4,SpareRendererForSitePerProcess"
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "aggregationMethod": "median",
+          "assertions": {
+            "categories.accessibility": ["error", { "minScore": 1 }],
+            "categories.best-practices": ["error", { "minScore": 0.96 }],
+            "categories.seo": ["error", { "minScore": 1 }],
+            "categories.performance": ["warn", { "minScore": 0.8 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.025 }],
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2400 }],
+            "total-blocking-time": ["warn", { "maxNumericValue": 700 }]
+          }
+        },
+        {
+          "matchingUrlPattern": "/$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary.script.size": [
+              "error",
+              { "maxNumericValue": 1116800 }
+            ],
+            "resource-summary.image.size": [
+              "error",
+              { "maxNumericValue": 61600 }
+            ],
+            "resource-summary.font.size": [
+              "error",
+              { "maxNumericValue": 92600 }
+            ],
+            "resource-summary.total.size": [
+              "error",
+              { "maxNumericValue": 1382900 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/about$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary.script.size": [
+              "error",
+              { "maxNumericValue": 1097000 }
+            ],
+            "resource-summary.image.size": [
+              "error",
+              { "maxNumericValue": 27600 }
+            ],
+            "resource-summary.font.size": [
+              "error",
+              { "maxNumericValue": 92600 }
+            ],
+            "resource-summary.total.size": [
+              "error",
+              { "maxNumericValue": 1325400 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/contact$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary.script.size": [
+              "error",
+              { "maxNumericValue": 1154300 }
+            ],
+            "resource-summary.image.size": [
+              "error",
+              { "maxNumericValue": 12500 }
+            ],
+            "resource-summary.font.size": [
+              "error",
+              { "maxNumericValue": 92600 }
+            ],
+            "resource-summary.total.size": [
+              "error",
+              { "maxNumericValue": 1361500 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/projects$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary.script.size": [
+              "error",
+              { "maxNumericValue": 1070100 }
+            ],
+            "resource-summary.image.size": [
+              "error",
+              { "maxNumericValue": 10100 }
+            ],
+            "resource-summary.font.size": [
+              "error",
+              { "maxNumericValue": 108900 }
+            ],
+            "resource-summary.total.size": [
+              "error",
+              { "maxNumericValue": 1288000 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/projects/unbusted$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary.script.size": [
+              "error",
+              { "maxNumericValue": 1079600 }
+            ],
+            "resource-summary.image.size": [
+              "error",
+              { "maxNumericValue": 84400 }
+            ],
+            "resource-summary.font.size": [
+              "error",
+              { "maxNumericValue": 108900 }
+            ],
+            "resource-summary.total.size": [
+              "error",
+              { "maxNumericValue": 1376400 }
+            ]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "lighthouse-report",
+      "reportFilenamePattern": "page-%%PATHNAME%%.%%EXTENSION%%"
+    }
+  }
+}

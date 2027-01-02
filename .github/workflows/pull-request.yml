@@ -115,10 +115,42 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  lighthouse:
+    name: 🚦 Lighthouse
+    needs: [lint, typecheck, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ⚙️ Setup
+        uses: ./.github/actions/setup
+      - name: 🚦 Lighthouse
+        run: pnpm lighthouse
+      - name: 📊 Lighthouse summary
+        if: ${{ !cancelled() && hashFiles('.lighthouseci/assertion-results.json') != '' }}
+        run: |
+          {
+            echo '## 🚦 Lighthouse'
+            echo 'Mobile, median of 3 runs. Sizes in kB, without compression.'
+            echo
+            jq -rs -f .github/lighthouse-summary.jq .lighthouseci/lhr-*.json
+            echo
+            jq -r '.[] | (if .level == "error" then "❌" else "⚠️" end) + " `\(.url | sub("^https?://[^/]+"; ""))` \([.auditId, .auditProperty // empty] | join(".")): \(.actual), expected \(.operator) \(.expected)\n"' .lighthouseci/assertion-results.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 📤 Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: lighthouse-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
   conclusion:
     name: 🏁 Conclusion
     if: ${{ always() }}
-    needs: [format, lint, typecheck, test, build, e2e]
+    needs: [format, lint, typecheck, test, build, e2e, lighthouse]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -17,6 +17,8 @@ dist-ssr
 .output
 coverage
 playwright-report
+.lighthouseci
+lighthouse-report
 test-results
 .vinxi
 __unconfig*

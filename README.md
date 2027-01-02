@@ -68,6 +68,7 @@ see `lefthook.yml`).
 | `pnpm test`            | Run the unit tests once with Vitest.                                                                                   |
 | `pnpm coverage`        | Run the unit tests with a V8 coverage report in `coverage/`; fails below 100%.                                         |
 | `pnpm e2e`             | Run the Playwright end-to-end tests against the production build (first run: `pnpm exec playwright install chromium`). |
+| `pnpm lighthouse`      | Build, then check the performance budget (`lighthouserc.json`) with Lighthouse. Needs Chrome.                          |
 | `pnpm preview`         | Preview the production build with Vite.                                                                                |
 | `pnpm generate-routes` | Regenerate `src/routeTree.gen.ts` (runs a Vite build).                                                                 |
 | `pnpm lint`            | Lint the code with oxlint.                                                                                             |
@@ -134,6 +135,6 @@ _(upcoming)_.
 - Git hooks enforce most of this locally; do not bypass them with
   `--no-verify`.
 - CI (`.github/workflows/pull-request.yml`) runs lint, format check,
-  typecheck, unit tests with coverage, the production build and the Playwright
-  end-to-end tests on every pull request.
+  typecheck, unit tests with coverage, the production build, the Playwright
+  end-to-end tests and the Lighthouse performance budget on every pull request.
 - Guidance for AI coding agents lives in [`AGENTS.md`](AGENTS.md).
