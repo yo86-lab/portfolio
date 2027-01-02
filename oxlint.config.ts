@@ -326,6 +326,20 @@ export default defineConfig({
       files: ['src/routes/**'],
       rules: { 'local/no-comments': 'off' },
     },
+    {
+      files: ['src/**/*.{ts,tsx}'],
+      excludeFiles: ['src/utils/zod.ts'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            name: 'zod',
+            message:
+              "Import z from '#/utils/zod': it turns off the eval that the Content-Security-Policy blocks.",
+          },
+        ],
+      },
+    },
   ],
   ignorePatterns: [
     '.output/**',

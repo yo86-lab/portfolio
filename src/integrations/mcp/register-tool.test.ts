@@ -3,7 +3,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import * as Sentry from '@sentry/tanstackstart-react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 import { captureErrorOnce } from '#/integrations/sentry/capture-error'
 

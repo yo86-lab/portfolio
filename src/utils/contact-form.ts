@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 export const contactSubjects = ['job', 'project', 'question', 'other'] as const
 

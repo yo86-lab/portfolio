@@ -1,6 +1,6 @@
 import { LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js'
 import { describe, expect, it, vi } from 'vitest'
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 import {
   createMcpRequestHandler,
