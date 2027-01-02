@@ -4,13 +4,12 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 
 import { findProject, projects, projectSchema } from '#/content/projects'
 import type { Project } from '#/content/projects'
-import { english } from '#/integrations/mcp/english'
 import {
   jsonResult,
   readOnly,
   registerTool,
 } from '#/integrations/mcp/register-tool'
-import { text } from '#/utils/fields'
+import { english, text } from '#/utils/fields'
 import { serverUrl } from '#/utils/site-url.server'
 
 const { shape } = projectSchema
