@@ -1,5 +1,7 @@
 {
   "common_language_label": "Langue",
   "common_settings_label": "Réglages",
-  "common_opens_in_new_tab": "(s’ouvre dans un nouvel onglet)"
+  "common_opens_in_new_tab": "(s’ouvre dans un nouvel onglet)",
+  "common_copy_failed": "Échec",
+  "common_copy_failed_label": "Échec de la copie"
 }

@@ -67,6 +67,20 @@ test.describe('MCP card', () => {
   })
 })
 
+test('a refused copy says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('refused'))
+  })
+  await page.goto('/')
+
+  await page.getByRole('button', { name: 'Copy the command' }).click()
+  const failed = page.getByRole('button', { name: 'Copy failed' })
+  await expect(failed).toHaveText('Failed')
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Copy failed' }),
+  ).toHaveCount(1)
+})
+
 test('featured projects lead to their pages', async ({ page }) => {
   await page.goto('/')
 
