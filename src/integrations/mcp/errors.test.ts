@@ -34,8 +34,8 @@ describe('MCP errors', () => {
     },
   )
 
-  it('lists the supported methods when one is refused', () => {
-    expect(methodNotAllowed().headers.get('Allow')).toBe('POST, OPTIONS')
+  it('lists the supported method when one is refused', () => {
+    expect(methodNotAllowed().headers.get('Allow')).toBe('POST')
   })
 
   it('rounds the delay before a retry up to whole seconds', () => {

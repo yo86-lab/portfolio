@@ -1,6 +1,5 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 
-import { preflightResponse, withCors } from '#/integrations/mcp/cors'
 import {
   batchTooLarge,
   bodyTooLarge,
@@ -64,8 +63,7 @@ export function createMcpRequestHandler({
     return respondStatelessly(request, payload.content, createServer())
   }
 
-  async function answer(request: Request, clientKey: string) {
-    if (request.method === 'OPTIONS') return preflightResponse()
+  return async function handleMcpRequest(request: Request, clientKey: string) {
     if (request.method !== 'POST') return methodNotAllowed()
 
     try {
@@ -74,9 +72,5 @@ export function createMcpRequestHandler({
       report(error)
       return internalError()
     }
-  }
-
-  return async function handleMcpRequest(request: Request, clientKey: string) {
-    return withCors(await answer(request, clientKey))
   }
 }

@@ -15,7 +15,7 @@ const jsonRpcError = (
 
 export const methodNotAllowed = () =>
   jsonRpcError(405, genericServerErrorCode, 'Method not allowed', {
-    Allow: 'POST, OPTIONS',
+    Allow: 'POST',
   })
 
 export const parseError = () =>

@@ -20,7 +20,10 @@ const handle = ({ request }: { request: Request }) =>
 
 export const Route = createFileRoute('/mcp')({
   server: {
-    // Every method goes through the handler, so that refusals carry CORS headers too.
-    handlers: { ANY: handle },
+    handlers: {
+      POST: handle,
+      GET: handle,
+      DELETE: handle,
+    },
   },
 })

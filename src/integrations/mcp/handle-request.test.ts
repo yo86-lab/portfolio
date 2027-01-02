@@ -160,7 +160,7 @@ describe('createMcpRequestHandler', () => {
       )
 
       expect(response.status).toBe(405)
-      expect(response.headers.get('Allow')).toBe('POST, OPTIONS')
+      expect(response.headers.get('Allow')).toBe('POST')
       expect(await response.json()).toEqual({
         jsonrpc: '2.0',
         error: { code: -32000, message: 'Method not allowed' },
@@ -264,13 +264,13 @@ describe('MCP rate limit', () => {
     expect(createServer).not.toHaveBeenCalled()
   })
 
-  it('counts refused bodies but neither preflights nor other methods', async () => {
+  it('counts refused bodies but not other methods', async () => {
     const { handle } = createLimitedHandler(1)
     const send = (method: string) =>
       handle(new Request('http://localhost/mcp', { method }), 'a')
 
-    expect((await send('OPTIONS')).status).toBe(204)
     expect((await send('GET')).status).toBe(405)
+    expect((await send('DELETE')).status).toBe(405)
     expect((await handle(post('not json'), 'a')).status).toBe(400)
     expect((await handle(post(ping), 'a')).status).toBe(429)
   })
@@ -303,55 +303,5 @@ describe('MCP body size', () => {
       id: null,
     })
     expect(report).not.toHaveBeenCalled()
-  })
-})
-
-describe('MCP CORS', () => {
-  it('answers a preflight', async () => {
-    const { handle } = createHandler()
-
-    const response = await handle(
-      new Request('http://localhost/mcp', { method: 'OPTIONS' }),
-    )
-
-    expect(response.status).toBe(204)
-    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
-    expect(response.headers.get('Access-Control-Allow-Methods')).toContain(
-      'POST',
-    )
-  })
-
-  it.each([
-    [200, post(ping), createMcpServer],
-    [400, post('not json'), createMcpServer],
-    [405, new Request('http://localhost/mcp'), createMcpServer],
-    [413, post('x'.repeat(maxBodyBytes + 1)), createMcpServer],
-    [
-      500,
-      post(ping),
-      () => {
-        throw new Error('broken')
-      },
-    ],
-  ])('opens a %i answer to every origin', async (status, request, server) => {
-    const { handle } = createHandler(server)
-
-    const response = await handle(request)
-
-    expect(response.status).toBe(status)
-    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
-  })
-
-  it('lets browsers read when to retry after a 429', async () => {
-    const { handle } = createLimitedHandler(1)
-    await handle(post(ping), 'a')
-
-    const response = await handle(post(ping), 'a')
-
-    expect(response.status).toBe(429)
-    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
-    expect(response.headers.get('Access-Control-Expose-Headers')).toContain(
-      'Retry-After',
-    )
   })
 })
