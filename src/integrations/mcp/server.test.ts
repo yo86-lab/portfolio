@@ -61,6 +61,27 @@ describe('createMcpServer', () => {
     },
   )
 
+  it.each([
+    { title: 'without', apiKey: undefined, snapshot: 'without-email-key' },
+    { title: 'with', apiKey: 're_key', snapshot: 'with-email-key' },
+  ])(
+    'keeps the contract read by the agents $title an email key',
+    async ({ apiKey, snapshot }) => {
+      env.RESEND_API_KEY = apiKey
+      const client = await connectClient()
+
+      const contract = {
+        instructions: client.getInstructions(),
+        ...(await client.listTools()),
+        ...(await client.listResources()),
+      }
+
+      await expect(
+        `${JSON.stringify(contract, null, 2)}\n`,
+      ).toMatchFileSnapshot(`./contract/${snapshot}.json`)
+    },
+  )
+
   it('answers a tool call', async () => {
     const client = await connectClient()
 

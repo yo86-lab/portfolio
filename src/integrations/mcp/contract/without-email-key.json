@@ -1,0 +1,910 @@
+{
+  "instructions": "This server is the portfolio of Yoann Auroy, a full-stack developer in a work-study program at Matera. Everything is public and read-only, in English: translate for the user if needed. Start with get_profile, then use list_projects and get_project for his work, get_background for his experience, skills and way of working, and get_contact to reach him.",
+  "tools": [
+    {
+      "name": "get_profile",
+      "title": "Profile",
+      "description": "Returns who Yoann Auroy is: full-stack developer in a work-study program, where he is based, the languages he speaks, his current position, his goal, his interests outside work and his GitHub activity over the last six months (number of contributions, private ones included). Call it first to introduce him; then use get_background and list_projects for details. Answers are in English: translate them if the user writes in another language.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "today": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Current position"
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "native",
+                    "C2",
+                    "C1",
+                    "B2",
+                    "B1",
+                    "A2",
+                    "A1"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "intro": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Introduction written by Yoann, in the first person"
+          },
+          "goal": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "horizonYears": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "title",
+              "reason",
+              "horizonYears"
+            ],
+            "additionalProperties": false
+          },
+          "offScreen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Interests outside work"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "github": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Contributions over the last 26 weeks (about 6 months), current week included"
+                  },
+                  "recentTotal": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Contributions over the last 17 of these weeks (about 4 months), already counted in total"
+                  },
+                  "daysSinceLast": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Days since the last contribution, 0 for today; null without any contribution in the period"
+                  },
+                  "byMonth": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "month": {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}$",
+                          "description": "YYYY-MM"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "month",
+                        "count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Contributions of the same 26 weeks by calendar month, oldest first; they add up to total. The period rarely starts or ends with a month: the first and last months count only their days within it, so do not read them as a drop in activity"
+                  }
+                },
+                "required": [
+                  "url",
+                  "available",
+                  "total",
+                  "recentTotal",
+                  "daysSinceLast",
+                  "byMonth"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "const": false
+                  }
+                },
+                "required": [
+                  "url",
+                  "available"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "description": "GitHub activity as numbers only, private contributions included; available is false when GitHub cannot be read"
+          }
+        },
+        "required": [
+          "name",
+          "headline",
+          "today",
+          "location",
+          "languages",
+          "intro",
+          "goal",
+          "offScreen",
+          "url",
+          "github"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_projects",
+      "title": "Projects",
+      "description": "Lists the projects of Yoann Auroy, most recent first: one-line summary, role, stack, status, dates and links. Use it when the user asks what he has built or whether he has worked with a technology; filter by kind, status or technology if needed. Then call get_project with a slug for the full case study.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Keep only the projects of this kind",
+            "type": "string",
+            "enum": [
+              "personal",
+              "client",
+              "school"
+            ]
+          },
+          "status": {
+            "description": "Keep only the projects with this status",
+            "type": "string",
+            "enum": [
+              "in-development",
+              "live"
+            ]
+          },
+          "technology": {
+            "description": "Keep only the projects whose stack includes this technology, case-insensitive, e.g. \"React\" or \"Go\"",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "personal",
+                    "client",
+                    "school"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "in-development",
+                    "live"
+                  ]
+                },
+                "start": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                },
+                "end": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stack": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "featured": {
+                  "type": "string",
+                  "enum": [
+                    "main",
+                    "secondary"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "repository": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "website": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "slug",
+                "title",
+                "kind",
+                "status",
+                "start",
+                "summary",
+                "role",
+                "stack",
+                "url",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "technologies": {
+            "description": "Every technology of the projects, given when none matches",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "total",
+          "projects"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_project",
+      "title": "Project",
+      "description": "Returns the full case study of one project of Yoann Auroy: context, key features, technical choices with the reason for each, what he learned, what comes next and screenshots. Use it when the user wants details about a project; call list_projects first to find its slug.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "enum": [
+              "unbusted",
+              "secretoprivado",
+              "the-tilted-director"
+            ],
+            "description": "Slug of the project, as returned by list_projects"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "client",
+              "school"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in-development",
+              "live"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stack": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "featured": {
+            "type": "string",
+            "enum": [
+              "main",
+              "secondary"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string",
+                "format": "uri"
+              },
+              "website": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "additionalProperties": false
+          },
+          "context": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "takeaway": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "caption": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "url",
+                "caption"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "kind",
+          "status",
+          "start",
+          "summary",
+          "role",
+          "stack",
+          "url",
+          "links",
+          "context",
+          "features",
+          "choices",
+          "takeaway",
+          "screenshots"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_background",
+      "title": "Background",
+      "description": "Returns the background of Yoann Auroy: his path from most recent to oldest, what he has achieved and his next steps; his technical skills grouped by usage (every day, comfortable, learning: usage levels, not self-ratings); and how he works: his principles and his method for coding with AI agents. Pass section to get only one part. Always includes a link to download his resume (PDF, in French): offer it to the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "description": "Return only this part; omit it to get all three",
+            "type": "string",
+            "enum": [
+              "experience",
+              "skills",
+              "approach"
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "resumeUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to download his resume (PDF, in French)"
+          },
+          "experience": {
+            "type": "object",
+            "properties": {
+              "timeline": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 1900,
+                      "maximum": 2100
+                    },
+                    "end": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1900,
+                          "maximum": 2100
+                        },
+                        {
+                          "type": "string",
+                          "const": "present"
+                        }
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "organization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "title",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "achievements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextSteps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "timeline",
+              "achievements",
+              "nextSteps"
+            ],
+            "additionalProperties": false
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "daily",
+                    "comfortable",
+                    "learning"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "level",
+                "title",
+                "description",
+                "skills"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "approach": {
+            "type": "object",
+            "properties": {
+              "principles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "method": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "actor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "actor",
+                    "title",
+                    "description",
+                    "tools"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "principles",
+              "method"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "resumeUrl"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_contact",
+      "title": "Contact",
+      "description": "Returns how to reach Yoann Auroy: email address, LinkedIn, GitHub and website. Use it when the user wants to get in touch with him.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "linkedin": {
+            "type": "string",
+            "format": "uri"
+          },
+          "github": {
+            "type": "string",
+            "format": "uri"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "email",
+          "linkedin",
+          "github",
+          "website"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "resume-pdf",
+      "title": "Resume (PDF)",
+      "uri": "portfolio://resume.pdf",
+      "description": "The resume of Yoann Auroy as a PDF file, in French: the same file as the one offered for download on his website. For the same background in English, call get_background.",
+      "mimeType": "application/pdf"
+    }
+  ]
+}

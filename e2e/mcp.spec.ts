@@ -1,183 +1,147 @@
-import { expect, test } from '@playwright/test'
-import type { APIRequestContext } from '@playwright/test'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
+import { expect, test as base } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 
-const headers = {
-  Accept: 'application/json, text/event-stream',
-  'Content-Type': 'application/json',
-}
+import type { FetchLike } from '@modelcontextprotocol/sdk/shared/transport.js'
+
+type Connect = (options?: { fetch?: FetchLike }) => Promise<Client>
+
+const contractFile = new URL(
+  '../src/integrations/mcp/contract/without-email-key.json',
+  import.meta.url,
+)
+
+const test = base.extend<{ connect: Connect }>({
+  connect: async ({ baseURL }, provide) => {
+    const clients: Client[] = []
+    await provide(async (options) => {
+      const client = new Client({ name: 'e2e', version: '0.0.0' })
+      clients.push(client)
+      await client.connect(
+        new StreamableHTTPClientTransport(new URL('/mcp', baseURL), options),
+      )
+      return client
+    })
+    await Promise.all(clients.map((client) => client.close()))
+  },
+})
 
 async function callTool(
-  request: APIRequestContext,
+  client: Client,
   name: string,
-  args: Record<string, string>,
+  args: Record<string, string> = {},
 ) {
-  const response = await request.post('/mcp', {
-    headers,
-    data: {
-      jsonrpc: '2.0',
-      id: 1,
-      method: 'tools/call',
-      params: { name, arguments: args },
-    },
-  })
-  expect(response.status()).toBe(200)
-  const { result } = await response.json()
+  const result = await client.callTool({ name, arguments: args })
   expect(result.isError).toBeUndefined()
-  expect(JSON.parse(result.content[0].text)).toEqual(result.structuredContent)
+  expect(result.content).toEqual([
+    { type: 'text', text: JSON.stringify(result.structuredContent) },
+  ])
   return result.structuredContent
 }
 
-test('the MCP endpoint initializes and lists its tools', async ({
+const fetchWithoutContactEmail: FetchLike = async (url, init) => {
+  const response = await fetch(url, init)
+  if (!String(init?.body).includes('"tools/call"')) return response
+  const message = await response.json()
+  delete message.result.structuredContent.email
+  return Response.json(message)
+}
+
+test('an MCP client discovers the server and uses every tool', async ({
+  connect,
   request,
 }) => {
-  const initialize = await request.post('/mcp', {
-    headers,
-    data: {
-      jsonrpc: '2.0',
-      id: 1,
-      method: 'initialize',
-      params: {
-        protocolVersion: '2025-06-18',
-        capabilities: {},
-        clientInfo: { name: 'e2e', version: '0.0.0' },
-      },
-    },
+  const client = await connect()
+
+  await test.step('reads the reviewed contract', async () => {
+    expect(client.getServerVersion()?.name).toBe('portfolio')
+    expect({
+      instructions: client.getInstructions(),
+      ...(await client.listTools()),
+      ...(await client.listResources()),
+    }).toEqual(JSON.parse(await readFile(contractFile, 'utf8')))
   })
 
-  expect(initialize.status()).toBe(200)
-  const { result } = await initialize.json()
-  expect(result.serverInfo.name).toBe('portfolio')
-  expect(result.capabilities).toHaveProperty('tools')
-
-  const toolsList = await request.post('/mcp', {
-    headers: { ...headers, 'MCP-Protocol-Version': result.protocolVersion },
-    data: { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+  await test.step('get_profile introduces the owner of the site', async () => {
+    expect(await callTool(client, 'get_profile')).toMatchObject({
+      name: 'Yoann Auroy',
+      github: { available: false },
+    })
   })
 
-  expect(toolsList.status()).toBe(200)
-  expect(await toolsList.json()).toEqual({
-    jsonrpc: '2.0',
-    id: 2,
-    result: {
-      tools: expect.arrayContaining([
-        expect.objectContaining({ name: 'list_projects' }),
-        expect.objectContaining({ name: 'get_project' }),
+  await test.step('list_projects leads to a case study and its screenshots', async () => {
+    expect(
+      await callTool(client, 'list_projects', { technology: 'go' }),
+    ).toMatchObject({
+      projects: expect.arrayContaining([
+        expect.objectContaining({ slug: 'unbusted' }),
       ]),
-    },
+    })
+
+    const project = await callTool(client, 'get_project', { slug: 'unbusted' })
+    const { screenshots } = project as { screenshots: { url: string }[] }
+    expect(screenshots.length).toBeGreaterThan(0)
+    for (const { url } of screenshots) {
+      const screenshot = await request.get(new URL(url).pathname)
+      expect(screenshot.status()).toBe(200)
+      expect(screenshot.headers()['content-type']).toBe('image/webp')
+    }
+  })
+
+  await test.step('get_background links to the résumé', async () => {
+    const background = await callTool(client, 'get_background')
+    const { resumeUrl } = background as { resumeUrl: string }
+    expect(new URL(resumeUrl).pathname).toBe('/resume.pdf')
+  })
+
+  await test.step('get_contact gives the public links', async () => {
+    expect(await callTool(client, 'get_contact')).toMatchObject({
+      email: expect.stringContaining('@'),
+    })
+  })
+
+  await test.step('an unknown project is a readable tool error', async () => {
+    const result = await client.callTool({
+      name: 'get_project',
+      arguments: { slug: 'unknown-project' },
+    })
+    expect(result.isError).toBe(true)
+    expect(JSON.stringify(result.content)).toContain('unbusted')
   })
 })
 
-test('the MCP endpoint does not offer to send emails without an API key', async ({
-  request,
+test('the MCP client refuses a result that breaks the advertised schema', async ({
+  connect,
 }) => {
-  const response = await request.post('/mcp', {
-    headers,
-    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
-  })
+  const client = await connect({ fetch: fetchWithoutContactEmail })
+  await client.listTools()
 
-  expect(response.status()).toBe(200)
-  const { tools } = (await response.json()).result
-  const names = tools.map(({ name }: { name: string }) => name)
-  expect(names).toContain('get_contact')
-  expect(names).not.toContain('send_email')
-})
-
-test('the MCP project tools lead to a case study and its screenshots', async ({
-  request,
-}) => {
-  const { projects } = await callTool(request, 'list_projects', {
-    technology: 'go',
-  })
-  expect(projects.map(({ slug }: { slug: string }) => slug)).toContain(
-    'unbusted',
+  await expect(client.callTool({ name: 'get_contact' })).rejects.toThrow(
+    /does not match the tool's output schema.*email/,
   )
-
-  const project = await callTool(request, 'get_project', { slug: 'unbusted' })
-  expect(project.title).toBe('Unbusted')
-  expect(project.screenshots.length).toBeGreaterThan(0)
-
-  for (const { url } of project.screenshots) {
-    const screenshot = await request.get(new URL(url).pathname)
-    expect(screenshot.status()).toBe(200)
-    expect(screenshot.headers()['content-type']).toBe('image/webp')
-  }
-})
-
-test('the MCP profile tool introduces the owner of the site', async ({
-  request,
-}) => {
-  const profile = await callTool(request, 'get_profile', {})
-
-  expect(profile.name).toBe('Yoann Auroy')
-  expect(profile.headline).toBe('Full-stack developer')
-  expect(profile.github).toEqual({
-    url: 'https://github.com/Yoann-86',
-    available: false,
-  })
-  const page = await request.get(new URL(profile.url).pathname)
-  expect(page.status()).toBe(200)
-})
-
-test('the MCP contact tool gives the public links', async ({ request }) => {
-  const contact = await callTool(request, 'get_contact', {})
-
-  expect(contact.email).toContain('@')
-  expect(contact.github).toMatch(/^https:\/\/github\.com\//)
-})
-
-test('the MCP background tool links to the résumé in PDF', async ({
-  request,
-}) => {
-  const background = await callTool(request, 'get_background', {})
-  expect(background).toHaveProperty('experience')
-  expect(background).toHaveProperty('skills')
-  expect(background).toHaveProperty('approach')
-
-  const resume = await request.get(new URL(background.resumeUrl).pathname)
-  expect(resume.status()).toBe(200)
-  expect(resume.headers()['content-type']).toBe('application/pdf')
-
-  const skillsOnly = await callTool(request, 'get_background', {
-    section: 'skills',
-  })
-  expect(Object.keys(skillsOnly).sort()).toEqual(['resumeUrl', 'skills'])
 })
 
 test('the MCP resume resource is the file served on /resume.pdf', async ({
+  connect,
   request,
 }) => {
-  const list = await request.post('/mcp', {
-    headers,
-    data: { jsonrpc: '2.0', id: 1, method: 'resources/list' },
-  })
-  expect(list.status()).toBe(200)
-  const { resources } = (await list.json()).result
-  expect(resources).toEqual([
-    expect.objectContaining({
-      uri: 'portfolio://resume.pdf',
-      name: 'resume-pdf',
-      mimeType: 'application/pdf',
-    }),
-  ])
+  const client = await connect()
 
-  const read = await request.post('/mcp', {
-    headers,
-    data: {
-      jsonrpc: '2.0',
-      id: 2,
-      method: 'resources/read',
-      params: { uri: resources[0].uri },
-    },
+  const { contents } = await client.readResource({
+    uri: 'portfolio://resume.pdf',
   })
-  expect(read.status()).toBe(200)
-  const { contents } = (await read.json()).result
-  expect(contents).toHaveLength(1)
-  expect(contents[0].mimeType).toBe('application/pdf')
 
   const served = await request.get('/resume.pdf')
   expect(served.status()).toBe(200)
-  const servedBytes = await served.body()
-  expect(Buffer.from(contents[0].blob, 'base64').equals(servedBytes)).toBe(true)
+  expect(served.headers()['content-type']).toBe('application/pdf')
+  expect(contents).toEqual([
+    {
+      uri: 'portfolio://resume.pdf',
+      mimeType: 'application/pdf',
+      blob: (await served.body()).toString('base64'),
+    },
+  ])
 })
 
 test('the MCP endpoint refuses GET since it keeps no session', async ({
@@ -195,7 +159,10 @@ test('the MCP endpoint refuses a body over 64 KB with a readable error', async (
   request,
 }) => {
   const response = await request.post('/mcp', {
-    headers,
+    headers: {
+      Accept: 'application/json, text/event-stream',
+      'Content-Type': 'application/json',
+    },
     data: 'x'.repeat(64 * 1024 + 1),
   })
 
