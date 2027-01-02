@@ -61,6 +61,21 @@ describe('createMcpServer', () => {
     },
   )
 
+  it('keeps the contract read by the agents', async () => {
+    env.RESEND_API_KEY = 're_key'
+    const client = await connectClient()
+
+    const contract = {
+      instructions: client.getInstructions(),
+      ...(await client.listTools()),
+      ...(await client.listResources()),
+    }
+
+    await expect(`${JSON.stringify(contract, null, 2)}\n`).toMatchFileSnapshot(
+      './contract.json',
+    )
+  })
+
   it('answers a tool call', async () => {
     const client = await connectClient()
 

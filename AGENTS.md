@@ -92,6 +92,8 @@ Allowed:
 
 Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `eslint.config.js` and `vitest.config.ts`.
 
+The instructions, tools and resources that agents read from the MCP server are snapshotted in `src/integrations/mcp/contract.json`, `send_email` included. After an intended change, update it with `pnpm test -u` and review the diff.
+
 ### i18n
 
 No hard-coded user-facing strings in components. Add a key to the matching `locales/<concern>.{locale}.json` file of every locale (`en` default, `fr`, `es`). A new concern file must also be listed in `pathPattern` in `project.inlang/settings.json`. All concerns share one key namespace (a duplicate key silently overrides another), so prefix keys with their concern. Use the generated message functions:
