@@ -1,11 +1,18 @@
 import { Download } from 'lucide-react'
 
 import portrait from '#/assets/portrait/portrait.webp'
+import { CoverImage } from '#/components/shared/CoverImage'
 import { Button } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
 import { Text } from '#/components/ui/Text'
 import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
+
+const portraitSlots = [
+  { minWidth: '64rem', width: '22.5rem', ratio: 4 / 5 },
+  { minWidth: '40rem', width: 'calc(100vw - 4rem)', ratio: 4 / 5 },
+  { width: 'calc(100vw - 3rem)', ratio: 4 / 5 },
+]
 
 export function Intro() {
   return (
@@ -32,9 +39,10 @@ export function Intro() {
         </Text>
       </div>
       <figure className="m-0 lg:row-span-2">
-        <img
+        <CoverImage
           src={portrait}
           alt={m.about_portrait_alt()}
+          slots={portraitSlots}
           width={960}
           height={1200}
           className="aspect-4/5 w-full rounded-card border border-border object-cover shadow-[0_24px_48px_-24px_--alpha(var(--color-foreground)/22%)]"

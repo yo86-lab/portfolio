@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, FolderGit2 } from 'lucide-react'
 
+import { CoverImage } from '#/components/shared/CoverImage'
 import { Button, buttonStyles } from '#/components/ui/Button'
 import { Heading } from '#/components/ui/Heading'
 import { Link } from '#/components/ui/Link'
@@ -8,6 +9,19 @@ import { projects } from '#/content/projects'
 import type { Project } from '#/content/projects'
 import { m } from '#/paraglide/messages'
 
+const mainImageSlots = [
+  { minWidth: '72rem', width: '40.5rem', ratio: 16 / 10 },
+  { minWidth: '54rem', width: '58vw', ratio: 16 / 10 },
+  { width: 'calc(100vw - 3rem)', ratio: 16 / 10 },
+]
+
+const secondaryImageSlots = [
+  { minWidth: '72rem', width: '21.5rem', ratio: 16 / 9 },
+  { minWidth: '63.25rem', width: 'calc(33vw - 2.25rem)', ratio: 16 / 9 },
+  { minWidth: '43rem', width: 'calc(50vw - 2.75rem)', ratio: 16 / 9 },
+  { width: 'calc(100vw - 3rem)', ratio: 16 / 9 },
+]
+
 function rank(index: number) {
   return String(index + 1).padStart(2, '0')
 }
@@ -15,9 +29,10 @@ function rank(index: number) {
 function MainProject({ project }: { project: Project }) {
   return (
     <article className="flex flex-wrap overflow-hidden rounded-card border border-border bg-surface">
-      <img
+      <CoverImage
         src={project.image.src}
         alt={project.image.alt()}
+        slots={mainImageSlots}
         className="aspect-16/10 min-w-0 flex-[7_1_30rem] border-border bg-foreground/4 object-cover object-top max-lg:border-b lg:border-r"
       />
       <div className="flex min-w-0 flex-[5_1_20rem] flex-col items-start justify-center gap-4 p-6 sm:p-10">
@@ -76,9 +91,11 @@ function SecondaryProject({
       variant="plain"
       className="flex flex-col overflow-hidden rounded-card border border-border bg-surface text-foreground data-hovered:border-foreground/25"
     >
-      <img
+      <CoverImage
         src={project.image.src}
         alt=""
+        slots={secondaryImageSlots}
+        loading="lazy"
         className="aspect-video w-full border-b border-border bg-foreground/4 object-cover object-top"
       />
       <span className="flex items-start gap-4 px-5.5 pt-5 pb-5.5">

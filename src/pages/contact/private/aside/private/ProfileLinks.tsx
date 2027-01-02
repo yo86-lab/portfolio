@@ -28,10 +28,16 @@ interface BrandLogoProps {
 function BrandLogo({ light, dark }: BrandLogoProps) {
   return (
     <>
-      <img src={light} alt="" className="size-4.5 object-contain dark:hidden" />
+      <img
+        src={light}
+        alt=""
+        loading="lazy"
+        className="size-4.5 object-contain dark:hidden"
+      />
       <img
         src={dark}
         alt=""
+        loading="lazy"
         className="hidden size-4.5 object-contain dark:block"
       />
     </>

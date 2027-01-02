@@ -13,6 +13,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { env } from '#/env'
 import { baseSecurityHeaders } from '#/utils/security-headers'
 
+import { responsiveImages } from './vite-plugins/responsive-images.ts'
+
 const uploadsToSentry = env.SENTRY_AUTH_TOKEN !== undefined
 
 const config = defineConfig({
@@ -21,6 +23,7 @@ const config = defineConfig({
     devtools(),
     paraglideVitePlugin({ project: './project.inlang' }),
     tailwindcss(),
+    responsiveImages(),
     tanstackStart(),
     sentryTanstackStart({
       authToken: env.SENTRY_AUTH_TOKEN,

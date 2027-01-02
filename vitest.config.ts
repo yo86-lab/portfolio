@@ -1,9 +1,14 @@
 import { defineConfig } from 'vitest/config'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 
+import { responsiveImages } from './vite-plugins/responsive-images.ts'
+
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [paraglideVitePlugin({ project: './project.inlang' })],
+  plugins: [
+    paraglideVitePlugin({ project: './project.inlang' }),
+    responsiveImages(),
+  ],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
