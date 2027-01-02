@@ -2,6 +2,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { describe, expect, it } from 'vitest'
 
+import { instructions } from './instructions'
 import { createMcpServer, mcpServerInfo } from './server'
 
 async function connectClient() {
@@ -27,6 +28,16 @@ describe('createMcpServer', () => {
     const { tools } = await client.listTools()
     expect(tools.map(({ name }) => name)).toEqual(
       expect.arrayContaining(['list_projects', 'get_project']),
+    )
+  })
+
+  it('gives instructions that name only existing tools', async () => {
+    const client = await connectClient()
+
+    expect(client.getInstructions()).toBe(instructions)
+    const { tools } = await client.listTools()
+    expect(tools.map(({ name }) => name)).toEqual(
+      expect.arrayContaining(instructions.match(/\b[a-z]+_[a-z]+\b/g) ?? []),
     )
   })
 

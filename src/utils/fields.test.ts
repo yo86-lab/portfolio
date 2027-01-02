@@ -60,4 +60,8 @@ describe('english', () => {
     )
     expect(m.project_unbusted_role()).not.toBe('Solo, from specs to production')
   })
+
+  it('keeps a plain name as it is', () => {
+    expect(english('React')).toBe('React')
+  })
 })

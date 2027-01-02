@@ -11,13 +11,14 @@ describe('site', () => {
       github: 'https://github.com/Yoann-86',
       linkedin: 'https://www.linkedin.com/in/yoann-auroy',
       email: 'yoann.ar.pro@gmail.com',
-      resume: expect.stringMatching(/\.pdf$/),
+      resume: '/resume.pdf',
+      resumeFileName: 'CV_Auroy_Yoann_2025.pdf',
       resumeSizeKb: 173,
     })
   })
 
   it('gives the size of the résumé file in kilobytes', () => {
-    const { size } = statSync('src/assets/resume/CV_Auroy_Yoann_2025.pdf')
+    const { size } = statSync(`public${site.resume}`)
 
     expect(site.resumeSizeKb).toBe(Math.round(size / 1000))
   })

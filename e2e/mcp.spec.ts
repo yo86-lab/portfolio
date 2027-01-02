@@ -88,6 +88,42 @@ test('the MCP project tools lead to a case study and its screenshots', async ({
   }
 })
 
+test('the MCP profile tool introduces the owner of the site', async ({
+  request,
+}) => {
+  const profile = await callTool(request, 'get_profile', {})
+
+  expect(profile.name).toBe('Yoann Auroy')
+  expect(profile.headline).toBe('Full-stack developer')
+  const page = await request.get(new URL(profile.url).pathname)
+  expect(page.status()).toBe(200)
+})
+
+test('the MCP contact tool gives the public links', async ({ request }) => {
+  const contact = await callTool(request, 'get_contact', {})
+
+  expect(contact.email).toContain('@')
+  expect(contact.github).toMatch(/^https:\/\/github\.com\//)
+})
+
+test('the MCP background tool links to the résumé in PDF', async ({
+  request,
+}) => {
+  const background = await callTool(request, 'get_background', {})
+  expect(background).toHaveProperty('experience')
+  expect(background).toHaveProperty('skills')
+  expect(background).toHaveProperty('approach')
+
+  const resume = await request.get(new URL(background.resumeUrl).pathname)
+  expect(resume.status()).toBe(200)
+  expect(resume.headers()['content-type']).toBe('application/pdf')
+
+  const skillsOnly = await callTool(request, 'get_background', {
+    section: 'skills',
+  })
+  expect(Object.keys(skillsOnly).sort()).toEqual(['resumeUrl', 'skills'])
+})
+
 test('the MCP endpoint refuses GET since it keeps no session', async ({
   request,
 }) => {

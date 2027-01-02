@@ -114,3 +114,16 @@ test('the contact band leads to the contact page and the email', async ({
   await band.getByRole('link', { name: 'Contact me' }).click()
   await expect(page).toHaveURL(/\/contact$/)
 })
+
+for (const path of ['/', '/fr', '/es', '/fr/about', '/es/contact']) {
+  test(`the résumé downloads from ${path}`, async ({ page }) => {
+    await page.goto(path)
+
+    const downloadPromise = page.waitForEvent('download')
+    await page.locator('a[download]').click()
+    const download = await downloadPromise
+
+    expect(new URL(download.url()).pathname).toBe('/resume.pdf')
+    expect(download.suggestedFilename()).toBe('CV_Auroy_Yoann_2025.pdf')
+  })
+}

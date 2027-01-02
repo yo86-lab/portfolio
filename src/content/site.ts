@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
-import resume from '#/assets/resume/CV_Auroy_Yoann_2025.pdf'
 import { httpsUrl, text } from '#/utils/fields'
+
+export const resumePath = '/resume.pdf'
 
 export const siteSchema = z.object({
   owner: text,
@@ -9,6 +10,7 @@ export const siteSchema = z.object({
   linkedin: httpsUrl,
   email: z.email(),
   resume: text.optional(),
+  resumeFileName: text.optional(),
   resumeSizeKb: z.number().int().positive().optional(),
 })
 
@@ -19,6 +21,7 @@ export const site = siteSchema.parse({
   github: 'https://github.com/Yoann-86',
   linkedin: 'https://www.linkedin.com/in/yoann-auroy',
   email: 'yoann.ar.pro@gmail.com',
-  resume,
+  resume: resumePath,
+  resumeFileName: 'CV_Auroy_Yoann_2025.pdf',
   resumeSizeKb: 173,
 })
