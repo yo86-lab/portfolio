@@ -46,8 +46,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     return { theme: getTheme() }
   },
 
-  // Computed on the server and sent to the client with the page, so that
-  // hydration reuses it instead of reading the visitor's clock.
   loader: () => ({ year: new Date().getFullYear() }),
 
   head: () => ({
