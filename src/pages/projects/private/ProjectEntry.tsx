@@ -1,5 +1,6 @@
 import { Check, FolderGit2, Globe } from 'lucide-react'
 
+import { CoverImage } from '#/components/shared/CoverImage'
 import { Badge } from '#/components/ui/Badge'
 import { Heading } from '#/components/ui/Heading'
 import { Link } from '#/components/ui/Link'
@@ -79,6 +80,11 @@ function ExternalLinks({ project }: { project: Project }) {
   )
 }
 
+const imageSlots = [
+  { minWidth: '40rem', width: '10.5rem', ratio: 8 / 5 },
+  { width: '6rem', ratio: 8 / 5 },
+]
+
 interface ProjectEntryProps {
   project: Project
   last: boolean
@@ -95,9 +101,10 @@ export function ProjectEntry({ project, last }: ProjectEntryProps) {
         !last && 'border-b border-border',
       )}
     >
-      <img
+      <CoverImage
         src={project.image.src}
         alt={project.image.alt()}
+        slots={imageSlots}
         className="aspect-8/5 w-full rounded-control border border-border bg-surface object-cover object-top-left [grid-area:image]"
       />
       <div className="flex min-w-0 flex-col gap-1 [grid-area:head] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5">

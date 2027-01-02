@@ -67,6 +67,7 @@ src/
   integrations/      providers and devtools for third-party libs
   utils/             shared helpers
   paraglide/         GENERATED Paraglide runtime and messages
+vite-plugins/        local Vite plugin setup (responsive images)
 ```
 
 Import alias: `#/*` → `src/*` (e.g. `import { env } from '#/env'`). Use it instead of long relative paths.
@@ -130,6 +131,15 @@ Scripts need the nonce of the request: declare them in a route's `head()`/`scrip
 ### UI components
 
 Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`. Brand logos (GitHub, LinkedIn) are the official files from each brand kit, kept unmodified in `src/assets/brands/`: never recolor them, switch between their black and white versions with the theme.
+
+### Images and fonts
+
+Put content images in `src/assets/projects/` or `src/assets/portrait/`, at full size, and render them with `CoverImage` (`src/components/shared/CoverImage.tsx`). The build generates the smaller WebP variants (`vite-plugins/responsive-images.ts`); the original file stays untouched, and is what the MCP server and the structured data link to. A new folder must be added to the globs of `src/utils/responsive-image.ts`.
+
+- `slots` gives the rendered width and ratio of the image per breakpoint: update it with the layout classes.
+- `loading="lazy"` below the fold, never on the LCP element.
+
+`IBM Plex Sans Fallback` in `src/styles.css` gives the system font the metrics of IBM Plex Sans, so the text does not move when the font loads. Fonts are not preloaded: on a slow network it delays the LCP.
 
 ### Data fetching
 
