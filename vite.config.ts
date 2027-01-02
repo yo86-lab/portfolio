@@ -11,6 +11,7 @@ import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 
 import { env } from '#/env'
+import { baseSecurityHeaders } from '#/utils/security-headers'
 
 const uploadsToSentry = env.SENTRY_AUTH_TOKEN !== undefined
 
@@ -32,7 +33,10 @@ const config = defineConfig({
       autoInstrumentMiddleware: false,
       telemetry: false,
     }),
-    nitro({ preset: 'node-server' }),
+    nitro({
+      preset: 'node-server',
+      routeRules: { '/**': { headers: baseSecurityHeaders } },
+    }),
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
