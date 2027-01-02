@@ -16,6 +16,9 @@ import { SkipLink } from '#/components/layout/SkipLink'
 import { site } from '#/content/site'
 
 import { getLocale } from '#/paraglide/runtime'
+import { notFoundHead } from '#/utils/page-head'
+import { defaultSiteUrl } from '#/utils/site-url'
+import { serverUrl } from '#/utils/site-url.server'
 import {
   parseTheme,
   readThemeCookie,
@@ -35,6 +38,11 @@ const getTheme = createIsomorphicFn()
   .server(() => parseTheme(getCookie(themeCookieName)))
   .client(() => readThemeCookie(document.cookie))
 
+// The browser cannot read SERVER_URL: the server leaves it on <html>
+const getSiteUrl = createIsomorphicFn()
+  .server(() => serverUrl('/'))
+  .client(() => document.documentElement.dataset.siteUrl ?? defaultSiteUrl)
+
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
     // Other redirect strategies are possible; see
@@ -43,12 +51,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       document.documentElement.setAttribute('lang', getLocale())
     }
 
-    return { theme: getTheme() }
+    return { theme: getTheme(), siteUrl: getSiteUrl() }
   },
 
   loader: () => ({ year: new Date().getFullYear() }),
 
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
       {
         charSet: 'utf-8',
@@ -60,6 +68,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       {
         title: site.owner,
       },
+      ...(match._notFound ? notFoundHead().meta : []),
     ],
     links: [
       {
@@ -75,11 +84,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { theme } = Route.useRouteContext()
+  const { theme, siteUrl } = Route.useRouteContext()
   const { year } = Route.useLoaderData()
 
   return (
-    <html lang={getLocale()} data-theme={themeAttribute(theme)}>
+    <html
+      lang={getLocale()}
+      data-theme={themeAttribute(theme)}
+      data-site-url={siteUrl}
+    >
       <head>
         <HeadContent />
       </head>

@@ -25,7 +25,7 @@ test('the about page shows every section', async ({ page }) => {
 
   await expect(page.getByText(/I wanted a job I enjoy/)).toBeVisible()
   await expect(page.getByText('within 1 year', { exact: true })).toBeVisible()
-  await expect(page).toHaveTitle('Yoann Auroy')
+  await expect(page).toHaveTitle('About · Yoann Auroy')
 })
 
 test('the intro shows the portrait and offers the résumé and contact', async ({
