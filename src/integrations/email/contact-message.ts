@@ -1,3 +1,4 @@
+import { anonymousFailure } from '#/integrations/email/anonymous-failure'
 import { isSpam } from '#/utils/contact-form'
 import type { ContactFormOutput, ContactSubject } from '#/utils/contact-form'
 import type { Email, EmailTransport } from '#/integrations/email/send-email'
@@ -49,7 +50,7 @@ export function contactEmail(
 export interface MessageSenderOptions extends ContactAddresses {
   transport: EmailTransport
   rateLimit: RateLimiter
-  report: (error: unknown) => void
+  report: (error: Error) => void
 }
 
 export function createMessageSender({
@@ -69,7 +70,7 @@ export function createMessageSender({
       await transport(contactEmail(input, addresses))
       return { status: 'sent' }
     } catch (error) {
-      report(error)
+      report(anonymousFailure('Contact form', error))
       return { status: 'failed' }
     }
   }

@@ -7,7 +7,6 @@ import {
   agentClientRateLimit,
   agentEmail,
   agentGlobalRateLimit,
-  anonymousFailure,
   createAgentMessageSender,
 } from './agent-message'
 import type { AgentMessage } from './agent-message'
@@ -70,23 +69,6 @@ describe('agentEmail', () => {
         'Sent by an AI agent through the portfolio MCP server, on behalf of Camille Martin <camille@example.com> (address not verified).',
       ].join('\n'),
     })
-  })
-})
-
-describe('anonymousFailure', () => {
-  it.each([
-    [
-      new ResendRefusal(422, 'invalid camille@example.com'),
-      'Resend answered 422',
-    ],
-    [new TypeError('camille@example.com'), 'TypeError'],
-    [new DOMException('camille@example.com', 'TimeoutError'), 'TimeoutError'],
-    ['camille@example.com', 'unknown error'],
-  ])('keeps only the kind of failure of %s', (error, reason) => {
-    const failure = anonymousFailure(error)
-
-    expect(failure).toEqual(new Error(`Agent email not sent: ${reason}`))
-    expect(failure.cause).toBeUndefined()
   })
 })
 

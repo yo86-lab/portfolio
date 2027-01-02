@@ -1,4 +1,4 @@
-import { ResendRefusal } from '#/integrations/email/send-email'
+import { anonymousFailure } from '#/integrations/email/anonymous-failure'
 import type { ContactAddresses } from '#/integrations/email/contact-message'
 import type { Email, EmailTransport } from '#/integrations/email/send-email'
 import type { RateLimiter } from '#/utils/rate-limit'
@@ -45,15 +45,6 @@ export function agentEmail(
   }
 }
 
-function failureReason(error: unknown) {
-  if (error instanceof ResendRefusal) return `Resend answered ${error.status}`
-  return error instanceof Error ? error.name : 'unknown error'
-}
-
-export function anonymousFailure(error: unknown) {
-  return new Error(`Agent email not sent: ${failureReason(error)}`)
-}
-
 export interface AgentMessageSenderOptions extends ContactAddresses {
   transport: EmailTransport
   clientRateLimit: RateLimiter
@@ -83,7 +74,7 @@ export function createAgentMessageSender({
       await transport(agentEmail(message, addresses))
       return { status: 'sent' }
     } catch (error) {
-      report(anonymousFailure(error))
+      report(anonymousFailure('Agent', error))
       return { status: 'failed' }
     }
   }
