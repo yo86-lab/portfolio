@@ -98,3 +98,15 @@ test('the MCP endpoint refuses GET since it keeps no session', async ({
   expect(response.status()).toBe(405)
   expect(response.headers()['allow']).toBe('POST')
 })
+
+test('the MCP endpoint refuses a body over 64 KB with a readable error', async ({
+  request,
+}) => {
+  const response = await request.post('/mcp', {
+    headers,
+    data: 'x'.repeat(64 * 1024 + 1),
+  })
+
+  expect(response.status()).toBe(413)
+  expect(await response.json()).toMatchObject({ jsonrpc: '2.0', id: null })
+})

@@ -1,42 +1,41 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
-import { ErrorCode } from '@modelcontextprotocol/sdk/types.js'
+
+import {
+  batchTooLarge,
+  bodyTooLarge,
+  internalError,
+  methodNotAllowed,
+  parseError,
+  tooManyRequests,
+} from '#/integrations/mcp/errors'
+import { countMessages, readPayload } from '#/integrations/mcp/read-payload'
+import { createRateLimiter } from '#/utils/rate-limit'
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import type { RateLimitOptions } from '#/utils/rate-limit'
 
-const genericServerErrorCode = -32000
+export const mcpRateLimit = { limit: 60, windowMs: 60 * 1000 }
+
+export const maxBodyBytes = 64 * 1024
 
 type McpRequestHandlerOptions = {
   createServer: () => McpServer
   report: (error: unknown) => void
+  rateLimit?: RateLimitOptions
 }
 
-const jsonRpcError = (
-  status: number,
-  code: number,
-  message: string,
-  headers?: HeadersInit,
-) =>
-  Response.json(
-    { jsonrpc: '2.0', error: { code, message }, id: null },
-    { status, headers },
-  )
-
-const methodNotAllowed = () =>
-  jsonRpcError(405, genericServerErrorCode, 'Method not allowed', {
-    Allow: 'POST',
-  })
-
-const internalError = () =>
-  jsonRpcError(500, ErrorCode.InternalError, 'Internal server error')
-
-async function respondStatelessly(request: Request, server: McpServer) {
+async function respondStatelessly(
+  request: Request,
+  parsedBody: unknown,
+  server: McpServer,
+) {
   const transport = new WebStandardStreamableHTTPServerTransport({
     enableJsonResponse: true,
   })
 
   try {
     await server.connect(transport)
-    return await transport.handleRequest(request)
+    return await transport.handleRequest(request, { parsedBody })
   } finally {
     await server.close()
   }
@@ -45,12 +44,30 @@ async function respondStatelessly(request: Request, server: McpServer) {
 export function createMcpRequestHandler({
   createServer,
   report,
+  rateLimit = mcpRateLimit,
 }: McpRequestHandlerOptions) {
-  return async function handleMcpRequest(request: Request) {
+  const hit = createRateLimiter(rateLimit)
+
+  async function answerPost(request: Request, clientKey: string) {
+    const payload = await readPayload(request, maxBodyBytes)
+    const messageCount = countMessages(payload)
+    const isBatchTooLarge = messageCount > rateLimit.limit
+
+    const quota = hit(clientKey, isBatchTooLarge ? 1 : messageCount)
+    if (!quota.allowed) return tooManyRequests(quota.retryAfterMs)
+
+    if (payload.status === 'tooLarge') return bodyTooLarge(maxBodyBytes)
+    if (payload.status === 'unreadable') return parseError()
+    if (isBatchTooLarge) return batchTooLarge(rateLimit.limit)
+
+    return respondStatelessly(request, payload.content, createServer())
+  }
+
+  return async function handleMcpRequest(request: Request, clientKey: string) {
     if (request.method !== 'POST') return methodNotAllowed()
 
     try {
-      return await respondStatelessly(request, createServer())
+      return await answerPost(request, clientKey)
     } catch (error) {
       report(error)
       return internalError()

@@ -57,6 +57,34 @@ describe('createRateLimiter', () => {
     expect(hit('recent')).toEqual({ allowed: false, retryAfterMs: 500 })
   })
 
+  it('counts a hit as many times as its cost', () => {
+    const { now } = clock()
+    const hit = createRateLimiter({ limit: 3, windowMs: 1000, now })
+
+    expect(hit('a', 3)).toEqual({ allowed: true })
+    expect(hit('a')).toMatchObject({ allowed: false })
+  })
+
+  it('refuses a costly hit until enough earlier hits have expired', () => {
+    const { now, advance } = clock()
+    const hit = createRateLimiter({ limit: 3, windowMs: 1000, now })
+
+    hit('a')
+    advance(200)
+    hit('a')
+    advance(200)
+
+    expect(hit('a', 3)).toEqual({ allowed: false, retryAfterMs: 800 })
+    expect(hit('a')).toEqual({ allowed: true })
+  })
+
+  it('always refuses a hit that costs more than the limit', () => {
+    const { now } = clock()
+    const hit = createRateLimiter({ limit: 3, windowMs: 1000, now })
+
+    expect(hit('a', 4)).toEqual({ allowed: false, retryAfterMs: 1000 })
+  })
+
   it('uses the system clock by default', () => {
     const hit = createRateLimiter({ limit: 1, windowMs: 60_000 })
 
