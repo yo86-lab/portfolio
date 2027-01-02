@@ -106,11 +106,24 @@ export function Hero() {
 }
 ```
 
+### SEO
+
+Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts`) from its entry in `src/content/seo.ts`. Absolute URLs come from `siteUrl` in the route context, localized ones from `src/utils/localized-url.ts`. Structured data (JSON-LD) is built in `src/utils/structured-data.ts` and passed to `pageHead()`.
+
 ### Environment variables
 
 - Read env vars only through `env` from `#/env` — never `process.env` or `import.meta.env` directly.
 - When adding a variable, declare it in `src/env.ts` (server vars in `server`, client vars prefixed `VITE_` in `client`) and document it in `.env.example`.
 - Never commit secrets; local values go in `.env.local` (gitignored).
+
+### Security headers
+
+Every header is set by the app, never by the reverse proxy, from `src/utils/security-headers.ts`:
+
+- `baseSecurityHeaders` covers every response, static files included, through Nitro `routeRules` in `vite.config.ts`.
+- `requestSecurityHeaders()` adds the Content-Security-Policy and, in production, HSTS in `src/server.ts`.
+
+Scripts need the nonce of the request: declare them in a route's `head()`/`scripts()`, or use `router.options.ssr?.nonce`. A new third-party host needs its own entry in the policy. `pnpm dev` sends no policy: after a change, check the browser console on a build (`pnpm build`, then `pnpm start`).
 
 ### UI components
 

@@ -14,6 +14,7 @@
       "./locales/layout.{locale}.json",
       "./locales/profile.{locale}.json",
       "./locales/project.{locale}.json",
+      "./locales/seo.{locale}.json",
       "./locales/theme.{locale}.json"
     ]
   }
