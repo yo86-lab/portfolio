@@ -52,6 +52,13 @@ describe('createMcpServer', () => {
     ).toMatchObject({ structuredContent: { title: 'Unbusted' } })
   })
 
+  it('offers the resume as its only resource', async () => {
+    const client = await connectClient()
+
+    const { resources } = await client.listResources()
+    expect(resources.map(({ uri }) => uri)).toEqual(['portfolio://resume.pdf'])
+  })
+
   it('builds a new server on each call', () => {
     expect(createMcpServer()).not.toBe(createMcpServer())
   })

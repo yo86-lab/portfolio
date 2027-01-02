@@ -124,6 +124,43 @@ test('the MCP background tool links to the résumé in PDF', async ({
   expect(Object.keys(skillsOnly).sort()).toEqual(['resumeUrl', 'skills'])
 })
 
+test('the MCP resume resource is the file served on /resume.pdf', async ({
+  request,
+}) => {
+  const list = await request.post('/mcp', {
+    headers,
+    data: { jsonrpc: '2.0', id: 1, method: 'resources/list' },
+  })
+  expect(list.status()).toBe(200)
+  const { resources } = (await list.json()).result
+  expect(resources).toEqual([
+    expect.objectContaining({
+      uri: 'portfolio://resume.pdf',
+      name: 'resume-pdf',
+      mimeType: 'application/pdf',
+    }),
+  ])
+
+  const read = await request.post('/mcp', {
+    headers,
+    data: {
+      jsonrpc: '2.0',
+      id: 2,
+      method: 'resources/read',
+      params: { uri: resources[0].uri },
+    },
+  })
+  expect(read.status()).toBe(200)
+  const { contents } = (await read.json()).result
+  expect(contents).toHaveLength(1)
+  expect(contents[0].mimeType).toBe('application/pdf')
+
+  const served = await request.get('/resume.pdf')
+  expect(served.status()).toBe(200)
+  const servedBytes = await served.body()
+  expect(Buffer.from(contents[0].blob, 'base64').equals(servedBytes)).toBe(true)
+})
+
 test('the MCP endpoint refuses GET since it keeps no session', async ({
   request,
 }) => {

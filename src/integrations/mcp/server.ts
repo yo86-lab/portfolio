@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 
 import { instructions } from '#/integrations/mcp/instructions'
+import { registerResumeResource } from '#/integrations/mcp/resources/resume'
 import { registerBackgroundTool } from '#/integrations/mcp/tools/background'
 import { registerContactTool } from '#/integrations/mcp/tools/contact'
 import { registerProfileTool } from '#/integrations/mcp/tools/profile'
@@ -14,5 +15,6 @@ export function createMcpServer() {
   registerProjectTools(server)
   registerBackgroundTool(server)
   registerContactTool(server)
+  registerResumeResource(server)
   return server
 }
