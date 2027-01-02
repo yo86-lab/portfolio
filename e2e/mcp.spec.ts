@@ -67,6 +67,21 @@ test('the MCP endpoint initializes and lists its tools', async ({
   })
 })
 
+test('the MCP endpoint does not offer to send emails without an API key', async ({
+  request,
+}) => {
+  const response = await request.post('/mcp', {
+    headers,
+    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+  })
+
+  expect(response.status()).toBe(200)
+  const { tools } = (await response.json()).result
+  const names = tools.map(({ name }: { name: string }) => name)
+  expect(names).toContain('get_contact')
+  expect(names).not.toContain('send_email')
+})
+
 test('the MCP project tools lead to a case study and its screenshots', async ({
   request,
 }) => {
