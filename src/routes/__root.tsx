@@ -46,6 +46,10 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     return { theme: getTheme() }
   },
 
+  // Computed on the server and sent to the client with the page, so that
+  // hydration reuses it instead of reading the visitor's clock.
+  loader: () => ({ year: new Date().getFullYear() }),
+
   head: () => ({
     meta: [
       {
@@ -74,6 +78,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { theme } = Route.useRouteContext()
+  const { year } = Route.useLoaderData()
 
   return (
     <html lang={getLocale()} data-theme={themeAttribute(theme)}>
@@ -91,7 +96,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <main id="content" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter year={year} />
         </div>
         <TanStackDevtools
           config={{
