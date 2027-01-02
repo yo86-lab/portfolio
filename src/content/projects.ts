@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+import secretoprivadoOpenGraphImage from '#/assets/open-graph/secretoprivado.png'
+import tiltedDirectorOpenGraphImage from '#/assets/open-graph/the-tilted-director.png'
+import unbustedOpenGraphImage from '#/assets/open-graph/unbusted.png'
 import secretoprivadoServicesImage from '#/assets/projects/secretoprivado-me-and-services.webp'
 import secretoprivadoSpainImage from '#/assets/projects/secretoprivado-spain.webp'
 import secretoprivadoImage from '#/assets/projects/secretoprivado-wines.webp'
@@ -62,6 +65,7 @@ export const projectSchema = z
       src: text,
       alt: message,
     }),
+    openGraphImage: text,
     featured: z.enum(['main', 'secondary']).optional(),
     context: z.array(message).min(1).max(3),
     features: z
@@ -142,6 +146,7 @@ export const projects = projectsSchema.parse([
       src: unbustedConsoleImage,
       alt: m.project_unbusted_image_alt,
     },
+    openGraphImage: unbustedOpenGraphImage,
     featured: 'main',
     context: [m.project_unbusted_context_1, m.project_unbusted_context_2],
     features: [
@@ -219,6 +224,7 @@ export const projects = projectsSchema.parse([
       src: secretoprivadoImage,
       alt: m.project_secretoprivado_image_alt,
     },
+    openGraphImage: secretoprivadoOpenGraphImage,
     featured: 'secondary',
     context: [m.project_secretoprivado_context_1],
     features: [
@@ -281,6 +287,7 @@ export const projects = projectsSchema.parse([
       src: tiltedDirectorImage,
       alt: m.project_the_tilted_director_image_alt,
     },
+    openGraphImage: tiltedDirectorOpenGraphImage,
     featured: 'secondary',
     context: [m.project_the_tilted_director_context_1],
     features: [

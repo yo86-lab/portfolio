@@ -24,6 +24,7 @@ const project = {
     src: '/src/assets/projects/my-project.png',
     alt: () => 'Screenshot',
   },
+  openGraphImage: '/src/assets/open-graph/my-project.png',
   role: () => 'Solo',
   context: [() => 'Context'],
   features: [
