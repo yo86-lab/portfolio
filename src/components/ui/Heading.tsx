@@ -6,7 +6,7 @@ import type { VariantProps } from 'tailwind-variants'
 import { tv } from '#/utils/tv'
 
 export const headingStyles = tv({
-  base: 'text-balance text-foreground',
+  base: 'text-balance wrap-break-word text-foreground outline-none',
   variants: {
     size: {
       display: 'text-4xl sm:text-5xl',
@@ -44,6 +44,7 @@ function createHeading(level: HeadingLevel) {
   }: HeadingProps) {
     return (
       <AriaHeading
+        tabIndex={level === 1 ? -1 : undefined}
         {...props}
         level={level}
         className={headingStyles({ size, className })}

@@ -1,9 +1,15 @@
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { Button } from '#/components/ui/Button'
+import { m } from '#/paraglide/messages'
+import { cn } from '#/utils/cn'
 
-const resetDelayMs = 2000
+type CopyStatus = 'idle' | 'copied' | 'failed'
+
+const resetDelayMs = { copied: 2000, failed: 4000 }
+
+const icons = { idle: Copy, copied: Check, failed: X }
 
 export interface CopyButtonLabels {
   copy: string
@@ -17,6 +23,7 @@ export interface CopyButtonProps {
   labels: CopyButtonLabels
   className?: string
   iconClassName?: string
+  copiedIconClassName?: string
 }
 
 export function CopyButton({
@@ -24,26 +31,35 @@ export function CopyButton({
   labels,
   className,
   iconClassName,
+  copiedIconClassName,
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<CopyStatus>('idle')
 
   useEffect(() => {
-    if (!copied) return undefined
+    if (status === 'idle') return undefined
 
-    const timeout = setTimeout(() => setCopied(false), resetDelayMs)
+    const timeout = setTimeout(() => setStatus('idle'), resetDelayMs[status])
     return () => clearTimeout(timeout)
-  }, [copied])
+  }, [status])
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
+      setStatus('copied')
     } catch {
-      setCopied(false)
+      setStatus('failed')
     }
   }
 
-  const Icon = copied ? Check : Copy
+  const Icon = icons[status]
+  const { visible, label } = {
+    idle: { visible: labels.copy, label: labels.copyLabel },
+    copied: { visible: labels.copied, label: labels.copiedLabel },
+    failed: {
+      visible: m.common_copy_failed(),
+      label: m.common_copy_failed_label(),
+    },
+  }[status]
 
   return (
     <>
@@ -51,14 +67,20 @@ export function CopyButton({
         variant="ghost"
         size="sm"
         onPress={() => void copy()}
-        aria-label={copied ? labels.copiedLabel : labels.copyLabel}
+        aria-label={label}
         className={className}
       >
-        <Icon aria-hidden className={iconClassName} />
-        {copied ? labels.copied : labels.copy}
+        <Icon
+          aria-hidden
+          className={cn(
+            iconClassName,
+            status === 'copied' && copiedIconClassName,
+          )}
+        />
+        {visible}
       </Button>
       <span role="status" className="sr-only">
-        {copied ? labels.copiedLabel : ''}
+        {status === 'idle' ? '' : label}
       </span>
     </>
   )

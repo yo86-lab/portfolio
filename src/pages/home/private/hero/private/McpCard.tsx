@@ -40,7 +40,7 @@ export function McpCard() {
         onSelectionChange={setSelectedId}
         className="rounded-control border border-code-border bg-code font-mono text-sm/[1.7] text-code-foreground"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-code-border py-1 pr-1 pl-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-code-border py-1 pr-1 pl-2">
           <Tab.List aria-label={m.home_mcp_clients_label()} items={mcp.clients}>
             {(client) => (
               <Tab.Item id={client.id} tone="code">
@@ -57,7 +57,7 @@ export function McpCard() {
               copyLabel: m.home_mcp_copy_label(),
               copiedLabel: m.home_mcp_copied_label(),
             }}
-            className="h-9 gap-1.5 px-2.5 font-sans text-xs font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
+            className="ml-auto h-9 gap-1.5 px-2.5 font-sans text-xs font-normal text-code-foreground outline-code-prompt data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
             iconClassName="size-3.5"
           />
         </div>
@@ -65,7 +65,7 @@ export function McpCard() {
           <Tab.Panel
             key={client.id}
             id={client.id}
-            className="rounded-b-control"
+            className="rounded-b-control outline-code-prompt data-focus-visible:-outline-offset-2"
           >
             <pre className="m-0 p-3.5 font-mono text-[13px] wrap-anywhere whitespace-pre-wrap">
               <code>

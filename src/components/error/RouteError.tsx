@@ -15,6 +15,7 @@ import { site } from '#/content/site'
 import { captureErrorOnce } from '#/integrations/sentry/capture-error'
 import { m } from '#/paraglide/messages'
 import { mailtoHref } from '#/utils/mailto'
+import { recoverLostFocus } from '#/utils/page-title'
 
 const subscribeToNothing = () => () => {}
 
@@ -50,6 +51,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
     queryErrorResetBoundary.reset()
     await router.invalidate()
     reset()
+    requestAnimationFrame(() => recoverLostFocus(document))
   }
 
   return (

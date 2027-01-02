@@ -1,11 +1,8 @@
-import { Check, Copy, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 
-import { Button } from '#/components/ui/Button'
+import { CopyButton } from '#/components/shared/CopyButton'
 import { m } from '#/paraglide/messages'
 import { cn } from '#/utils/cn'
-
-const copiedDuration = 2000
 
 interface ErrorDetailsProps {
   href: string
@@ -20,21 +17,6 @@ export function ErrorDetails({
   isRetrying,
   className,
 }: ErrorDetailsProps) {
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!copied) return
-    const timeout = setTimeout(() => setCopied(false), copiedDuration)
-    return () => clearTimeout(timeout)
-  }, [copied])
-
-  const copy = () => {
-    navigator.clipboard.writeText(eventId).then(
-      () => setCopied(true),
-      () => setCopied(false),
-    )
-  }
-
   return (
     <div
       className={cn(
@@ -70,28 +52,18 @@ export function ErrorDetails({
           {m.error_details_reference()}
         </span>
         <code className="min-w-0 truncate text-sm">{eventId}</code>
-        <Button
-          variant="ghost"
-          size="sm"
-          onPress={copy}
-          aria-label={m.error_copy_reference()}
-          className="ml-auto shrink-0 border-code-border font-sans text-[0.8125rem] font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
-        >
-          {copied ? (
-            <>
-              <Check aria-hidden className="size-3.5 text-code-prompt" />
-              {m.error_copied()}
-            </>
-          ) : (
-            <>
-              <Copy aria-hidden className="size-3.5" />
-              {m.error_copy()}
-            </>
-          )}
-        </Button>
-        <span aria-live="polite" className="sr-only">
-          {copied ? m.error_reference_copied() : ''}
-        </span>
+        <CopyButton
+          text={eventId}
+          labels={{
+            copy: m.error_copy(),
+            copied: m.error_copied(),
+            copyLabel: m.error_copy_reference(),
+            copiedLabel: m.error_reference_copied(),
+          }}
+          className="ml-auto shrink-0 border-code-border font-sans text-[0.8125rem] font-normal text-code-foreground outline-code-prompt data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
+          iconClassName="size-3.5"
+          copiedIconClassName="text-code-prompt"
+        />
       </div>
     </div>
   )

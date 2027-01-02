@@ -15,7 +15,7 @@ import { useTooltipTriggerState } from 'react-stately/useTooltipTriggerState'
 import { tv } from '#/utils/tv'
 
 export const tooltipStyles = tv({
-  base: 'pointer-events-none rounded-control bg-foreground px-2 py-1 text-xs font-medium text-background shadow-sm data-entering:animate-fade-in data-exiting:invisible motion-reduce:animate-none',
+  base: 'rounded-control bg-foreground px-2 py-1 text-xs font-medium text-background shadow-sm data-entering:animate-fade-in data-exiting:invisible motion-reduce:data-entering:animate-none',
 })
 
 export interface TooltipProps

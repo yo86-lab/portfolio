@@ -34,7 +34,7 @@ export function MobileNav({ items }: MobileNavProps) {
       </Button>
       <ModalOverlay
         isDismissable
-        className="fixed inset-0 z-50 bg-foreground/30 data-entering:animate-fade-in motion-reduce:animate-none md:hidden"
+        className="fixed inset-0 z-50 overflow-y-auto bg-foreground/30 data-entering:animate-fade-in motion-reduce:data-entering:animate-none md:hidden"
       >
         <Modal className="border-b border-border bg-surface shadow-lg">
           <Dialog aria-label={m.layout_menu_label()} className="outline-none">

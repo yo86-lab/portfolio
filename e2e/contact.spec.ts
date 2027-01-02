@@ -189,6 +189,7 @@ test('sending shows a pending state, then promises a reply', async ({
 
   await panel.getByRole('button', { name: 'Send another message' }).click()
   const fields = contactForm(page)
+  await expect(fields.name).toBeFocused()
   await expect(fields.name).toHaveValue('')
   await expect(fields.message).toHaveValue('')
 })
@@ -346,7 +347,7 @@ test('the side column links to every other way to reach me', async ({
   })
 
   await expect(
-    aside.getByRole('link', { name: 'Open', exact: true }),
+    aside.getByRole('link', { name: 'Open a new email' }),
   ).toHaveAttribute('href', `mailto:${email}`)
   await expect(aside.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
     'href',

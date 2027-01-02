@@ -10,6 +10,7 @@ import { getCookie } from '@tanstack/react-start/server'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
+import { FocusOnNavigation } from '#/components/layout/FocusOnNavigation'
 import { SiteFooter } from '#/components/layout/SiteFooter'
 import { SiteHeader } from '#/components/layout/SiteHeader'
 import { SkipLink } from '#/components/layout/SkipLink'
@@ -101,6 +102,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 bg-grid-fade"
           />
+          <FocusOnNavigation />
           <SkipLink />
           <SiteHeader />
           <main id="content" tabIndex={-1} className="flex-1 outline-none">

@@ -13,6 +13,19 @@ import { contactLimits } from '#/utils/contact-form'
 
 const { root, label, control, error: errorStyles } = fieldStyles()
 
+const almostFullBelow = 100
+
+function limitAnnouncement(length: number) {
+  const remaining = contactLimits.messageMax - length
+
+  if (remaining <= 0) {
+    return m.contact_message_error_max({ max: contactLimits.messageMax })
+  }
+  return remaining < almostFullBelow
+    ? m.contact_message_almost_full({ count: almostFullBelow })
+    : ''
+}
+
 export interface MessageFieldProps {
   value: string
   error: string | undefined
@@ -65,6 +78,9 @@ export function MessageField({
           })}
         </span>
       </div>
+      <span role="status" className="sr-only">
+        {limitAnnouncement(value.length)}
+      </span>
     </TextField>
   )
 }

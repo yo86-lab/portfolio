@@ -28,7 +28,7 @@ test('the table of contents marks the section it leads to', async ({
   page,
 }) => {
   await page.goto('/projects/unbusted')
-  const toc = page.getByRole('navigation', { name: '// on this page' })
+  const toc = page.getByRole('navigation', { name: 'on this page' })
 
   await expect(
     toc.getByRole('link', { name: 'Context', exact: true }),
@@ -72,7 +72,7 @@ test('a project page hides the sections it has no content for', async ({
 
   await expect(page.getByText('What’s next')).toHaveCount(0)
   await expect(
-    page.getByRole('navigation', { name: '// on this page' }).getByRole('link'),
+    page.getByRole('navigation', { name: 'on this page' }).getByRole('link'),
   ).toHaveCount(5)
 })
 

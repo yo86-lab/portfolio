@@ -16,6 +16,7 @@ import type {
 } from 'react-aria-components'
 import type { VariantProps } from 'tailwind-variants'
 
+import { preventNativeLinkActivation } from '#/utils/client-navigation'
 import { tv } from '#/utils/tv'
 
 export const buttonStyles = tv({
@@ -62,7 +63,22 @@ function ButtonStyledLink({
   )
 }
 
-const ButtonRouterLink = createLink(ButtonStyledLink)
+function ClientButtonStyledLink({
+  onKeyDown,
+  ...props
+}: ButtonStyledLinkProps) {
+  return (
+    <ButtonStyledLink
+      {...props}
+      onKeyDown={(event) => {
+        preventNativeLinkActivation(event)
+        onKeyDown?.(event)
+      }}
+    />
+  )
+}
+
+const ButtonRouterLink = createLink(ClientButtonStyledLink)
 
 export interface ActionButtonProps extends AriaButtonProps, ButtonStyleProps {
   to?: never
