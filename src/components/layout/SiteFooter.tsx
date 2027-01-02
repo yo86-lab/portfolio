@@ -5,16 +5,11 @@ import { m } from '#/paraglide/messages'
 
 const footerLinkClassName = 'inline-flex min-h-11 items-center'
 
-export function SiteFooter() {
+export function SiteFooter({ year }: { year: number }) {
   return (
     <footer className="border-t border-border">
       <Container className="flex flex-col-reverse gap-x-8 gap-y-1 py-4 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between md:py-6">
-        <p>
-          {m.layout_footer_copyright({
-            year: new Date().getFullYear(),
-            owner: site.owner,
-          })}
-        </p>
+        <p>{m.layout_footer_copyright({ year, owner: site.owner })}</p>
         <p className="font-mono">
           {m.layout_footer_powered_by()} · {m.layout_footer_mcp()}{' '}
           <code className="text-accent">/mcp</code>

@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { parseSync } from 'oxc-parser'
 
 const FUNCTION_TYPES = new Set([
   'FunctionDeclaration',
@@ -10,15 +11,11 @@ function testFileFor(filename) {
   return filename.replace(/\.ts$/, '.test.ts')
 }
 
-function importedNames(testFile, parser) {
-  const text = readFileSync(testFile, 'utf8')
-  const options = { sourceType: 'module', ecmaVersion: 'latest' }
-  const ast = parser.parseForESLint
-    ? parser.parseForESLint(text, options).ast
-    : parser.parse(text, options)
+function importedNames(testFile) {
+  const { program } = parseSync(testFile, readFileSync(testFile, 'utf8'))
 
   return new Set(
-    ast.body
+    program.body
       .filter((statement) => statement.type === 'ImportDeclaration')
       .flatMap((statement) => statement.specifiers)
       .map((specifier) =>
@@ -124,7 +121,7 @@ export const requireUnitTest = {
           return
         }
 
-        const tested = importedNames(testFile, context.languageOptions.parser)
+        const tested = importedNames(testFile)
 
         for (const { name, node } of functions) {
           if (tested.has(name)) continue

@@ -29,6 +29,25 @@ test('app shell shows its header and footer', async ({ page }) => {
   )
 })
 
+test('the footer year comes from the server, whatever the visitor clock says', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.clock.setFixedTime(new Date('2099-06-15T12:00:00Z'))
+
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+
+  const serverYear = new Date().getFullYear()
+  await expect(page.getByRole('contentinfo')).toContainText(`© ${serverYear} `)
+  await expect(page.getByRole('contentinfo')).not.toContainText('2099')
+  expect(errors).toEqual([])
+})
+
 test('web links open in a new tab, the email link does not', async ({
   page,
 }) => {
