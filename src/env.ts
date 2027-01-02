@@ -1,6 +1,8 @@
 import { createEnv } from '@t3-oss/env-core'
 import { z } from '#/utils/zod'
 
+const buildEnv = { ...import.meta.env }
+
 export const env = createEnv({
   server: {
     MODE: z.string().default('production'),
@@ -24,8 +26,9 @@ export const env = createEnv({
   },
 
   runtimeEnv: {
+    ...buildEnv,
     ...(typeof process === 'undefined' ? {} : process.env),
-    ...import.meta.env,
+    MODE: buildEnv.MODE,
   },
 
   emptyStringAsUndefined: true,

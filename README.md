@@ -109,17 +109,29 @@ copy it to `.env.local` (gitignored) and fill in the values.
 
 ## Deployment
 
-The site is self-hosted on a VPS. It is built as a standalone Node server and
-runs behind a reverse proxy:
+The site is self-hosted on a VPS, in a container behind a reverse proxy. The same
+image runs in staging and in production: the server reads the variables that
+differ when it starts.
 
 ```bash
-pnpm build
-pnpm start
+docker build --build-arg SENTRY_RELEASE="$(git rev-parse HEAD)" -t portfolio .
+docker run --rm -p 3000:3000 --env-file .env.local portfolio
 ```
 
-The deployment and release workflow (from a merged pull request to a tagged
-release in production) will be documented in `docs/deployment.md`
-_(upcoming)_.
+To upload the source maps to Sentry, the build also needs the `SENTRY_ORG` and
+`SENTRY_PROJECT` arguments and the auth token, passed as a secret:
+
+```bash
+docker build \
+  --build-arg SENTRY_RELEASE="$(git rev-parse HEAD)" \
+  --build-arg SENTRY_ORG=<org> \
+  --build-arg SENTRY_PROJECT=<project> \
+  --secret id=SENTRY_AUTH_TOKEN \
+  -t portfolio .
+```
+
+[`.env.example`](.env.example) tells which variables are read by the build and
+which at startup.
 
 ## Contributing
 
