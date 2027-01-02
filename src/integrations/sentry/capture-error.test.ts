@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/tanstackstart-react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { captureErrorOnce } from './capture-error'
+import { captureErrorOnce, linkErrorToEvent } from './capture-error'
 
 vi.mock('@sentry/tanstackstart-react', () => ({
   isEnabled: vi.fn(),
@@ -55,5 +55,17 @@ describe('captureErrorOnce', () => {
 
     expect(captureErrorOnce(thrown)).toBe('event-1')
     expect(Sentry.captureException).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('linkErrorToEvent', () => {
+  it('reuses the event of an error that was reported elsewhere', () => {
+    vi.clearAllMocks()
+    vi.mocked(Sentry.isEnabled).mockReturnValue(true)
+    const error = new Error('boom')
+    linkErrorToEvent(error, 'server-event')
+
+    expect(captureErrorOnce(error)).toBe('server-event')
+    expect(Sentry.captureException).not.toHaveBeenCalled()
   })
 })

@@ -13,6 +13,8 @@ if (dsn) {
       httpHeaders: { request: { deny: ['referer'] } },
       mcp: { inputs: false, outputs: false },
     },
+    integrations: (defaults) =>
+      defaults.filter(({ name }) => name !== 'Dedupe'),
     tracesSampleRate: 0.1,
   })
 }

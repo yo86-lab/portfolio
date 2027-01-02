@@ -9,7 +9,7 @@ const isObject = (value: unknown): value is object =>
 const getEventId = (error: unknown) =>
   isObject(error) ? objectEventIds.get(error) : valueEventIds.get(error)
 
-const setEventId = (error: unknown, eventId: string) => {
+export function linkErrorToEvent(error: unknown, eventId: string) {
   if (isObject(error)) objectEventIds.set(error, eventId)
   else valueEventIds.set(error, eventId)
 }
@@ -21,6 +21,6 @@ export function captureErrorOnce(error: unknown) {
   if (capturedEventId) return capturedEventId
 
   const eventId = Sentry.captureException(error)
-  setEventId(error, eventId)
+  linkErrorToEvent(error, eventId)
   return eventId
 }
