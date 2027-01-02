@@ -141,6 +141,8 @@ Use TanStack Form (`@tanstack/react-form`) with zod schemas for validation.
 
 Error collection is automatic and configured in `src/router.tsx`.
 
+An `Error` thrown on the server never reaches the browser as is: `serverErrorAdapter` (`src/integrations/sentry/server-error-adapter.ts`) sends the full error to Sentry and gives the client a generic message with the event id. Do not rely on a server error message in the UI: return a typed result instead. Always throw `Error` instances, other values are not sanitized.
+
 Instrument server functions: wrap the implementation of every `createServerFn` handler in `Sentry.startSpan`.
 
 ```tsx
