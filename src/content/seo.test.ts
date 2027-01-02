@@ -1,9 +1,20 @@
+import { createRouter } from '@tanstack/react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { getContext } from '#/integrations/tanstack-query/root-provider'
 import { baseLocale, locales, overwriteGetLocale } from '#/paraglide/runtime'
+import { routeTree } from '#/routeTree.gen'
+import { expandedPagePaths } from '#/utils/routes'
 
 import { projects } from './projects'
-import { aboutSeo, contactSeo, homeSeo, projectSeo, projectsSeo } from './seo'
+import {
+  aboutSeo,
+  contactSeo,
+  dynamicPagePaths,
+  homeSeo,
+  projectSeo,
+  projectsSeo,
+} from './seo'
 
 const maxDescriptionLength = 170
 
@@ -69,6 +80,28 @@ describe('contactSeo', () => {
       title: 'Contact · Yoann Auroy',
       type: 'website',
     })
+  })
+})
+
+describe('dynamicPagePaths', () => {
+  it('lists the page of every project', () => {
+    expect(dynamicPagePaths()).toEqual({
+      '/projects/$slug': projects.map(({ slug }) => `/projects/${slug}`),
+    })
+  })
+})
+
+describe('the pages of the site', () => {
+  it('are all described, dynamic routes included', () => {
+    const { routesByPath } = createRouter({ routeTree, context: getContext() })
+
+    expect(
+      expandedPagePaths(Object.values(routesByPath), dynamicPagePaths()).sort(),
+    ).toEqual(
+      allPages()
+        .map(({ path }) => path)
+        .sort(),
+    )
   })
 })
 

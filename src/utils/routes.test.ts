@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pagePaths } from './routes'
+import { expandedPagePaths, pagePaths } from './routes'
 
 const page = () => null
 
@@ -34,5 +34,29 @@ describe('pagePaths', () => {
 
   it('returns an empty list without routes', () => {
     expect(pagePaths([])).toEqual([])
+  })
+})
+
+describe('expandedPagePaths', () => {
+  const routes = [
+    { fullPath: '/', options: { component: page } },
+    { fullPath: '/mcp', options: {} },
+    { fullPath: '/files/$name', options: {} },
+    { fullPath: '/projects/', options: { component: page } },
+    { fullPath: '/projects/$slug', options: { component: page } },
+  ]
+
+  it('replaces a dynamic route with its pages', () => {
+    expect(
+      expandedPagePaths(routes, {
+        '/projects/$slug': ['/projects/one', '/projects/two'],
+      }),
+    ).toEqual(['/', '/projects', '/projects/one', '/projects/two'])
+  })
+
+  it('refuses a dynamic route whose pages are unknown', () => {
+    expect(() => expandedPagePaths(routes, {})).toThrow(
+      'No known pages for the route /projects/$slug',
+    )
   })
 })

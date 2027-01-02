@@ -1,8 +1,10 @@
+import { projects } from '#/content/projects'
 import type { Project } from '#/content/projects'
 import { site } from '#/content/site'
 import { m } from '#/paraglide/messages'
 import { withOwner } from '#/utils/page-head'
 import type { PageSeo } from '#/utils/page-head'
+import type { SitePath } from '#/utils/site-url'
 
 export function homeSeo(): PageSeo {
   return {
@@ -50,5 +52,11 @@ export function contactSeo(): PageSeo {
     title: withOwner(m.layout_nav_contact()),
     description: m.seo_contact_description(),
     type: 'website',
+  }
+}
+
+export function dynamicPagePaths(): Record<string, SitePath[]> {
+  return {
+    '/projects/$slug': projects.map((project) => projectSeo(project).path),
   }
 }
