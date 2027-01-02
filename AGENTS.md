@@ -119,7 +119,7 @@ Every header is set by the app, never by the reverse proxy, from `src/utils/secu
 - `baseSecurityHeaders` covers every response, static files included, through Nitro `routeRules` in `vite.config.ts`.
 - `requestSecurityHeaders()` adds the Content-Security-Policy and, in production, HSTS in `src/server.ts`.
 
-Scripts need the nonce of the request: declare them in a route's `head()`/`scripts()`, or use `router.options.ssr?.nonce`. A new third-party host needs its own entry in the policy. `pnpm dev` sends no policy, so check with `pnpm e2e`.
+Scripts need the nonce of the request: declare them in a route's `head()`/`scripts()`, or use `router.options.ssr?.nonce`. A new third-party host needs its own entry in the policy. `pnpm dev` sends no policy: after a change, check the browser console on a build (`pnpm build`, then `pnpm start`).
 
 ### UI components
 
