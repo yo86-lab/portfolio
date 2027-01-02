@@ -2,14 +2,16 @@ import { describe, expect, it } from 'vitest'
 
 import { notFoundHead, pageHead, withOwner } from './page-head'
 
-const head = pageHead({
+const options = {
   path: '/about',
   title: 'À propos',
   description: 'Mon parcours',
   type: 'website',
   locale: 'fr',
   siteUrl: 'https://example.com',
-})
+} as const
+
+const head = pageHead(options)
 
 describe('withOwner', () => {
   it('signs the title with the name of the owner', () => {
@@ -58,6 +60,25 @@ describe('pageHead', () => {
         href: 'https://example.com/about',
       },
     ])
+  })
+})
+
+describe('pageHead with structured data', () => {
+  it('adds the data as a script that cannot close its own tag', () => {
+    const structuredData = { name: '</script>' }
+    const { scripts } = pageHead({ ...options, structuredData })
+
+    expect(scripts).toEqual([
+      {
+        type: 'application/ld+json',
+        children: String.raw`{"name":"\u003c/script>"}`,
+      },
+    ])
+    expect(JSON.parse(scripts[0].children)).toEqual(structuredData)
+  })
+
+  it('adds no script without data', () => {
+    expect(head.scripts).toEqual([])
   })
 })
 

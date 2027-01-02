@@ -21,12 +21,20 @@ export interface PageSeo {
 }
 
 interface PageHeadOptions extends PageSeo {
+  structuredData?: object
   locale: Locale
   siteUrl: string
 }
 
 export function withOwner(title: string) {
   return `${title} · ${site.owner}`
+}
+
+function structuredDataScript(data: object) {
+  return {
+    type: 'application/ld+json',
+    children: JSON.stringify(data).replaceAll('<', String.raw`\u003c`),
+  }
 }
 
 export function pageHead({
@@ -36,6 +44,7 @@ export function pageHead({
   type,
   locale,
   siteUrl,
+  structuredData,
 }: PageHeadOptions) {
   const url = localizedUrl(path, locale, siteUrl)
   const otherLocales = locales.filter((other) => other !== locale)
@@ -64,6 +73,7 @@ export function pageHead({
         ...alternate,
       })),
     ],
+    scripts: structuredData ? [structuredDataScript(structuredData)] : [],
   }
 }
 
