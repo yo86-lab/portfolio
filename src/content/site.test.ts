@@ -1,3 +1,5 @@
+import { statSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { site, siteSchema } from './site'
@@ -9,8 +11,16 @@ describe('site', () => {
       github: 'https://github.com/Yoann-86',
       linkedin: 'https://www.linkedin.com/in/yoann-auroy',
       email: 'yoann.ar.pro@gmail.com',
-      resume: expect.stringMatching(/\.pdf$/),
+      resume: '/resume.pdf',
+      resumeFileName: 'CV_Auroy_Yoann_2025.pdf',
+      resumeSizeKb: 173,
     })
+  })
+
+  it('gives the size of the résumé file in kilobytes', () => {
+    const { size } = statSync(`public${site.resume}`)
+
+    expect(site.resumeSizeKb).toBe(Math.round(size / 1000))
   })
 })
 
@@ -41,6 +51,12 @@ describe('siteSchema', () => {
 
   it('rejects an empty resume path', () => {
     expect(siteSchema.safeParse({ ...valid, resume: '' }).success).toBe(false)
+  })
+
+  it('rejects a resume size that is not a positive integer', () => {
+    expect(siteSchema.safeParse({ ...valid, resumeSizeKb: 0 }).success).toBe(
+      false,
+    )
   })
 
   it('rejects an empty owner', () => {

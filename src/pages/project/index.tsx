@@ -1,8 +1,10 @@
+import { ProjectBreadcrumb } from '#/pages/project/private/ProjectBreadcrumb'
+import { NextProject } from '#/pages/project/private/NextProject'
+import { ProjectFacts } from '#/pages/project/private/ProjectFacts'
+import { ProjectIntro } from '#/pages/project/private/ProjectIntro'
+import { ProjectSections } from '#/pages/project/private/sections'
 import { Container } from '#/components/ui/Container'
-import { Heading } from '#/components/ui/Heading'
-import { Text } from '#/components/ui/Text'
 import type { Project } from '#/content/projects'
-import { m } from '#/paraglide/messages'
 
 interface ProjectPageProps {
   project: Project
@@ -10,13 +12,22 @@ interface ProjectPageProps {
 
 export function ProjectPage({ project }: ProjectPageProps) {
   return (
-    <Container className="flex flex-col items-start gap-4 py-16 sm:py-24">
-      <Heading.H1 size="display" className="leading-tight">
-        {project.title}
-      </Heading.H1>
-      <Text tone="muted" size="lg">
-        {m.placeholder_description()}
-      </Text>
+    <Container className="pt-4 sm:pt-6">
+      <ProjectBreadcrumb project={project} />
+      <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:gap-x-16 lg:gap-y-14">
+        <ProjectIntro project={project} />
+        <img
+          src={project.image.src}
+          alt={project.image.alt()}
+          className="aspect-4/3 w-full rounded-card border border-border bg-foreground/4 object-cover object-top sm:aspect-2/1 lg:col-span-2"
+        />
+        <ProjectFacts
+          project={project}
+          className="lg:col-start-2 lg:row-start-1 lg:self-start"
+        />
+      </div>
+      <ProjectSections project={project} />
+      <NextProject project={project} />
     </Container>
   )
 }

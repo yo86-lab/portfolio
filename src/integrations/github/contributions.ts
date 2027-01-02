@@ -86,6 +86,19 @@ function sumCounts(days: ContributionDay[]) {
   return days.reduce((total, day) => total + day.count, 0)
 }
 
+export function countByMonth(weeks: ContributionDay[][]) {
+  const counts = new Map<string, number>()
+
+  for (const { date, count } of weeks.flat()) {
+    const month = date.slice(0, 'YYYY-MM'.length)
+    counts.set(month, (counts.get(month) ?? 0) + count)
+  }
+
+  return [...counts]
+    .map(([month, count]) => ({ month, count }))
+    .sort((a, b) => a.month.localeCompare(b.month))
+}
+
 export function parseContributions(
   response: ContributionsResponse,
   now: Date,
@@ -110,8 +123,11 @@ export function parseContributions(
     total: calendar.totalContributions,
     recentTotal: sumCounts(weeks.slice(-recentActivityWeeks).flat()),
     daysSinceLast: lastActiveDay
-      ? Math.round(
-          (startOfUtcDay(now) - Date.parse(lastActiveDay.date)) / dayMs,
+      ? Math.max(
+          0,
+          Math.round(
+            (startOfUtcDay(now) - Date.parse(lastActiveDay.date)) / dayMs,
+          ),
         )
       : null,
   }
@@ -154,6 +170,7 @@ interface ContributionsLoaderOptions {
   load: (token: string) => Promise<Contributions>
   report: (error: unknown) => void
   ttlMs: number
+  failureTtlMs: number
   now?: () => number
 }
 
@@ -161,21 +178,29 @@ export function createContributionsLoader({
   load,
   report,
   ttlMs,
-  now = Date.now,
+  failureTtlMs,
+  now = () => Date.now(),
 }: ContributionsLoaderOptions) {
-  let cached: { value: Contributions; expiresAt: number } | undefined
+  let latest: Contributions | null = null
+  let refreshAt = -Infinity
+  let pending: Promise<Contributions | null> | undefined
+
+  async function refresh(token: string) {
+    try {
+      latest = await load(token)
+      refreshAt = now() + ttlMs
+    } catch (error) {
+      report(error)
+      refreshAt = now() + failureTtlMs
+    } finally {
+      pending = undefined
+    }
+    return latest
+  }
 
   return async (token: string | undefined) => {
     if (!token) return null
-    if (cached && cached.expiresAt > now()) return cached.value
-
-    try {
-      const value = await load(token)
-      cached = { value, expiresAt: now() + ttlMs }
-      return value
-    } catch (error) {
-      report(error)
-      return cached?.value ?? null
-    }
+    if (refreshAt > now()) return latest
+    return (pending ??= refresh(token))
   }
 }

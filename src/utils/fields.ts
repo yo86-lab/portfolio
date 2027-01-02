@@ -9,6 +9,10 @@ export type Message = (
 
 export const message = z.custom<Message>((value) => typeof value === 'function')
 
+export function english(content: Message | string) {
+  return typeof content === 'string' ? content : content({}, { locale: 'en' })
+}
+
 export const text = z.string().trim().min(1)
 
 export const httpsUrl = z.url({ protocol: /^https$/ })

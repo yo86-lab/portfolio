@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { hasDuplicates, message, slug, yearMonth } from './fields'
+import { m } from '#/paraglide/messages'
+import { overwriteGetLocale } from '#/paraglide/runtime'
+
+import { english, hasDuplicates, message, slug, yearMonth } from './fields'
 
 describe('slug', () => {
   it.each(['unbusted', 'the-tilted-director', 'project-2'])(
@@ -45,5 +48,20 @@ describe('message', () => {
 
   it('rejects a plain string', () => {
     expect(message.safeParse('Hello').success).toBe(false)
+  })
+})
+
+describe('english', () => {
+  it('ignores the current locale', () => {
+    overwriteGetLocale(() => 'fr')
+
+    expect(english(m.project_unbusted_role)).toBe(
+      'Solo, from specs to production',
+    )
+    expect(m.project_unbusted_role()).not.toBe('Solo, from specs to production')
+  })
+
+  it('keeps a plain name as it is', () => {
+    expect(english('React')).toBe('React')
   })
 })

@@ -29,6 +29,8 @@
   --color-border: light-dark(#e4e4ea, #2c2c34);
   --color-accent: light-dark(#5335d9, #a493ff);
   --color-accent-foreground: light-dark(#ffffff, #140f26);
+  --color-danger: light-dark(#c0283f, #ff8f9e);
+  --color-field: light-dark(#8a8a95, #6c6c79);
   --color-code: #17171c;
   --color-code-foreground: #e6e6ea;
   --color-code-muted-foreground: #9a9aa6;

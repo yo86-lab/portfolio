@@ -1,17 +1,16 @@
+import { ContactAside } from '#/pages/contact/private/aside'
+import { ContactForm } from '#/pages/contact/private/contact-form'
+import { Intro } from '#/pages/contact/private/Intro'
 import { Container } from '#/components/ui/Container'
-import { Heading } from '#/components/ui/Heading'
-import { Text } from '#/components/ui/Text'
-import { m } from '#/paraglide/messages'
 
 export function ContactPage() {
   return (
-    <Container className="flex flex-col items-start gap-4 py-16 sm:py-24">
-      <Heading.H1 size="display" className="leading-tight">
-        {m.placeholder_contact_title()}
-      </Heading.H1>
-      <Text tone="muted" size="lg">
-        {m.placeholder_description()}
-      </Text>
+    <Container>
+      <Intro />
+      <div className="flex flex-wrap items-start gap-x-12 gap-y-6 pb-20 sm:gap-y-8 sm:pb-30">
+        <ContactForm />
+        <ContactAside />
+      </div>
     </Container>
   )
 }

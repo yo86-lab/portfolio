@@ -1,21 +1,28 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import * as Sentry from '@sentry/tanstackstart-react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { handleMcpRequest } from '#/utils/mcp-handler'
+import { createMcpRequestHandler } from '#/integrations/mcp/handle-request'
+import { createMcpServer } from '#/integrations/mcp/server'
+import { captureErrorOnce } from '#/integrations/sentry/capture-error'
+import { requestClientIp } from '#/utils/request-client-ip.server'
 
-const server = new McpServer(
-  {
-    name: 'portfolio',
-    version: '0.0.0',
-  },
-  // Declared up front so tools/list answers before any tool is registered.
-  { capabilities: { tools: {} } },
-)
+const handleMcpRequest = createMcpRequestHandler({
+  createServer: createMcpServer,
+  report: captureErrorOnce,
+})
+
+const handle = ({ request }: { request: Request }) =>
+  Sentry.startSpan(
+    { name: `MCP ${request.method} /mcp`, op: 'mcp.server' },
+    () => handleMcpRequest(request, requestClientIp()),
+  )
 
 export const Route = createFileRoute('/mcp')({
   server: {
     handlers: {
-      POST: async ({ request }) => handleMcpRequest(request, server),
+      POST: handle,
+      GET: handle,
+      DELETE: handle,
     },
   },
 })

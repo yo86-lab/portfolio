@@ -12,7 +12,7 @@ Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR 
 - Paraglide JS (inlang) for i18n
 - T3 Env + zod for environment variables
 - Sentry (`@sentry/tanstackstart-react`) for errors and tracing
-- MCP server exposed on the `/mcp` route (`@modelcontextprotocol/sdk`)
+- MCP server exposed on the `/mcp` route (`@modelcontextprotocol/sdk`), stateless Streamable HTTP: `createMcpServer()` in `src/integrations/mcp/server.ts` is where tools are registered. Tools live in `src/integrations/mcp/tools/` and go through `registerTool()` (`src/integrations/mcp/register-tool.ts`), which adds the Sentry span and hides internal errors. `src/integrations/mcp/instructions.ts` presents the tools to the model: complete it when adding one. Resources live in `src/integrations/mcp/resources/` and go through `registerResource()` (`src/integrations/mcp/register-resource.ts`), which gives the same guarantees
 
 ## Commands
 
@@ -112,7 +112,7 @@ export function Hero() {
 
 ### UI components
 
-Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`.
+Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`. Brand logos (GitHub, LinkedIn) are the official files from each brand kit, kept unmodified in `src/assets/brands/`: never recolor them, switch between their black and white versions with the theme.
 
 ### Data fetching
 

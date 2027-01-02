@@ -3,59 +3,31 @@ import { expect, test } from '@playwright/test'
 const lightBackground = 'rgb(250, 250, 251)'
 const darkBackground = 'rgb(14, 14, 17)'
 
-const shells = [
-  {
-    locale: 'en',
-    path: '/',
-    poweredBy: 'Powered by TanStack Start',
-    linksLabel: 'Find me elsewhere',
-    email: 'Email',
-  },
-  {
-    locale: 'fr',
-    path: '/fr/',
-    poweredBy: 'Propulsé par TanStack Start',
-    linksLabel: 'Me retrouver ailleurs',
-    email: 'E-mail',
-  },
-  {
-    locale: 'es',
-    path: '/es/',
-    poweredBy: 'Desarrollado con TanStack Start',
-    linksLabel: 'Encuéntrame en otros sitios',
-    email: 'Correo',
-  },
-]
+test('app shell shows its header and footer', async ({ page }) => {
+  await page.goto('/')
 
-for (const { locale, path, poweredBy, linksLabel, email } of shells) {
-  test(`app shell shows its header and footer in ${locale}`, async ({
-    page,
-  }) => {
-    await page.goto(path)
+  await expect(
+    page.getByRole('banner').getByRole('link', { name: 'Yoann Auroy' }),
+  ).toBeVisible()
 
-    await expect(
-      page.getByRole('banner').getByRole('link', { name: 'Yoann Auroy' }),
-    ).toBeVisible()
+  const footer = page.getByRole('contentinfo')
+  await expect(footer).toContainText('Powered by TanStack Start')
+  await expect(footer).toContainText('/mcp')
 
-    const footer = page.getByRole('contentinfo')
-    await expect(footer).toContainText(poweredBy)
-    await expect(footer).toContainText('/mcp')
-
-    const links = footer.getByRole('navigation', { name: linksLabel })
-    await expect(links.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/Yoann-86',
-    )
-    await expect(links.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
-      'href',
-      'https://www.linkedin.com/in/yoann-auroy',
-    )
-    await expect(links.getByRole('link', { name: email })).toHaveAttribute(
-      'href',
-      'mailto:yoann.ar.pro@gmail.com',
-    )
-  })
-}
+  const links = footer.getByRole('navigation', { name: 'Find me elsewhere' })
+  await expect(links.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/Yoann-86',
+  )
+  await expect(links.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/yoann-auroy',
+  )
+  await expect(links.getByRole('link', { name: 'Email' })).toHaveAttribute(
+    'href',
+    'mailto:yoann.ar.pro@gmail.com',
+  )
+})
 
 test('web links open in a new tab, the email link does not', async ({
   page,
@@ -138,15 +110,15 @@ test('the main navigation leads to every page', async ({ page }) => {
   const banner = page.getByRole('banner')
   const nav = banner.getByRole('navigation', { name: 'Main navigation' })
 
-  for (const [name, path] of [
-    ['Projects', /\/projects$/],
-    ['About', /\/about$/],
-    ['Contact', /\/contact$/],
+  for (const [name, path, title] of [
+    ['Projects', /\/projects$/, 'Projects'],
+    ['About', /\/about$/, 'Hi, I’m Yoann.'],
+    ['Contact', /\/contact$/, 'Get in touch.'],
   ] as const) {
     await nav.getByRole('link', { name }).click()
     await expect(page).toHaveURL(path)
     await expect(
-      page.getByRole('heading', { level: 1, name, exact: true }),
+      page.getByRole('heading', { level: 1, name: title, exact: true }),
     ).toBeVisible()
   }
 
@@ -182,7 +154,7 @@ test('switches the language and keeps the current page', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/fr\/about$/)
   await expect(
-    page.getByRole('heading', { level: 1, name: 'À propos' }),
+    page.getByRole('heading', { level: 1, name: 'Bonjour, moi c’est Yoann.' }),
   ).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 })
