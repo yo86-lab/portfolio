@@ -110,6 +110,8 @@ export function Hero() {
 
 Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts`) from its entry in `src/content/seo.ts`. Absolute URLs come from `siteUrl` in the route context, localized ones from `src/utils/localized-url.ts`. Structured data (JSON-LD) is built in `src/utils/structured-data.ts` and passed to `pageHead()`.
 
+`/sitemap.xml` lists every route that renders a page. A new dynamic route must list its pages in `dynamicPagePaths()` (`src/content/seo.ts`), otherwise the sitemap fails, and its e2e tests with it. `/robots.txt` closes every site whose `SERVER_URL` is outside the domain of `defaultSiteUrl`.
+
 ### Environment variables
 
 - Read env vars only through `env` from `#/env` — never `process.env` or `import.meta.env` directly.

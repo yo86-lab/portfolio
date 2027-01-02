@@ -3,7 +3,14 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { baseLocale, locales, overwriteGetLocale } from '#/paraglide/runtime'
 
 import { projects } from './projects'
-import { aboutSeo, contactSeo, homeSeo, projectSeo, projectsSeo } from './seo'
+import {
+  aboutSeo,
+  contactSeo,
+  dynamicPagePaths,
+  homeSeo,
+  projectSeo,
+  projectsSeo,
+} from './seo'
 
 const maxDescriptionLength = 170
 
@@ -68,6 +75,14 @@ describe('contactSeo', () => {
       path: '/contact',
       title: 'Contact · Yoann Auroy',
       type: 'website',
+    })
+  })
+})
+
+describe('dynamicPagePaths', () => {
+  it('lists the page of every project', () => {
+    expect(dynamicPagePaths()).toEqual({
+      '/projects/$slug': projects.map(({ slug }) => `/projects/${slug}`),
     })
   })
 })
