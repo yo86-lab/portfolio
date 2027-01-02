@@ -260,6 +260,27 @@ test('a filled honeypot looks sent to the bot', async ({ page }) => {
   ).toBeVisible()
 })
 
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('submitting keeps the fields out of the URL', async ({ page }) => {
+    await page.goto('/contact')
+    const { submit } = await fillValidForm(page)
+
+    const submission = page.waitForRequest((request) =>
+      request.isNavigationRequest(),
+    )
+    await submit.click()
+    const request = await submission
+
+    expect(request.method()).toBe('POST')
+    expect(new URL(request.url()).search).toBe('')
+    expect((await request.response())?.status()).toBe(200)
+    await expect(page).toHaveURL(/\/contact$/)
+    await expect(contactForm(page).form).toBeVisible()
+  })
+})
+
 test('the form is usable with the keyboard alone', async ({ page }) => {
   await page.goto('/contact')
   const {

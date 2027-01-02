@@ -12,6 +12,7 @@ export function initSentryClient(router: AnyRouter) {
     dataCollection: {
       userInfo: false,
       httpBodies: [],
+      urlQueryParams: false,
     },
     integrations: [Sentry.tanstackRouterBrowserTracingIntegration(router)],
     tracesSampleRate: 0.1,
