@@ -12,6 +12,12 @@ updates:
       prefix: build
       include: scope
     groups:
+      typescript-oxlint:
+        patterns:
+          - typescript
+          - oxlint
+          - oxlint-tsgolint
+          - oxc-parser
       tanstack:
         patterns:
           - '@tanstack/*'
