@@ -9,6 +9,7 @@ if (dsn) {
     dataCollection: {
       userInfo: false,
       httpBodies: [],
+      mcp: { inputs: false, outputs: false },
     },
     tracesSampleRate: 0.1,
   })

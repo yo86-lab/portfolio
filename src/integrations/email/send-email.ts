@@ -12,6 +12,15 @@ export const resendEndpoint = 'https://api.resend.com/emails'
 
 const resendTimeoutMs = 10_000
 
+export class ResendRefusal extends Error {
+  constructor(
+    readonly status: number,
+    body: string,
+  ) {
+    super(`Resend refused the email (${status}): ${body}`)
+  }
+}
+
 export function createResendTransport(
   apiKey: string,
   fetcher: typeof fetch = fetch,
@@ -34,9 +43,7 @@ export function createResendTransport(
     })
 
     if (!response.ok) {
-      throw new Error(
-        `Resend refused the email (${response.status}): ${await response.text()}`,
-      )
+      throw new ResendRefusal(response.status, await response.text())
     }
   }
 }

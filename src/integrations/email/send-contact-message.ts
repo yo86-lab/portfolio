@@ -1,9 +1,8 @@
-import { site } from '#/content/site'
 import { env } from '#/env'
+import { contactAddresses } from '#/integrations/email/contact-addresses.server'
 import {
   contactRateLimit,
   createMessageSender,
-  defaultContactSender,
 } from '#/integrations/email/contact-message'
 import { selectEmailTransport } from '#/integrations/email/send-email'
 import { captureErrorOnce } from '#/integrations/sentry/capture-error'
@@ -23,8 +22,7 @@ const contactSender = () =>
     }),
     rateLimit,
     report: captureErrorOnce,
-    from: env.CONTACT_FROM ?? defaultContactSender,
-    to: env.CONTACT_TO ?? site.email,
+    ...contactAddresses(),
   }))
 
 export function sendContactMessage(

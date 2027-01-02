@@ -19,7 +19,7 @@ export default defineConfig({
   webServer: {
     command: 'pnpm build && pnpm start',
     url: baseURL,
-    env: { PORT: String(port), GITHUB_TOKEN: '' },
+    env: { PORT: String(port), GITHUB_TOKEN: '', RESEND_API_KEY: '' },
     reuseExistingServer: !isCI,
   },
 })

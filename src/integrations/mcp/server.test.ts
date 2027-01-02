@@ -1,9 +1,19 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { instructions } from './instructions'
+import { serverInstructions } from './instructions'
 import { createMcpServer, mcpServerInfo } from './server'
+
+const { env } = vi.hoisted(() => ({
+  env: { RESEND_API_KEY: undefined as string | undefined },
+}))
+
+vi.mock('#/env', () => ({ env }))
+
+beforeEach(() => {
+  env.RESEND_API_KEY = undefined
+})
 
 async function connectClient() {
   const [clientTransport, serverTransport] =
@@ -31,15 +41,25 @@ describe('createMcpServer', () => {
     )
   })
 
-  it('gives instructions that name only existing tools', async () => {
-    const client = await connectClient()
+  it.each([
+    { title: 'without', apiKey: undefined, canSendEmail: false },
+    { title: 'with', apiKey: 're_key', canSendEmail: true },
+  ])(
+    'gives instructions that name only existing tools $title an email key',
+    async ({ apiKey, canSendEmail }) => {
+      env.RESEND_API_KEY = apiKey
+      const client = await connectClient()
+      const instructions = serverInstructions({ canSendEmail })
 
-    expect(client.getInstructions()).toBe(instructions)
-    const { tools } = await client.listTools()
-    expect(tools.map(({ name }) => name)).toEqual(
-      expect.arrayContaining(instructions.match(/\b[a-z]+_[a-z]+\b/g) ?? []),
-    )
-  })
+      expect(client.getInstructions()).toBe(instructions)
+      const { tools } = await client.listTools()
+      const names = tools.map(({ name }) => name)
+      expect(names).toEqual(
+        expect.arrayContaining(instructions.match(/\b[a-z]+_[a-z]+\b/g) ?? []),
+      )
+      expect(names.includes('send_email')).toBe(canSendEmail)
+    },
+  )
 
   it('answers a tool call', async () => {
     const client = await connectClient()
