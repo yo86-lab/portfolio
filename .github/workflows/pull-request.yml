@@ -137,7 +137,7 @@ jobs:
             jq -rs -f .github/lighthouse-summary.jq .lighthouseci/lhr-*.json
             echo
             jq -r '.[] | (if .level == "error" then "❌" else "⚠️" end) + " `\(.url | sub("^https?://[^/]+"; ""))` \([.auditId, .auditProperty // empty] | join(".")): \(.actual), expected \(.operator) \(.expected)\n"' .lighthouseci/assertion-results.json
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: 📤 Upload Lighthouse reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
