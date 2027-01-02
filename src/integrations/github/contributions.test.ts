@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   activityWeeks,
   contributionsRange,
+  countByMonth,
   createContributionsLoader,
   fetchContributions,
   parseContributions,
@@ -55,6 +56,53 @@ describe('contributionsRange', () => {
       (activityWeeks - 1) * 7,
     )
     expect(to).toBe(now.toISOString())
+  })
+})
+
+describe('countByMonth', () => {
+  const day = (date: string, count: number) => ({
+    date,
+    count,
+    level: 1 as const,
+  })
+
+  it('sums the days of each month, oldest first', () => {
+    expect(
+      countByMonth([
+        [day('2026-12-30', 4), day('2027-01-01', 2)],
+        [day('2026-11-30', 1), day('2026-12-01', 3)],
+      ]),
+    ).toEqual([
+      { month: '2026-11', count: 1 },
+      { month: '2026-12', count: 7 },
+      { month: '2027-01', count: 2 },
+    ])
+  })
+
+  it('keeps the incomplete first and last months and those without activity', () => {
+    const { from } = contributionsRange(now)
+    const days = Array.from({ length: 177 }, (_, index) =>
+      day(
+        new Date(Date.parse(from) + index * 86_400_000)
+          .toISOString()
+          .slice(0, 10),
+        index < 3 || index === 176 ? 1 : 0,
+      ),
+    )
+
+    expect(countByMonth([days])).toEqual([
+      { month: '2026-06', count: 3 },
+      { month: '2026-07', count: 0 },
+      { month: '2026-08', count: 0 },
+      { month: '2026-09', count: 0 },
+      { month: '2026-10', count: 0 },
+      { month: '2026-11', count: 0 },
+      { month: '2026-12', count: 1 },
+    ])
+  })
+
+  it('is empty without days', () => {
+    expect(countByMonth([])).toEqual([])
   })
 })
 
@@ -152,6 +200,7 @@ describe('createContributionsLoader', () => {
       load,
       report,
       ttlMs: 100,
+      failureTtlMs: 10,
       now: () => time,
     })
 
@@ -205,6 +254,36 @@ describe('createContributionsLoader', () => {
     advance(200)
 
     await expect(loader('secret')).resolves.toBe(contributions)
+    await expect(loader('secret')).resolves.toBe(contributions)
+    expect(load).toHaveBeenCalledTimes(2)
+  })
+
+  it('waits before retrying after a failure', async () => {
+    const load = vi
+      .fn<(token: string) => Promise<Contributions>>()
+      .mockRejectedValueOnce(new Error('down'))
+      .mockResolvedValueOnce(contributions)
+    const { loader, report, advance } = setup(load)
+
+    await loader('secret')
+    advance(9)
+    await expect(loader('secret')).resolves.toBeNull()
+    expect(load).toHaveBeenCalledOnce()
+    expect(report).toHaveBeenCalledOnce()
+
+    advance(1)
+    await expect(loader('secret')).resolves.toBe(contributions)
+  })
+
+  it('shares one request between simultaneous calls', async () => {
+    const load = vi.fn(async () => Promise.reject(new Error('down')))
+    const { loader, report } = setup(load)
+
+    await expect(
+      Promise.all([loader('secret'), loader('secret')]),
+    ).resolves.toEqual([null, null])
+    expect(load).toHaveBeenCalledOnce()
+    expect(report).toHaveBeenCalledOnce()
   })
 
   it('uses the current time by default', async () => {
@@ -212,6 +291,7 @@ describe('createContributionsLoader', () => {
       load: async () => contributions,
       report: vi.fn(),
       ttlMs: 100,
+      failureTtlMs: 10,
     })
 
     await expect(loader('secret')).resolves.toBe(contributions)

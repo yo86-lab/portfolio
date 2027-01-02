@@ -7,6 +7,14 @@ import { path, pathSchema } from '#/content/path'
 import { languageLevels, profile } from '#/content/profile'
 import { site } from '#/content/site'
 import {
+  activityMonths,
+  activityWeeks,
+  countByMonth,
+  recentActivityMonths,
+  recentActivityWeeks,
+} from '#/integrations/github/contributions'
+import { loadContributions } from '#/integrations/github/load-contributions.server'
+import {
   jsonResult,
   readOnly,
   registerTool,
@@ -41,6 +49,46 @@ const profileOutput = z.strictObject({
   url: z.url(),
 })
 
+const count = z.number().int().nonnegative()
+
+const gitHubActivityOutput = z
+  .discriminatedUnion('available', [
+    z.strictObject({
+      url: z.url(),
+      available: z.literal(true),
+      total: count.describe(
+        `Contributions over the last ${activityWeeks} weeks (about ${activityMonths} months), current week included`,
+      ),
+      recentTotal: count.describe(
+        `Contributions over the last ${recentActivityWeeks} of these weeks (about ${recentActivityMonths} months), already counted in total`,
+      ),
+      daysSinceLast: count
+        .nullable()
+        .describe(
+          'Days since the last contribution, 0 for today; null without any contribution in the period',
+        ),
+      byMonth: z
+        .array(
+          z.strictObject({
+            month: z
+              .string()
+              .regex(/^\d{4}-\d{2}$/)
+              .describe('YYYY-MM'),
+            count,
+          }),
+        )
+        .describe(
+          `Contributions of the same ${activityWeeks} weeks by calendar month, oldest first; they add up to total. The period rarely starts or ends with a month: the first and last months count only their days within it, so do not read them as a drop in activity`,
+        ),
+    }),
+    z.strictObject({ url: z.url(), available: z.literal(false) }),
+  ])
+  .describe(
+    'GitHub activity as numbers only, private contributions included; available is false when GitHub cannot be read',
+  )
+
+const profileToolOutput = profileOutput.extend({ github: gitHubActivityOutput })
+
 export function getProfile(): z.infer<typeof profileOutput> {
   return {
     name: site.owner,
@@ -65,15 +113,33 @@ export function getProfile(): z.infer<typeof profileOutput> {
   }
 }
 
+export async function getGitHubActivity(): Promise<
+  z.infer<typeof gitHubActivityOutput>
+> {
+  const contributions = await loadContributions()
+  if (!contributions) return { url: site.github, available: false }
+
+  const { weeks, total, recentTotal, daysSinceLast } = contributions
+  return {
+    url: site.github,
+    available: true,
+    total,
+    recentTotal,
+    daysSinceLast,
+    byMonth: countByMonth(weeks),
+  }
+}
+
 export function registerProfileTool(server: McpServer) {
   registerTool(server, {
     name: 'get_profile',
     title: 'Profile',
     description:
-      'Returns who Yoann Auroy is: full-stack developer in a work-study program, where he is based, the languages he speaks, his current position, his goal and his interests outside work. Call it first to introduce him; then use get_background and list_projects for details. Answers are in English: translate them if the user writes in another language.',
-    annotations: readOnly,
+      'Returns who Yoann Auroy is: full-stack developer in a work-study program, where he is based, the languages he speaks, his current position, his goal, his interests outside work and his GitHub activity over the last six months (number of contributions, private ones included). Call it first to introduce him; then use get_background and list_projects for details. Answers are in English: translate them if the user writes in another language.',
+    annotations: { ...readOnly, openWorldHint: true },
     inputSchema: z.strictObject({}),
-    outputSchema: profileOutput,
-    handler: () => jsonResult(getProfile()),
+    outputSchema: profileToolOutput,
+    handler: async () =>
+      jsonResult({ ...getProfile(), github: await getGitHubActivity() }),
   })
 }

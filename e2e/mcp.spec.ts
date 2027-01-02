@@ -95,6 +95,10 @@ test('the MCP profile tool introduces the owner of the site', async ({
 
   expect(profile.name).toBe('Yoann Auroy')
   expect(profile.headline).toBe('Full-stack developer')
+  expect(profile.github).toEqual({
+    url: 'https://github.com/Yoann-86',
+    available: false,
+  })
   const page = await request.get(new URL(profile.url).pathname)
   expect(page.status()).toBe(200)
 })
