@@ -87,10 +87,25 @@ test('the server sends the head of a localized page', async ({ browser }) => {
     'en_US',
     'es_ES',
   ])
-  expect(await contents(page, '[name="twitter:card"]')).toEqual(['summary'])
+  expect(await contents(page, '[name="twitter:card"]')).toEqual([
+    'summary_large_image',
+  ])
 
   await context.close()
 })
+
+for (const { path } of pages) {
+  test(`${path} is shared with an image`, async ({ page, request }) => {
+    await page.goto(path)
+
+    const [image] = await contents(page, '[property="og:image"]')
+    expect(image).toMatch(new RegExp(`^${siteUrl}/assets/.+\\.png$`))
+
+    const response = await request.get(new URL(image ?? '').pathname)
+    expect(response.headers()['content-type']).toBe('image/png')
+    expect(response.headers()['cache-control']).toContain('immutable')
+  })
+}
 
 test('the head follows a navigation inside the site', async ({ page }) => {
   await page.goto('/fr/')

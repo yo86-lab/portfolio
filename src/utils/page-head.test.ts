@@ -7,6 +7,7 @@ const options = {
   title: 'À propos',
   description: 'Mon parcours',
   type: 'website',
+  image: { src: '/assets/general.png', alt: 'Yoann Auroy' },
   locale: 'fr',
   siteUrl: 'https://example.com',
 } as const
@@ -32,7 +33,15 @@ describe('pageHead', () => {
       { property: 'og:locale', content: 'fr_FR' },
       { name: '', property: 'og:locale:alternate', content: 'en_US' },
       { name: '', property: 'og:locale:alternate', content: 'es_ES' },
-      { name: 'twitter:card', content: 'summary' },
+      {
+        property: 'og:image',
+        content: 'https://example.com/assets/general.png',
+      },
+      { property: 'og:image:type', content: 'image/png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: 'Yoann Auroy' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ])
   })
 

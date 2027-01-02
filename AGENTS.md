@@ -139,6 +139,8 @@ Put content images in `src/assets/projects/` or `src/assets/portrait/`, at full 
 - `slots` gives the rendered width and ratio of the image per breakpoint: update it with the layout classes.
 - `loading="lazy"` below the fold, never on the LCP element.
 
+The images shown when a link is shared are in `src/assets/open-graph/`: one per project (`openGraphImage` in `src/content/projects.ts`) and `general.png` for the other pages, common to every locale. They are 1200 × 630 PNG files with a palette, under 300 KB: some networks do not read WebP. A new project needs its own.
+
 `IBM Plex Sans Fallback` in `src/styles.css` gives the system font the metrics of IBM Plex Sans, so the text does not move when the font loads. Fonts are not preloaded: on a slow network it delays the LCP.
 
 ### Data fetching

@@ -3,6 +3,7 @@ import { m } from '#/paraglide/messages'
 import { locales } from '#/paraglide/runtime'
 import type { Locale } from '#/paraglide/runtime'
 import { alternateUrls, localizedUrl } from '#/utils/localized-url'
+import { absoluteUrl } from '#/utils/site-url'
 import type { SitePath } from '#/utils/site-url'
 
 const openGraphLocales: Record<Locale, string> = {
@@ -11,6 +12,8 @@ const openGraphLocales: Record<Locale, string> = {
   es: 'es_ES',
 }
 
+const openGraphImage = { type: 'image/png', width: '1200', height: '630' }
+
 const keptByRouterDeduplication = { name: '' }
 
 export interface PageSeo {
@@ -18,6 +21,7 @@ export interface PageSeo {
   title: string
   description: string
   type: 'website' | 'article'
+  image: { src: string; alt: string }
 }
 
 interface PageHeadOptions extends PageSeo {
@@ -42,6 +46,7 @@ export function pageHead({
   title,
   description,
   type,
+  image,
   locale,
   siteUrl,
   structuredData,
@@ -64,7 +69,15 @@ export function pageHead({
         property: 'og:locale:alternate',
         content: openGraphLocales[other],
       })),
-      { name: 'twitter:card', content: 'summary' },
+      {
+        property: 'og:image',
+        content: absoluteUrl(image.src as SitePath, siteUrl),
+      },
+      { property: 'og:image:type', content: openGraphImage.type },
+      { property: 'og:image:width', content: openGraphImage.width },
+      { property: 'og:image:height', content: openGraphImage.height },
+      { property: 'og:image:alt', content: image.alt },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
       { rel: 'canonical', href: url },
