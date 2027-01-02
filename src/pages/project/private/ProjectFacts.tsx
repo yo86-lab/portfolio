@@ -42,6 +42,7 @@ export function ProjectFacts({ project, className }: ProjectFactsProps) {
         id="facts-title"
         className="font-mono text-[13px] font-medium text-muted-foreground"
       >
+        <span aria-hidden>{'// '}</span>
         {m.project_page_facts()}
       </Heading.H2>
       <dl className="flex flex-col gap-2.5 sm:gap-3">

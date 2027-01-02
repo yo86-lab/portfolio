@@ -55,7 +55,7 @@ export function ProjectIntro({ project }: { project: Project }) {
       <Eyebrow project={project} />
       <Heading.H1
         id="project-title"
-        className="text-[40px] leading-[1.06] tracking-[-0.035em] sm:text-[56px]"
+        className="max-w-full text-[40px] leading-[1.06] tracking-[-0.035em] sm:text-[56px]"
       >
         {project.title}
       </Heading.H1>

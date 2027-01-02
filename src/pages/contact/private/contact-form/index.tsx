@@ -1,6 +1,7 @@
 import { revalidateLogic, useForm } from '@tanstack/react-form'
 import { Send } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Form } from 'react-aria-components'
 
 import { SendError } from '#/pages/contact/private/contact-form/private/SendError'
@@ -41,6 +42,12 @@ const errorText = (issues: readonly unknown[]) => {
 
 const fieldOrder = ['name', 'email', 'subject', 'message'] as const
 
+type FieldName = (typeof fieldOrder)[number]
+
+const focusField = (form: HTMLFormElement | null, name: FieldName) => {
+  form?.querySelector<HTMLElement>(`[name="${name}"]`)?.focus()
+}
+
 const sendStatus = async (value: ContactFormInput) => {
   try {
     const { status } = await submitContactForm({ data: value })
@@ -69,9 +76,7 @@ export function ContactForm() {
       const invalidField = fieldOrder.find(
         (name) => formApi.getFieldMeta(name)?.errors.length,
       )
-      formRef.current
-        ?.querySelector<HTMLElement>(`[name="${invalidField}"]`)
-        ?.focus()
+      if (invalidField) focusField(formRef.current, invalidField)
     },
   })
 
@@ -98,7 +103,8 @@ export function ContactForm() {
         <SentPanel
           onSendAnother={() => {
             form.reset()
-            setStatus(undefined)
+            flushSync(() => setStatus(undefined))
+            focusField(formRef.current, 'name')
           }}
         />
       ) : (

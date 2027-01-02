@@ -11,6 +11,7 @@ import type { LinkProps as AriaLinkProps } from 'react-aria-components'
 import type { VariantProps } from 'tailwind-variants'
 
 import { m } from '#/paraglide/messages'
+import { preventNativeLinkActivation } from '#/utils/client-navigation'
 import { tv } from '#/utils/tv'
 
 export const linkStyles = tv({
@@ -43,7 +44,19 @@ function StyledLink({ variant, className, ...props }: StyledLinkProps) {
   )
 }
 
-const RouterLink = createLink(StyledLink)
+function ClientStyledLink({ onKeyDown, ...props }: StyledLinkProps) {
+  return (
+    <StyledLink
+      {...props}
+      onKeyDown={(event) => {
+        preventNativeLinkActivation(event)
+        onKeyDown?.(event)
+      }}
+    />
+  )
+}
+
+const RouterLink = createLink(ClientStyledLink)
 
 export interface ExternalLinkProps extends StyledLinkProps {
   href: string

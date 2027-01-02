@@ -37,20 +37,23 @@ function Calendar({ contributions }: { contributions: Contributions }) {
       <div
         role="img"
         aria-label={m.home_github_chart_label()}
-        className="flex gap-0.75"
+        className="flex gap-0.75 forced-color-adjust-none"
       >
         {weeks.map((week, index) => (
           <div
             key={week[0]?.date ?? index}
             className={cn(
-              'flex flex-col gap-0.75',
+              'flex max-w-3 flex-1 flex-col gap-0.75',
               index < firstRecentWeek && 'max-sm:hidden',
             )}
           >
             {week.map((day) => (
               <span
                 key={day.date}
-                className={cn('size-3 rounded-xs', levelClassNames[day.level])}
+                className={cn(
+                  'aspect-square w-full rounded-xs',
+                  levelClassNames[day.level],
+                )}
               />
             ))}
           </div>
@@ -72,7 +75,7 @@ function Calendar({ contributions }: { contributions: Contributions }) {
             <span
               key={level}
               className={cn(
-                'size-2.5 rounded-xs',
+                'size-2.5 rounded-xs forced-color-adjust-none',
                 index === 0 && 'ml-1',
                 levelClassNames[level],
               )}
@@ -105,7 +108,11 @@ export function GitHubActivity() {
         <span className="text-[15px] font-semibold">
           {m.home_github_title()}
         </span>
-        <Link href={site.github} variant="subtle" className="font-mono text-xs">
+        <Link
+          href={site.github}
+          variant="subtle"
+          className="inline-flex min-h-6 shrink-0 items-center font-mono text-xs"
+        >
           @{handle}
         </Link>
       </div>

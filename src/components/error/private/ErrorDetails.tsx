@@ -75,7 +75,7 @@ export function ErrorDetails({
           size="sm"
           onPress={copy}
           aria-label={m.error_copy_reference()}
-          className="ml-auto shrink-0 border-code-border font-sans text-[0.8125rem] font-normal text-code-foreground data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
+          className="ml-auto shrink-0 border-code-border font-sans text-[0.8125rem] font-normal text-code-foreground outline-code-prompt data-hovered:bg-code-foreground/10 data-pressed:bg-code-foreground/15"
         >
           {copied ? (
             <>

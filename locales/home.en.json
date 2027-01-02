@@ -48,7 +48,7 @@
   "home_path_cv": "Download my résumé",
   "home_path_about": "More about me",
   "home_github_title": "GitHub activity",
-  "home_github_chart_label": "Contributions over the last 6 months, private repositories included",
+  "home_github_chart_label": "Chart of daily contributions, private repositories included",
   "home_github_less": "less",
   "home_github_more": "more",
   "home_github_last": "Last contribution",

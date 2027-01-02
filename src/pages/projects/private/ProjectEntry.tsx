@@ -36,7 +36,7 @@ function Period({ project }: { project: Project }) {
   return (
     <span
       className={cn(
-        'font-mono text-[13px] whitespace-nowrap',
+        'font-mono text-[13px] sm:whitespace-nowrap',
         project.status === 'in-development'
           ? 'text-accent'
           : 'text-muted-foreground',

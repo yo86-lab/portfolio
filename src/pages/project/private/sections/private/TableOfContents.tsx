@@ -44,6 +44,7 @@ export function TableOfContents({ sections }: { sections: PageSection[] }) {
         id="toc-title"
         className="font-mono text-[13px] text-muted-foreground"
       >
+        <span aria-hidden>{'// '}</span>
         {m.project_page_toc()}
       </span>
       <ol className="flex flex-col border-l border-border">
@@ -56,7 +57,7 @@ export function TableOfContents({ sections }: { sections: PageSection[] }) {
               onPress={() => {
                 setActive(section.id)
               }}
-              className="-ml-px flex min-h-10 items-center rounded-none border-l-2 border-transparent pl-4 text-[15px] aria-[current]:border-accent aria-[current]:font-medium aria-[current]:text-foreground"
+              className="-ml-px flex min-h-10 items-center rounded-none border-l-2 border-transparent pl-4 text-[15px] aria-[current]:border-accent aria-[current]:font-medium aria-[current]:text-foreground forced-colors:not-aria-[current]:border-[Canvas]"
             >
               {section.label}
             </Link>

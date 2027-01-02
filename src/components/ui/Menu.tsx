@@ -21,11 +21,11 @@ import { cn } from '#/utils/cn'
 import { tv } from '#/utils/tv'
 
 export const menuPopoverStyles = tv({
-  base: 'min-w-44 rounded-card border border-border bg-surface p-1 shadow-lg outline-none data-entering:animate-fade-in data-exiting:invisible motion-reduce:animate-none',
+  base: 'min-w-44 overflow-auto rounded-card border border-border bg-surface p-1 shadow-lg outline-none data-entering:animate-fade-in data-exiting:invisible motion-reduce:data-entering:animate-none',
 })
 
 export const menuItemStyles = tv({
-  base: 'group flex cursor-pointer items-center gap-2.5 rounded-control px-2 py-1.5 text-sm text-foreground outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-focused:bg-foreground/5 data-pressed:bg-foreground/10',
+  base: 'group flex cursor-pointer items-center gap-2.5 rounded-control px-2 py-1.5 text-sm text-foreground outline-0 outline-accent data-disabled:cursor-not-allowed data-disabled:opacity-50 data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focused:bg-foreground/5 data-pressed:bg-foreground/10',
 })
 
 export interface MenuProps<T>

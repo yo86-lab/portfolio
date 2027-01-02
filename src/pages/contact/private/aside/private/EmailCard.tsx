@@ -7,7 +7,7 @@ import { m } from '#/paraglide/messages'
 import { mailtoHref } from '#/utils/mailto'
 
 const actionClassName =
-  'h-11 flex-1 gap-2 border-code-border px-3 font-sans text-sm font-normal text-code-foreground data-hovered:bg-code-foreground/8 data-pressed:bg-code-foreground/12 sm:h-10'
+  'h-11 flex-1 gap-2 border-code-border px-3 font-sans text-sm font-normal text-code-foreground outline-code-prompt data-hovered:bg-code-foreground/8 data-pressed:bg-code-foreground/12 sm:h-10'
 
 export function EmailCard() {
   return (
@@ -33,6 +33,7 @@ export function EmailCard() {
         <Button
           href={mailtoHref(site.email)}
           variant="ghost"
+          aria-label={m.contact_email_open_label()}
           className={actionClassName}
         >
           <Mail aria-hidden className="size-3.5" />

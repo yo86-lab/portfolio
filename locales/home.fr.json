@@ -48,7 +48,7 @@
   "home_path_cv": "Télécharger mon CV",
   "home_path_about": "En savoir plus sur moi",
   "home_github_title": "Activité sur GitHub",
-  "home_github_chart_label": "Contributions des 6 derniers mois, dépôts privés compris",
+  "home_github_chart_label": "Graphique des contributions par jour, dépôts privés compris",
   "home_github_less": "moins",
   "home_github_more": "plus",
   "home_github_last": "Dernière contribution",

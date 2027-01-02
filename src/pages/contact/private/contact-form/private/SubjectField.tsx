@@ -34,6 +34,7 @@ export function SubjectField({
       value={value || null}
       onChange={onChange}
       onBlur={onBlur}
+      isRequired
       isInvalid={error !== undefined}
       className={root({ className: 'gap-2.5' })}
     >
@@ -43,7 +44,7 @@ export function SubjectField({
           <Radio
             key={subject}
             value={subject}
-            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-border bg-background px-4 text-[15px] font-medium text-foreground outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-hovered:border-accent data-invalid:border-danger data-selected:border-accent data-selected:bg-accent/12 data-selected:text-accent"
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-field bg-background px-4 text-[15px] font-medium text-foreground outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-hovered:border-accent data-invalid:border-danger data-selected:border-accent data-selected:bg-accent/12 data-selected:text-accent"
           >
             <Check
               aria-hidden

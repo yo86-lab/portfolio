@@ -16,12 +16,12 @@ import { cn } from '#/utils/cn'
 import { tv } from '#/utils/tv'
 
 export const tabStyles = tv({
-  base: 'inline-flex min-h-9 cursor-pointer items-center border-b-2 border-transparent px-2.5 text-xs whitespace-nowrap outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:-outline-offset-2',
+  base: 'inline-flex min-h-9 cursor-pointer items-center border-b-2 border-transparent px-2.5 text-xs whitespace-nowrap outline-accent transition-colors data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 forced-colors:not-data-selected:border-[Canvas]',
   variants: {
     tone: {
       default:
         'text-muted-foreground data-hovered:text-foreground data-selected:border-accent data-selected:text-foreground',
-      code: 'text-code-muted-foreground data-hovered:text-code-foreground data-selected:border-code-prompt data-selected:text-code-foreground',
+      code: 'text-code-muted-foreground outline-code-prompt data-hovered:text-code-foreground data-selected:border-code-prompt data-selected:text-code-foreground',
     },
   },
   defaultVariants: {
@@ -38,7 +38,7 @@ function List<T extends object>({ className, ...props }: AriaTabListProps<T>) {
     <AriaTabList
       {...props}
       className={composeRenderProps(className, (resolvedClassName) =>
-        cn('flex items-center gap-1', resolvedClassName),
+        cn('flex flex-wrap items-center gap-1', resolvedClassName),
       )}
     />
   )
