@@ -5,10 +5,12 @@ import { readFile } from 'node:fs/promises'
 
 import type { FetchLike } from '@modelcontextprotocol/sdk/shared/transport.js'
 
+type Contract = { tools: { name: string }[]; resources: unknown[] }
+
 type Connect = (options?: { fetch?: FetchLike }) => Promise<Client>
 
 const contractFile = new URL(
-  '../src/integrations/mcp/contract/without-email-key.json',
+  '../src/integrations/mcp/contract.json',
   import.meta.url,
 )
 
@@ -54,13 +56,15 @@ test('an MCP client discovers the server and uses every tool', async ({
 }) => {
   const client = await connect()
 
-  await test.step('reads the reviewed contract', async () => {
+  await test.step('reads the reviewed contract, without send_email', async () => {
+    const contract: Contract = JSON.parse(await readFile(contractFile, 'utf8'))
+
     expect(client.getServerVersion()?.name).toBe('portfolio')
-    expect({
-      instructions: client.getInstructions(),
-      ...(await client.listTools()),
-      ...(await client.listResources()),
-    }).toEqual(JSON.parse(await readFile(contractFile, 'utf8')))
+    expect(client.getInstructions()).toContain('public and read-only')
+    expect((await client.listTools()).tools).toEqual(
+      contract.tools.filter(({ name }) => name !== 'send_email'),
+    )
+    expect((await client.listResources()).resources).toEqual(contract.resources)
   })
 
   await test.step('get_profile introduces the owner of the site', async () => {

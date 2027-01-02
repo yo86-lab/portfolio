@@ -92,7 +92,7 @@ Allowed:
 
 Unit-test every function exported from a `.ts` file in the sibling `<file>.test.ts`; `pnpm lint` and `pnpm coverage` (100%) enforce it. No unit tests for `.tsx` components. Exclusions are listed in `eslint.config.js` and `vitest.config.ts`.
 
-The instructions, tools and resources that agents read from the MCP server are snapshotted in `src/integrations/mcp/contract/`. After an intended change, update them with `pnpm test -u` and review the diff.
+The instructions, tools and resources that agents read from the MCP server are snapshotted in `src/integrations/mcp/contract.json`, `send_email` included. After an intended change, update it with `pnpm test -u` and review the diff.
 
 ### i18n
 
