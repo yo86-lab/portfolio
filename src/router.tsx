@@ -1,4 +1,5 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
+import { createIsomorphicFn } from '@tanstack/react-start'
 import { routeTree } from './routeTree.gen'
 import { deLocalizeUrl, localizeUrl } from '#/paraglide/runtime'
 
@@ -8,6 +9,11 @@ import { getContext } from './integrations/tanstack-query/root-provider'
 import { initSentryClient } from './integrations/sentry/init-client'
 import { NotFoundPage } from '#/pages/not-found'
 import { RouteError } from '#/components/error/RouteError'
+import { currentCspNonce } from '#/utils/csp-nonce.server'
+
+const getCspNonce = createIsomorphicFn()
+  .server(() => currentCspNonce())
+  .client(() => undefined)
 
 export function getRouter() {
   const context = getContext()
@@ -15,6 +21,7 @@ export function getRouter() {
   const router = createTanStackRouter({
     routeTree,
     context,
+    ssr: { nonce: getCspNonce() },
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,

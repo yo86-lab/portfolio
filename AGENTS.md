@@ -112,6 +112,15 @@ export function Hero() {
 - When adding a variable, declare it in `src/env.ts` (server vars in `server`, client vars prefixed `VITE_` in `client`) and document it in `.env.example`.
 - Never commit secrets; local values go in `.env.local` (gitignored).
 
+### Security headers
+
+Every header is set by the app, never by the reverse proxy, from `src/utils/security-headers.ts`:
+
+- `baseSecurityHeaders` covers every response, static files included, through Nitro `routeRules` in `vite.config.ts`.
+- `requestSecurityHeaders()` adds the Content-Security-Policy and, in production, HSTS in `src/server.ts`.
+
+Scripts need the nonce of the request: declare them in a route's `head()`/`scripts()`, or use `router.options.ssr?.nonce`. A new third-party host needs its own entry in the policy. `pnpm dev` sends no policy, so check with `pnpm e2e`.
+
 ### UI components
 
 Build pages from the base components in `src/components/ui/` (Button, Link, Heading, Text, Card, Section, Container, Badge, Tooltip, Menu). Interactive ones wrap [React Aria Components](https://react-spectrum.adobe.com/react-aria/): use `onPress` rather than `onClick`, and style states with their data attributes (`data-hovered:`, `data-pressed:`, `data-focus-visible:`, `data-disabled:`, `data-selected:`). Icons come from [Lucide](https://lucide.dev) (`lucide-react`), flags from `country-flag-icons`. Brand logos (GitHub, LinkedIn) are the official files from each brand kit, kept unmodified in `src/assets/brands/`: never recolor them, switch between their black and white versions with the theme.
