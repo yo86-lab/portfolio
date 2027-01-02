@@ -1,3 +1,5 @@
+import { inspect } from 'node:util'
+
 import { describe, expect, it, vi } from 'vitest'
 
 import {
@@ -8,6 +10,7 @@ import {
   sendMessageStatuses,
 } from './contact-message'
 import type { ContactFormOutput } from '#/utils/contact-form'
+import { ResendRefusal } from '#/integrations/email/send-email'
 import type { EmailTransport } from '#/integrations/email/send-email'
 import type { RateLimiter } from '#/utils/rate-limit'
 
@@ -102,18 +105,46 @@ describe('createMessageSender', () => {
     expect(transport).not.toHaveBeenCalled()
   })
 
-  it('reports a sending error and returns only a generic failure', async () => {
-    const error = new Error('Resend refused the email (403): secret details')
+  it('reports a failed sending without personal data and returns only a generic failure', async () => {
+    const body = JSON.stringify({ error: 'validation_error', ...input })
     const { send, report } = sender({
       transport: vi.fn<EmailTransport>(async () => {
-        throw error
+        throw new ResendRefusal(422, body)
       }),
     })
 
-    const result = await send(input, '203.0.113.7')
+    expect(await send(input, '203.0.113.7')).toEqual({ status: 'failed' })
+    expect(report).toHaveBeenCalledOnce()
 
-    expect(result).toEqual({ status: 'failed' })
-    expect(JSON.stringify(result)).not.toContain('secret')
-    expect(report).toHaveBeenCalledWith(error)
+    const reported = inspect(report.mock.calls[0][0], {
+      depth: null,
+      showHidden: true,
+    })
+    expect(reported).toContain(
+      'Contact form email not sent: Resend answered 422',
+    )
+    for (const secret of [
+      input.name,
+      input.email,
+      input.message,
+      'validation_error',
+    ]) {
+      expect(reported).not.toContain(secret)
+    }
+  })
+
+  it('does not report the error of the network as is', async () => {
+    const { send, report } = sender({
+      transport: vi.fn<EmailTransport>(async () => {
+        throw new TypeError(`fetch failed for ${input.email}`, {
+          cause: new Error(input.message),
+        })
+      }),
+    })
+
+    expect(await send(input, '203.0.113.7')).toEqual({ status: 'failed' })
+    expect(report).toHaveBeenCalledExactlyOnceWith(
+      new Error('Contact form email not sent: TypeError'),
+    )
   })
 })
