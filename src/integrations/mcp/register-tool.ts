@@ -8,7 +8,7 @@ import type {
   CallToolResult,
   ToolAnnotations,
 } from '@modelcontextprotocol/sdk/types.js'
-import type { z } from 'zod'
+import type { z } from '#/utils/zod'
 
 import { captureErrorOnce } from '#/integrations/sentry/capture-error'
 

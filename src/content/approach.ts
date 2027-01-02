@@ -1,6 +1,6 @@
 import { GraduationCap, Layers, ShieldCheck, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 import { m } from '#/paraglide/messages'
 import { hasDuplicates, message, slug } from '#/utils/fields'

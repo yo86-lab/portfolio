@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 import { m } from '#/paraglide/messages'
 import { hasDuplicates, message } from '#/utils/fields'

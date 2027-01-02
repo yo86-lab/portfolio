@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 import secretoprivadoOpenGraphImage from '#/assets/open-graph/secretoprivado.png'
 import tiltedDirectorOpenGraphImage from '#/assets/open-graph/the-tilted-director.png'

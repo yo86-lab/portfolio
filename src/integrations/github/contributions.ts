@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '#/utils/zod'
 
 export const activityWeeks = 26
 export const activityMonths = 6
