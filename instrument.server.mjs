@@ -16,5 +16,6 @@ if (dsn) {
     integrations: (defaults) =>
       defaults.filter(({ name }) => name !== 'Dedupe'),
     tracesSampleRate: 0.1,
+    ignoreSpans: [{ attributes: { 'url.path': /^\/api\/health$/ } }],
   })
 }
