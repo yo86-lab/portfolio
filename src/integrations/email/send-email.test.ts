@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createLogTransport,
   createResendTransport,
+  ResendRefusal,
   resendEndpoint,
   selectEmailTransport,
 } from './send-email'
@@ -19,6 +20,17 @@ const email: Email = {
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
+})
+
+describe('ResendRefusal', () => {
+  it('keeps the status apart from the message, which quotes the body', () => {
+    const refusal = new ResendRefusal(403, 'domain not verified')
+
+    expect(refusal.status).toBe(403)
+    expect(refusal.message).toBe(
+      'Resend refused the email (403): domain not verified',
+    )
+  })
 })
 
 describe('createResendTransport', () => {
@@ -54,7 +66,7 @@ describe('createResendTransport', () => {
 
     await expect(
       createResendTransport('re_key', fetcher)(email),
-    ).rejects.toThrow('Resend refused the email (403): domain not verified')
+    ).rejects.toThrow(new ResendRefusal(403, 'domain not verified'))
   })
 
   it('uses the global fetch by default', async () => {
