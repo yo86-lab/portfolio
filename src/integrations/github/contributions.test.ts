@@ -121,6 +121,23 @@ describe('parseContributions', () => {
     })
   })
 
+  it('counts a contribution dated ahead of UTC as made today', () => {
+    const contributions = parseContributions(
+      response({
+        days: [
+          {
+            date: '2026-12-22',
+            contributionCount: 1,
+            contributionLevel: 'FIRST_QUARTILE',
+          },
+        ],
+      }),
+      now,
+    )
+
+    expect(contributions.daysSinceLast).toBe(0)
+  })
+
   it('has no last contribution without contributions', () => {
     const contributions = parseContributions(
       response({ days: [], total: 0 }),

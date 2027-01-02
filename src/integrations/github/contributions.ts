@@ -123,8 +123,11 @@ export function parseContributions(
     total: calendar.totalContributions,
     recentTotal: sumCounts(weeks.slice(-recentActivityWeeks).flat()),
     daysSinceLast: lastActiveDay
-      ? Math.round(
-          (startOfUtcDay(now) - Date.parse(lastActiveDay.date)) / dayMs,
+      ? Math.max(
+          0,
+          Math.round(
+            (startOfUtcDay(now) - Date.parse(lastActiveDay.date)) / dayMs,
+          ),
         )
       : null,
   }
