@@ -12,7 +12,7 @@ Personal portfolio built with [TanStack Start](https://tanstack.com/start) (SSR 
 - Paraglide JS (inlang) for i18n
 - T3 Env + zod for environment variables
 - Sentry (`@sentry/tanstackstart-react`) for errors and tracing
-- MCP server exposed on the `/mcp` route (`@modelcontextprotocol/sdk`), stateless Streamable HTTP: `createMcpServer()` in `src/integrations/mcp/server.ts` is where tools are registered
+- MCP server exposed on the `/mcp` route (`@modelcontextprotocol/sdk`), stateless Streamable HTTP: `createMcpServer()` in `src/integrations/mcp/server.ts` is where tools are registered. Tools live in `src/integrations/mcp/tools/` and go through `registerTool()` (`src/integrations/mcp/register-tool.ts`), which adds the Sentry span and hides internal errors
 
 ## Commands
 

@@ -1,8 +1,30 @@
 import { expect, test } from '@playwright/test'
+import type { APIRequestContext } from '@playwright/test'
 
 const headers = {
   Accept: 'application/json, text/event-stream',
   'Content-Type': 'application/json',
+}
+
+async function callTool(
+  request: APIRequestContext,
+  name: string,
+  args: Record<string, string>,
+) {
+  const response = await request.post('/mcp', {
+    headers,
+    data: {
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name, arguments: args },
+    },
+  })
+  expect(response.status()).toBe(200)
+  const { result } = await response.json()
+  expect(result.isError).toBeUndefined()
+  expect(JSON.parse(result.content[0].text)).toEqual(result.structuredContent)
+  return result.structuredContent
 }
 
 test('the MCP endpoint initializes and lists its tools', async ({
@@ -36,8 +58,34 @@ test('the MCP endpoint initializes and lists its tools', async ({
   expect(await toolsList.json()).toEqual({
     jsonrpc: '2.0',
     id: 2,
-    result: { tools: [] },
+    result: {
+      tools: expect.arrayContaining([
+        expect.objectContaining({ name: 'list_projects' }),
+        expect.objectContaining({ name: 'get_project' }),
+      ]),
+    },
   })
+})
+
+test('the MCP project tools lead to a case study and its screenshots', async ({
+  request,
+}) => {
+  const { projects } = await callTool(request, 'list_projects', {
+    technology: 'go',
+  })
+  expect(projects.map(({ slug }: { slug: string }) => slug)).toContain(
+    'unbusted',
+  )
+
+  const project = await callTool(request, 'get_project', { slug: 'unbusted' })
+  expect(project.title).toBe('Unbusted')
+  expect(project.screenshots.length).toBeGreaterThan(0)
+
+  for (const { url } of project.screenshots) {
+    const screenshot = await request.get(new URL(url).pathname)
+    expect(screenshot.status()).toBe(200)
+    expect(screenshot.headers()['content-type']).toBe('image/webp')
+  }
 })
 
 test('the MCP endpoint refuses GET since it keeps no session', async ({
