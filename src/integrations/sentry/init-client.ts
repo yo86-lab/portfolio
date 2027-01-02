@@ -1,14 +1,19 @@
 import * as Sentry from '@sentry/tanstackstart-react'
 import type { AnyRouter } from '@tanstack/react-router'
 
-import { env } from '#/env'
+import { readSentryConfig } from '#/integrations/sentry/browser-config'
 
 export function initSentryClient(router: AnyRouter) {
-  if (router.isServer || !env.VITE_SENTRY_DSN) return
+  if (router.isServer) return
+
+  const { dsn, environment } = readSentryConfig(
+    document.documentElement.dataset,
+  )
+  if (!dsn) return
 
   Sentry.init({
-    dsn: env.VITE_SENTRY_DSN,
-    environment: env.VITE_SENTRY_ENVIRONMENT,
+    dsn,
+    environment,
     dataCollection: {
       userInfo: false,
       httpBodies: [],

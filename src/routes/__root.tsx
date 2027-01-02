@@ -15,6 +15,11 @@ import { SiteFooter } from '#/components/layout/SiteFooter'
 import { SiteHeader } from '#/components/layout/SiteHeader'
 import { SkipLink } from '#/components/layout/SkipLink'
 import { site } from '#/content/site'
+import { env } from '#/env'
+import {
+  readSentryConfig,
+  sentryConfigAttributes,
+} from '#/integrations/sentry/browser-config'
 
 import { getLocale } from '#/paraglide/runtime'
 import { notFoundHead } from '#/utils/page-head'
@@ -43,6 +48,13 @@ const getSiteUrl = createIsomorphicFn()
   .server(() => serverUrl('/'))
   .client(() => document.documentElement.dataset.siteUrl ?? defaultSiteUrl)
 
+const getSentryConfig = createIsomorphicFn()
+  .server(() => ({
+    dsn: env.VITE_SENTRY_DSN,
+    environment: env.VITE_SENTRY_ENVIRONMENT,
+  }))
+  .client(() => readSentryConfig(document.documentElement.dataset))
+
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
     // Other redirect strategies are possible; see
@@ -51,7 +63,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       document.documentElement.setAttribute('lang', getLocale())
     }
 
-    return { theme: getTheme(), siteUrl: getSiteUrl() }
+    return {
+      theme: getTheme(),
+      siteUrl: getSiteUrl(),
+      sentry: getSentryConfig(),
+    }
   },
 
   loader: () => ({ year: new Date().getFullYear() }),
@@ -84,7 +100,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { theme, siteUrl } = Route.useRouteContext()
+  const { theme, siteUrl, sentry } = Route.useRouteContext()
   const { year } = Route.useLoaderData()
 
   return (
@@ -92,6 +108,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       lang={getLocale()}
       data-theme={themeAttribute(theme)}
       data-site-url={siteUrl}
+      {...sentryConfigAttributes(sentry)}
     >
       <head>
         <HeadContent />

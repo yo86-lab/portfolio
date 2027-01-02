@@ -1,17 +1,8 @@
 import * as Sentry from '@sentry/tanstackstart-react'
 import type { AnyRouter } from '@tanstack/react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { initSentryClient } from './init-client'
-
-const { env } = vi.hoisted(() => ({
-  env: {
-    VITE_SENTRY_DSN: undefined as string | undefined,
-    VITE_SENTRY_ENVIRONMENT: 'test',
-  },
-}))
-
-vi.mock('#/env', () => ({ env }))
 
 vi.mock('@sentry/tanstackstart-react', () => ({
   init: vi.fn(),
@@ -25,34 +16,41 @@ const dsn = 'https://key@o0.ingest.sentry.io/0'
 const clientRouter = { isServer: false } as AnyRouter
 const serverRouter = { isServer: true } as AnyRouter
 
+function stubPage(dataset: DOMStringMap) {
+  vi.stubGlobal('document', { documentElement: { dataset } })
+}
+
 describe('initSentryClient', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    env.VITE_SENTRY_DSN = undefined
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
   })
 
   it('does nothing without a DSN', () => {
+    stubPage({})
+
     initSentryClient(clientRouter)
 
     expect(Sentry.init).not.toHaveBeenCalled()
   })
 
   it('leaves server initialization to instrument.server.mjs', () => {
-    env.VITE_SENTRY_DSN = dsn
-
     initSentryClient(serverRouter)
 
     expect(Sentry.init).not.toHaveBeenCalled()
   })
 
-  it('initializes Sentry with router tracing in the browser', () => {
-    env.VITE_SENTRY_DSN = dsn
+  it('initializes Sentry in the browser with the values of the page and router tracing', () => {
+    stubPage({ sentryDsn: dsn, sentryEnvironment: 'staging' })
 
     initSentryClient(clientRouter)
 
     expect(Sentry.init).toHaveBeenCalledExactlyOnceWith({
       dsn,
-      environment: 'test',
+      environment: 'staging',
       dataCollection: {
         userInfo: false,
         httpBodies: [],

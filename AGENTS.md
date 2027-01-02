@@ -118,7 +118,12 @@ Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts
 
 - Read env vars only through `env` from `#/env` — never `process.env` or `import.meta.env` directly.
 - When adding a variable, declare it in `src/env.ts` (server vars in `server`, client vars prefixed `VITE_` in `client`) and document it in `.env.example`.
+- One Docker image serves staging and production: the server reads the variables at startup, never rely on a `VITE_` value set at build time. The browser gets the Sentry DSN and environment from `data-` attributes of `<html>` (`src/integrations/sentry/browser-config.ts`).
 - Never commit secrets; local values go in `.env.local` (gitignored).
+
+### Docker image
+
+`.dockerignore` lists the files the build may use: add any new file or folder it needs. Keep `.gitignore` in it: Tailwind reads it to skip the build output, without it the pages link to a stylesheet that does not exist.
 
 ### Security headers
 
