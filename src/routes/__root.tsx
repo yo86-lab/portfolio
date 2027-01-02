@@ -38,7 +38,6 @@ const getTheme = createIsomorphicFn()
   .server(() => parseTheme(getCookie(themeCookieName)))
   .client(() => readThemeCookie(document.cookie))
 
-// The browser cannot read SERVER_URL: the server leaves it on <html>
 const getSiteUrl = createIsomorphicFn()
   .server(() => serverUrl('/'))
   .client(() => document.documentElement.dataset.siteUrl ?? defaultSiteUrl)
