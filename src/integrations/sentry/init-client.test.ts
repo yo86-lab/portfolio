@@ -53,7 +53,11 @@ describe('initSentryClient', () => {
     expect(Sentry.init).toHaveBeenCalledExactlyOnceWith({
       dsn,
       environment: 'test',
-      dataCollection: { userInfo: false, httpBodies: [] },
+      dataCollection: {
+        userInfo: false,
+        httpBodies: [],
+        urlQueryParams: false,
+      },
       integrations: [{ name: 'BrowserTracing', router: clientRouter }],
       tracesSampleRate: 0.1,
     })

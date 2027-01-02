@@ -9,6 +9,8 @@ if (dsn) {
     dataCollection: {
       userInfo: false,
       httpBodies: [],
+      urlQueryParams: false,
+      httpHeaders: { request: { deny: ['referer'] } },
       mcp: { inputs: false, outputs: false },
     },
     tracesSampleRate: 0.1,

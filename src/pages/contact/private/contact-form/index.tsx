@@ -104,6 +104,7 @@ export function ContactForm() {
       ) : (
         <Form
           ref={formRef}
+          method="post"
           aria-labelledby="contact-form-title"
           validationBehavior="aria"
           onSubmit={(event) => {

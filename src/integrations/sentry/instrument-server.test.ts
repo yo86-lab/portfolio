@@ -7,7 +7,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
 })
 
-it('keeps the arguments and results of MCP tools out of the server traces', async () => {
+it('keeps query parameters, the referer and the content of MCP calls out of the server traces', async () => {
   vi.stubEnv('VITE_SENTRY_DSN', 'https://key@o0.ingest.sentry.io/0')
 
   await import('../../../instrument.server.mjs')
@@ -17,6 +17,8 @@ it('keeps the arguments and results of MCP tools out of the server traces', asyn
       dataCollection: {
         userInfo: false,
         httpBodies: [],
+        urlQueryParams: false,
+        httpHeaders: { request: { deny: ['referer'] } },
         mcp: { inputs: false, outputs: false },
       },
     }),
