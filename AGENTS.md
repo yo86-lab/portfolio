@@ -106,6 +106,10 @@ export function Hero() {
 }
 ```
 
+### SEO
+
+Every page route defines a `head` built by `pageHead()` (`src/utils/page-head.ts`) from its entry in `src/content/seo.ts`. Absolute URLs come from `siteUrl` in the route context, localized ones from `src/utils/localized-url.ts`.
+
 ### Environment variables
 
 - Read env vars only through `env` from `#/env` — never `process.env` or `import.meta.env` directly.
